@@ -13,6 +13,7 @@ export default function Footer() {
     twitterUrl: '',
     headOfficeAddress: 'Kolkata, West Bengal, India',
     primaryPhone: '+91 98765 43210',
+    alternatePhone: '',
     supportEmail: 'support@clezo.in'
   });
 
@@ -142,13 +143,23 @@ export default function Footer() {
                 </div>
                 <span className="text-slate-400 leading-relaxed pt-1">{contactData.headOfficeAddress}</span>
               </li>
-              <li className="flex items-center gap-3 group">
+              <li className="flex items-start gap-3 group">
                 <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 group-hover:border-primary/30 transition-colors">
                   <Phone size={14} className="text-primary" />
                 </div>
-                <a href={`tel:${contactData.primaryPhone.replace(/\s/g,'')}`} className="text-slate-400 hover:text-white transition-colors truncate pt-1">
-                  {contactData.primaryPhone}
-                </a>
+                <div className="text-slate-400 pt-1 leading-relaxed">
+                  <a href={`tel:${contactData.primaryPhone ? contactData.primaryPhone.replace(/\s/g,'') : ''}`} className="hover:text-white transition-colors">
+                    {contactData.primaryPhone}
+                  </a>
+                  {contactData.alternatePhone?.trim() && (
+                    <>
+                      <span>, </span>
+                      <a href={`tel:${contactData.alternatePhone.replace(/\s/g,'')}`} className="hover:text-white transition-colors">
+                        {contactData.alternatePhone}
+                      </a>
+                    </>
+                  )}
+                </div>
               </li>
               <li className="flex items-center gap-3 group">
                 <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 group-hover:border-primary/30 transition-colors">
