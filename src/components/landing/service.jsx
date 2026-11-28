@@ -4,7 +4,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { 
-  CheckCircle2, 
   ArrowRight, 
   RotateCw, 
   RotateCcw, 
@@ -138,10 +137,10 @@ function ServiceFlipCard({ item, index, serviceUrl, contactData }) {
           <div className="absolute inset-0 bg-gradient-to-br from-[#f0f9ff]/90 via-[#e0f2fe]/40 to-[#c4ecfa]/30 pointer-events-none" />
           <div className="absolute inset-0 ring-1 ring-inset ring-primary/20 rounded-[2.2rem] pointer-events-none" />
 
-          {/* Back Header & Description */}
-          <div className="relative z-10">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-primary font-black text-[11px] uppercase tracking-widest">
+          {/* Back Header & Description (No crowded bullets - clean teaser focus) */}
+          <div className="relative z-10 flex-1 flex flex-col justify-start">
+            <div className="flex items-center justify-between mb-3">
+              <span className="px-3 py-1 bg-primary/10 text-primary text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider rounded-full border border-primary/25 shadow-xs">
                 {item.subtitle}
               </span>
               <button
@@ -150,7 +149,7 @@ function ServiceFlipCard({ item, index, serviceUrl, contactData }) {
                   e.stopPropagation();
                   setIsFlipped(false);
                 }}
-                className="action-btn text-slate-500 hover:text-primary bg-[#f0f9ff] hover:bg-white border border-primary/20 p-1.5 rounded-full transition-colors shadow-xs"
+                className="action-btn text-slate-500 hover:text-primary bg-white/90 hover:bg-white border border-primary/20 p-1.5 rounded-full transition-colors shadow-xs"
                 aria-label={`Flip back to front for ${item.title}`}
                 title="Flip back"
               >
@@ -158,23 +157,13 @@ function ServiceFlipCard({ item, index, serviceUrl, contactData }) {
               </button>
             </div>
 
-            <h3 className="text-2xl font-black text-slate-900 mb-2 tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-2.5 tracking-tight leading-snug">
               {item.title}
             </h3>
 
-            <p className="text-slate-600 font-medium text-xs sm:text-sm leading-relaxed mb-4">
+            <p className="text-slate-600 font-medium text-xs sm:text-sm leading-relaxed line-clamp-6">
               {item.backDescription}
             </p>
-
-            {/* Feature Badges */}
-            <div className="flex flex-col gap-2 mb-4">
-              {item.features.map((feature, i) => (
-                <div key={i} className="flex items-center gap-2.5 px-3 py-1.5 bg-[#f0f9ff] border border-primary/15 rounded-xl shadow-xs">
-                  <CheckCircle2 size={14} className="text-secondary shrink-0" />
-                  <span className="text-xs font-bold text-slate-700 tracking-wide">{feature}</span>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Back Actions (Connected with Live API Data) */}
@@ -361,8 +350,11 @@ const transformCategoryToCard = (cat) => {
     slug: cat.slug
   };
 
-  // 1. Title: real backend name
-  const title = cat.name || fallback.title;
+  // 1. Title: real backend name (safely sanitise typos such as "Clening")
+  let title = cat.name || fallback.title;
+  if (typeof title === 'string' && title.includes('Clening')) {
+    title = title.replace(/Clening/g, 'Cleaning');
+  }
 
   // 2. Subtitle: real badge/headerTitle from backend, or fallback
   const subtitle =
