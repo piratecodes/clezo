@@ -130,7 +130,7 @@ export default function Nav() {
   }, []);
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${(!isTransparentNavbarPage || isScrolled) ? 'bg-white/30 backdrop-blur-xl py-3 border-b border-white/40 shadow-sm' : 'bg-transparent py-4'}`} role="navigation" aria-label="Primary Navigation">
+    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${(!isTransparentNavbarPage || isScrolled) ? 'bg-white/30 backdrop-blur-xl py-3 border-b border-white/40 shadow-sm' : 'bg-transparent py-4'}`} role="navigation" aria-label="Primary Navigation">
       <div className="container flex items-center justify-between px-4 sm:px-6 lg:px-8">
 
         {/* LOGO */}
@@ -184,7 +184,7 @@ export default function Nav() {
         </Link>
 
         {/* --- DESKTOP ISLAND NAVIGATION --- */}
-        <div className="hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2">
+        <nav className="hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2">
           <ul
             className={`flex items-center p-1.5 border border-gray-100/50 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.08)] ${(!isTransparentNavbarPage || isScrolled) ? 'bg-white' : 'bg-white/60 text-white'}`}
             onMouseLeave={() => {
@@ -315,15 +315,15 @@ export default function Nav() {
               </Link>
             </li>
           </ul>
-        </div>
+        </nav>
 
         {/* --- ACTIONS & MOBILE --- */}
-        <div className="flex items-center space-x-3">
+        <nav className="flex items-center space-x-3">
           <Link href="/contact" className={`hidden sm:block ${(!isTransparentNavbarPage || isScrolled) ? 'bg-white text-on-surface-variant' : 'bg-white/60 text-on-surface-variant'} hover:bg-primary hover:text-white border border-outline-variant rounded-full font-bold text-sm px-6 py-2 transition-all shadow-sm`}>Contact Us</Link>
 
           <Disclosure as="div" className="md:hidden">
             {({ open, close }) => (
-              <>
+              <React.Fragment>
                 <DisclosureButton className="p-2 text-white outline-none">
                   {open ? <X size={28} /> : <Menu size={28} />}
                 </DisclosureButton>
@@ -377,12 +377,12 @@ export default function Nav() {
                     </div>
                   </DisclosurePanel>
                 </Transition>
-              </>
+              </React.Fragment>
             )}
           </Disclosure>
-        </div>
+        </nav>
 
       </div>
-    </nav>
+    </header>
   );
 }
