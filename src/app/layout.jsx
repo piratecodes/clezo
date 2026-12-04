@@ -90,7 +90,7 @@ export default function RootLayout({ children }) {
         <NextTopLoader color="#675fdf" initialPosition={0.08} crawlSpeed={200} height={3} crawl={true} showSpinner={false} easing="ease" speed={200} shadow="0 0 10px #f1a4c7,0 0 5px #f1a4c7" />
         <div className="w-full h-screen fixed inset-0 z-0">
           {/* <Threads amplitude={1} distance={0} enableMouseInteraction /> */}
-          <Particles particleCount={555} particleSpread={55} speed={0.5} particleColors={["#1a3fb0", "#1c1d6e"]} moveParticlesOnHover particleHoverFactor={1} alphaParticles={false} particleBaseSize={222} sizeRandomness={1} cameraDistance={55} disableRotation={false} />
+          <Particles particleCount={555} particleSpread={55} speed={0.5} particleColors={["#00aee6", "#0284c7", "#0087b3", "#0ea5e9", "#0369a1"]} moveParticlesOnHover particleHoverFactor={1} alphaParticles={true} particleBaseSize={280} sizeRandomness={1} cameraDistance={55} disableRotation={false} />
         </div>
         <Nav />
         {children}

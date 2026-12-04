@@ -2,7 +2,8 @@
 import { useEffect, useRef } from 'react';
 import { Renderer, Camera, Geometry, Program, Mesh } from 'ogl';
 
-const defaultColors = ['#ffffff', '#ffffff', '#ffffff'];
+// Clezo brand sky-cyan & ocean-blue palette (outer rays stay visible on light surfaces while cores glow white)
+const defaultColors = ['#00aee6', '#0284c7', '#0ea5e9', '#0087b3', '#0369a1'];
 
 const hexToRgb = hex => {
   hex = hex.replace(/^#/, '');
@@ -53,7 +54,7 @@ const vertex = /* glsl */ `
     if (uSizeRandomness == 0.0) {
       gl_PointSize = uBaseSize;
     } else {
-      gl_PointSize = (uBaseSize * (1.0 + uSizeRandomness * (random.x - 0.5))) / length(mvPos.xyz);
+      gl_PointSize = (uBaseSize * (1.0 + uSizeRandomness * (random.x - 0.5))) / max(length(mvPos.xyz), 0.1);
     }
 
     gl_Position = projectionMatrix * mvPos;
@@ -72,18 +73,24 @@ const fragment = /* glsl */ `
     vec2 uv = gl_PointCoord.xy;
     vec2 p = uv - vec2(0.5);
     
-    // Create a 4-pointed star/sparkle shape
+    // 4-pointed astroid sparkle shape matching Clezo brand sparkles
     float shape = sqrt(abs(p.x)) + sqrt(abs(p.y));
-    
-    if(uAlphaParticles < 0.5) {
-      if(shape > 0.7072) {
-        discard;
-      }
-      gl_FragColor = vec4(vColor + 0.2 * sin(uv.yxx + uTime + vRandom.y * 6.28), 1.0);
-    } else {
-      float starAlpha = smoothstep(0.7072, 0.55, shape) * 0.8;
-      gl_FragColor = vec4(vColor + 0.2 * sin(uv.yxx + uTime + vRandom.y * 6.28), starAlpha);
+    if (shape > 0.7072) {
+      discard;
     }
+
+    // Smooth anti-aliased edge while keeping star arms crisp and visible
+    float edgeAlpha = 1.0 - smoothstep(0.62, 0.7072, shape);
+
+    // Glistening white core transitioning into Clezo cyan/blue outer points
+    float core = 1.0 - smoothstep(0.0, 0.44, shape);
+    vec3 starColor = mix(vColor, vec3(1.0), core * 0.85);
+
+    // Subtle per-star twinkle animation
+    float twinkle = 0.65 + 0.35 * sin(uTime * 1.8 + vRandom.y * 6.2831);
+    float alpha = edgeAlpha * mix(0.92, twinkle, uAlphaParticles);
+
+    gl_FragColor = vec4(starColor, alpha);
   }
 `;
 
@@ -100,10 +107,11 @@ const Particles = ({
   cameraDistance = 20,
   disableRotation = false,
   pixelRatio = 1,
-  className
+  className = ''
 }) => {
   const containerRef = useRef(null);
   const mouseRef = useRef({ x: 0, y: 0 });
+  const colorsKey = Array.isArray(particleColors) ? particleColors.join(',') : '';
 
   useEffect(() => {
     const container = containerRef.current;
@@ -122,8 +130,8 @@ const Particles = ({
     camera.position.set(0, 0, cameraDistance);
 
     const resize = () => {
-      const width = container.clientWidth;
-      const height = container.clientHeight;
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || window.innerHeight;
       renderer.setSize(width, height);
       camera.perspective({ aspect: gl.canvas.width / gl.canvas.height });
     };
@@ -131,14 +139,13 @@ const Particles = ({
     resize();
 
     const handleMouseMove = e => {
-      const rect = container.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      const x = (e.clientX / window.innerWidth) * 2 - 1;
+      const y = -((e.clientY / window.innerHeight) * 2 - 1);
       mouseRef.current = { x, y };
     };
 
     if (moveParticlesOnHover) {
-      container.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
     }
 
     const count = particleCount;
@@ -218,7 +225,7 @@ const Particles = ({
     return () => {
       window.removeEventListener('resize', resize);
       if (moveParticlesOnHover) {
-        container.removeEventListener('mousemove', handleMouseMove);
+        window.removeEventListener('mousemove', handleMouseMove);
       }
       cancelAnimationFrame(animationFrameId);
       if (container.contains(gl.canvas)) {
@@ -230,6 +237,7 @@ const Particles = ({
     particleCount,
     particleSpread,
     speed,
+    colorsKey,
     moveParticlesOnHover,
     particleHoverFactor,
     alphaParticles,
