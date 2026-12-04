@@ -38,7 +38,7 @@ export default function AboutSection() {
 
   return (
     <section 
-      className="py-28 md:py-32 relative z-10 w-full bg-gradient-to-b from-[#f8fafc] via-[#f0f9ff]/30 to-transparent overflow-hidden"
+      className="py-28 md:py-32 relative z-10 w-full bg-linear-to-b from-[#f8fafc] via-[#f0f9ff]/30 to-transparent overflow-hidden"
       aria-label="About Clezo Express Laundry"
     >
       
@@ -47,7 +47,7 @@ export default function AboutSection() {
         <motion.div 
           animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="w-[1000px] h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/30 via-secondary/15 to-transparent blur-[100px]"
+          className="w-[1000px] h-full bg-[radial-linear(ellipse_at_top,_var(--tw-linear-stops))] from-primary/30 via-secondary/15 to-transparent blur-[100px]"
         />
       </div>
 
@@ -65,13 +65,13 @@ export default function AboutSection() {
           {/* TILE 1: Main Story Narrative & CTA (Spans 2 cols, 2 rows) */}
           <motion.div 
             variants={itemVariants} 
-            className="md:col-span-2 lg:col-span-2 row-span-2 rounded-[2.5rem] bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-2xl border border-primary/20 p-8 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden group shadow-[0_10px_40px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_50px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-500"
+            className="md:col-span-2 lg:col-span-2 row-span-2 rounded-[2.5rem] bg-linear-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-2xl border border-primary/20 p-8 sm:p-10 lg:p-12 flex flex-col justify-between relative overflow-hidden group shadow-[0_10px_40px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_50px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-500"
           >
             {/* Color Splash / Ambient Radial Glare */}
             <motion.div 
               animate={{ rotate: [0, 90, 0] }}
               transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-              className="absolute -top-10 -left-10 w-[150%] h-[150%] bg-[conic-gradient(at_top_left,_var(--tw-gradient-stops))] from-primary/20 via-secondary/10 to-transparent blur-[80px] rounded-full -z-10 pointer-events-none"
+              className="absolute -top-10 -left-10 w-[150%] h-[150%] bg-[conic-linear(at_top_left,_var(--tw-linear-stops))] from-primary/20 via-secondary/10 to-transparent blur-[80px] rounded-full -z-10 pointer-events-none"
             />
             <motion.div 
               animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
@@ -87,21 +87,15 @@ export default function AboutSection() {
               </div>
 
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-black text-slate-900 leading-[1.1] tracking-tight uppercase">
-                Built on <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Research.</span> <br/>
-                Driven by <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-primary">Trust.</span>
+                Memories Deserve <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">Gentler </span>
+                Fabric <span className="text-transparent bg-clip-text bg-linear-to-r from-secondary to-primary">Care</span>
               </h2>
             </div>
 
             {/* Editorial Description */}
             <div className="relative z-10 my-6 space-y-4 text-slate-600 text-sm md:text-base font-medium leading-relaxed">
               <p>
-                Clezo began with a simple question in 2018: <strong className="text-slate-800 font-bold">Why can&apos;t garment care be better?</strong>
-              </p>
-              <p>
-                What followed was nearly three years of research into garment-care technologies, machinery, cleaning methods and customer expectations. In 2020, that vision became reality with the launch of our first live store.
-              </p>
-              <p>
-                Today, Clezo continues to evolve through specialised garment-care services, modern cleaning technologies and a growing vision for professional garment care across India.
+                Every outfit holds a story - a family wedding, a career milestone, or your child's favourite plush toy. Harsh chemicals fade colours and weaken delicate threads. For 6 years, Clezo's eco-friendly hydrocarbon dry cleaning has lifted stubborn stains while keeping fabrics soft, vibrant, and skin-safe.
               </p>
             </div>
 
@@ -124,9 +118,9 @@ export default function AboutSection() {
             <div className="relative z-10 pt-2">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-primary to-secondary text-white font-black text-xs uppercase tracking-widest rounded-full shadow-[0_10px_25px_rgba(0,174,230,0.3)] hover:shadow-[0_15px_35px_rgba(0,174,230,0.45)] hover:scale-105 active:scale-95 transition-all duration-300 w-fit group/btn"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-linear-to-r from-primary to-secondary text-white font-black text-xs uppercase tracking-widest rounded-full shadow-[0_10px_25px_rgba(0,174,230,0.3)] hover:shadow-[0_15px_35px_rgba(0,174,230,0.45)] hover:scale-105 active:scale-95 transition-all duration-300 w-fit group/btn"
               >
-                <span>Discover Our Story</span>
+                <span>Explore Our 6-Year Story</span>
                 <ArrowRight size={15} className="group-hover/btn:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -144,7 +138,7 @@ export default function AboutSection() {
               className="absolute inset-0 bg-primary/20 blur-[60px] -z-10 pointer-events-none"
             />
             
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent z-10 pointer-events-none transition-opacity duration-500 group-hover:opacity-75" />
+            <div className="absolute inset-0 bg-linear-to-t from-slate-950/85 via-slate-950/20 to-transparent z-10 pointer-events-none transition-opacity duration-500 group-hover:opacity-75" />
             
             <Image 
               src={AboutImage} 
@@ -174,15 +168,15 @@ export default function AboutSection() {
           {/* TILE 3: Supporting Highlight 1 — 2018 The Beginning (Spans 1 col, 1 row) */}
           <motion.div 
             variants={itemVariants} 
-            className="md:col-span-1 lg:col-span-1 row-span-1 rounded-[2.5rem] bg-gradient-to-br from-white/95 via-[#f0f9ff]/90 to-[#e0f2fe]/80 backdrop-blur-xl border border-primary/25 p-7 flex flex-col items-center justify-center text-center relative overflow-hidden group shadow-[0_10px_30px_rgba(0,174,230,0.08)] hover:shadow-[0_20px_50px_rgba(0,174,230,0.18)] hover:border-primary/40 hover:-translate-y-1 transition-all duration-500"
+            className="md:col-span-1 lg:col-span-1 row-span-1 rounded-[2.5rem] bg-linear-to-br from-white/95 via-[#f0f9ff]/90 to-[#e0f2fe]/80 backdrop-blur-xl border border-primary/25 p-7 flex flex-col items-center justify-center text-center relative overflow-hidden group shadow-[0_10px_30px_rgba(0,174,230,0.08)] hover:shadow-[0_20px_50px_rgba(0,174,230,0.18)] hover:border-primary/40 hover:-translate-y-1 transition-all duration-500"
           >
             <motion.div 
               animate={{ scale: [1, 1.25, 1], opacity: [0.4, 0.8, 0.4] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/30 via-secondary/15 to-transparent blur-[35px] -z-10 pointer-events-none"
+              className="absolute inset-0 bg-[radial-linear(circle_at_center,_var(--tw-linear-stops))] from-primary/30 via-secondary/15 to-transparent blur-[35px] -z-10 pointer-events-none"
             />
             
-            <span className="text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-primary to-secondary drop-shadow-sm mb-1 group-hover:scale-105 transition-transform duration-300">
+            <span className="text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-linear-to-br from-primary to-secondary drop-shadow-sm mb-1 group-hover:scale-105 transition-transform duration-300">
               2018
             </span>
             <h3 className="text-slate-900 font-extrabold text-sm uppercase tracking-wider mb-1">
@@ -196,7 +190,7 @@ export default function AboutSection() {
           {/* TILE 4: Supporting Highlight 2 — 3 Years Research & Prep (Spans 2 cols, 1 row) */}
           <motion.div 
             variants={itemVariants} 
-            className="md:col-span-2 lg:col-span-2 row-span-1 rounded-[2.5rem] bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/75 backdrop-blur-xl border border-primary/25 p-7 sm:p-8 flex items-center justify-between group overflow-hidden relative shadow-[0_10px_40px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_50px_rgba(0,174,230,0.16)] hover:border-primary/40 hover:-translate-y-1 transition-all duration-500"
+            className="md:col-span-2 lg:col-span-2 row-span-1 rounded-[2.5rem] bg-linear-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/75 backdrop-blur-xl border border-primary/25 p-7 sm:p-8 flex items-center justify-between group overflow-hidden relative shadow-[0_10px_40px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_50px_rgba(0,174,230,0.16)] hover:border-primary/40 hover:-translate-y-1 transition-all duration-500"
           >
             <motion.div 
               animate={{ x: [0, -50, 0], scale: [1, 1.2, 1], opacity: [0.35, 0.65, 0.35] }}
@@ -225,7 +219,7 @@ export default function AboutSection() {
           {/* TILE 5: Supporting Highlight 3 — 2020 First Live Store (Spans 1 col, 1 row) */}
           <motion.div 
             variants={itemVariants} 
-            className="md:col-span-3 lg:col-span-1 row-span-1 rounded-[2.5rem] bg-gradient-to-br from-white/95 via-[#f0f9ff]/90 to-[#e0f2fe]/80 backdrop-blur-xl border border-primary/25 p-7 flex flex-col justify-center gap-2 group transition-all duration-500 shadow-[0_10px_40px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_50px_rgba(0,174,230,0.18)] hover:border-primary/40 hover:-translate-y-1 relative overflow-hidden text-center sm:text-left lg:text-center"
+            className="md:col-span-3 lg:col-span-1 row-span-1 rounded-[2.5rem] bg-linear-to-br from-white/95 via-[#f0f9ff]/90 to-[#e0f2fe]/80 backdrop-blur-xl border border-primary/25 p-7 flex flex-col justify-center gap-2 group transition-all duration-500 shadow-[0_10px_40px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_50px_rgba(0,174,230,0.18)] hover:border-primary/40 hover:-translate-y-1 relative overflow-hidden text-center sm:text-left lg:text-center"
           >
             <motion.div 
               animate={{ scale: [1, 1.4, 1], opacity: [0.35, 0.7, 0.35] }}

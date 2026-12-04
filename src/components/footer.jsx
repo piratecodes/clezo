@@ -4,10 +4,36 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { FaFacebookSquare, FaInstagram, FaTwitter, FaLinkedin } from 'react-icons/fa';
-import { MapPin, Phone, Mail, ArrowRight } from 'lucide-react';
+import { FaFacebookSquare, FaInstagram, FaTwitter, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
+import { MapPin, Phone, Mail, ArrowRight, Sparkles, ExternalLink, Building2 } from 'lucide-react';
 
 import icon from '@/assets/icon.png';
+
+const THANE_CENTRES = [
+  {
+    name: "Manpada",
+    address: "Ghodbunder Rd, Chitalsar, Thane West 400610"
+  },
+  {
+    name: "Panchpakhadi",
+    address: "Shop 17, Lakhani's Empire Towers, LBS Marg, Teen Hath Naka, Thane 400602"
+  },
+  {
+    name: "Hiranandani Estate",
+    address: "Shop 5, Penrose Building, Ghodbunder Rd, Thane West 400607"
+  }
+];
+
+const PUNE_CENTRES = [
+  {
+    name: "Mohammed Wadi",
+    address: "Shop 12 & 13, B-Wing, Raheja Circle, near Tribeca High Street, Pune 411060"
+  },
+  {
+    name: "Bhoslenagar",
+    address: "Siddha Sankul, 3, Range Hill Rd, Ashok Nagar, Pune 411007"
+  }
+];
 
 export default function Footer() {
   const [contactData, setContactData] = useState({
@@ -62,20 +88,161 @@ export default function Footer() {
 
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto relative z-10">
         
-        {/* Top Section: CTA / Branding */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-16 pb-12 border-b border-white/10">
-          <div>
-            <h2 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-tight uppercase">
-              Experience <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Clezo.</span>
-            </h2>
-            <p className="text-slate-400 max-w-xl font-medium leading-relaxed">
-              The absolute standard in premium hygiene products and facility management. Elevating spaces with unmatched quality.
-            </p>
+        {/* Top Section: 5 Centres Across Two Cities + WhatsApp Pickup Showcase */}
+        <div className="mb-14 pb-12 border-b border-white/10 space-y-8">
+          
+          {/* Header & Primary Booking Bar */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/15 border border-primary/30 text-primary text-[10px] sm:text-xs font-black uppercase tracking-widest mb-4 shadow-sm">
+                <Sparkles size={13} className="text-primary animate-pulse" />
+                <span>5 Centres Across Two Cities</span>
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-3 tracking-tight leading-[1.12]">
+                Visit Your Nearest{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#7dd3fc] to-secondary">
+                  Clezo Centre
+                </span>
+              </h2>
+
+              <p className="text-slate-300 text-sm sm:text-base font-medium leading-relaxed max-w-xl">
+                Drop by your neighbourhood store or schedule a doorstep pickup across Thane and Pune today.
+              </p>
+            </div>
+
+            {/* Central Booking Contacts & Primary WhatsApp CTA */}
+            <div className="flex flex-col sm:items-start lg:items-end gap-3 shrink-0">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                <a
+                  href="https://wa.me/919152337000"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 transition-colors"
+                >
+                  <FaWhatsapp size={14} className="text-emerald-400 shrink-0" />
+                  <span className="text-slate-400">WhatsApp Booking:</span>
+                  <strong className="text-white font-bold tracking-wide">9152337000</strong>
+                </a>
+
+                <a
+                  href="mailto:clezo.connect@gmail.com"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 transition-colors"
+                >
+                  <Mail size={13} className="text-primary shrink-0" />
+                  <strong className="text-white font-semibold">clezo.connect@gmail.com</strong>
+                </a>
+              </div>
+
+              <a
+                href="https://wa.me/919152337000?text=Hi%20Clezo%2C%20I%20would%20like%20to%20book%20a%20free%20doorstep%20pickup."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_10px_30px_rgba(0,174,230,0.35)] hover:shadow-[0_14px_38px_rgba(0,174,230,0.5)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300"
+              >
+                <FaWhatsapp size={17} />
+                <span>Book Free Pickup on WhatsApp</span>
+                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+              </a>
+            </div>
           </div>
-          <Link href="/contact" className="group flex items-center gap-3 bg-primary/10 hover:bg-primary border border-primary/30 hover:border-primary text-primary hover:text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest transition-all duration-300 shadow-[0_0_20px_rgba(0,174,230,0.15)] hover:shadow-[0_0_30px_rgba(0,174,230,0.4)] whitespace-nowrap">
-            Contact Us
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Link>
+
+          {/* Interactive City Hubs Grid: Thane (3) + Pune (2) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            
+            {/* Thane Centres (3 Centres) */}
+            <div className="lg:col-span-7 rounded-3xl bg-white/4 border border-primary/25 p-5 sm:p-6 backdrop-blur-md relative overflow-hidden hover:border-primary/45 transition-colors">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+                    <Building2 size={16} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm sm:text-base font-black text-white tracking-tight">
+                      Thane Centres
+                    </h3>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      3 Neighbourhood Stores
+                    </span>
+                  </div>
+                </div>
+
+                <a
+                  href="https://thane.clezo.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 hover:bg-primary text-primary hover:text-white border border-primary/30 text-xs font-bold transition-all"
+                >
+                  <span>thane.clezo.in</span>
+                  <ExternalLink size={11} />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {THANE_CENTRES.map((centre) => (
+                  <div
+                    key={centre.name}
+                    className="p-3.5 rounded-2xl bg-[#001a28]/70 border border-white/10 hover:border-primary/40 transition-colors flex flex-col justify-between gap-2 group/card"
+                  >
+                    <div className="flex items-center gap-1.5 text-white font-black text-xs sm:text-sm group-hover/card:text-primary transition-colors">
+                      <MapPin size={13} className="text-primary shrink-0" />
+                      <span>{centre.name}</span>
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-slate-300 font-medium leading-relaxed">
+                      {centre.address}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Pune Centres (2 Centres) */}
+            <div className="lg:col-span-5 rounded-3xl bg-white/[0.04] border border-primary/25 p-5 sm:p-6 backdrop-blur-md relative overflow-hidden hover:border-primary/45 transition-colors">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-white/10">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-secondary/20 border border-secondary/35 flex items-center justify-center text-[#7dd3fc]">
+                    <Building2 size={16} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm sm:text-base font-black text-white tracking-tight">
+                      Pune Centres
+                    </h3>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      2 Neighbourhood Stores
+                    </span>
+                  </div>
+                </div>
+
+                <a
+                  href="https://pune.clezo.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 hover:bg-primary text-primary hover:text-white border border-primary/30 text-xs font-bold transition-all"
+                >
+                  <span>pune.clezo.in</span>
+                  <ExternalLink size={11} />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {PUNE_CENTRES.map((centre) => (
+                  <div
+                    key={centre.name}
+                    className="p-3.5 rounded-2xl bg-[#001a28]/70 border border-white/10 hover:border-primary/40 transition-colors flex flex-col justify-between gap-2 group/card"
+                  >
+                    <div className="flex items-center gap-1.5 text-white font-black text-xs sm:text-sm group-hover/card:text-primary transition-colors">
+                      <MapPin size={13} className="text-primary shrink-0" />
+                      <span>{centre.name}</span>
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-slate-300 font-medium leading-relaxed">
+                      {centre.address}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
         </div>
 
         {/* Middle Section: Links & Info */}

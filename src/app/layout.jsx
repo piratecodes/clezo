@@ -10,6 +10,7 @@ import Particles from '@/components/particles'
 //Header & footer Files to add in layout.jsx
 import Nav from "@/components/nav";
 import Floating from "@/components/FloatingContact";
+import FloatingOfferBox from "@/components/FloatingOfferBox";
 import Footer from "@/components/footer";
 import ClezoBot from "@/components/ClezoBot";
 import { cn } from "@/utils/utils";
@@ -96,6 +97,7 @@ export default function RootLayout({ children }) {
         {children}
         <Toaster position="top-right" />
         <ClezoBot />
+        <FloatingOfferBox />
         <Floating />
         <Footer />
       </body>

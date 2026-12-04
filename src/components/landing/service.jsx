@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { 
@@ -9,8 +10,14 @@ import {
   RotateCcw, 
   MessageCircle, 
   Phone, 
-  Sparkles 
+  Sparkles,
+  CalendarCheck,
+  Droplets,
+  Truck
 } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
+
+import icon from '@/assets/icon.png';
 
 // Helper to format phone for WhatsApp wa.me links
 const cleanPhoneForWa = (num) => {
@@ -66,9 +73,9 @@ function ServiceFlipCard({ item, index, serviceUrl, contactData }) {
           isFlipped ? '[transform:rotateY(180deg)]' : '[transform:rotateY(0deg)]'
         }`}
       >
-        {/* FRONT FACE (Full-Bleed Image with Clezo Light Blue Gradient Overlay) */}
+        {/* FRONT FACE (Full-Bleed Image with Clezo Light Blue linear Overlay) */}
         <div
-          className="absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(0deg)] p-6 sm:p-7 rounded-[2.2rem] bg-gradient-to-b from-[#f8fcff] to-[#edf7fd] border border-primary/20 shadow-[0_10px_35px_rgba(0,174,230,0.08)] hover:shadow-[0_20px_50px_rgba(0,174,230,0.22)] hover:border-primary/50 transition-all duration-500 flex flex-col justify-between overflow-hidden"
+          className="absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(0deg)] p-6 sm:p-7 rounded-[2.2rem] bg-linear-to-b from-[#f8fcff] to-[#edf7fd] border border-primary/20 shadow-[0_10px_35px_rgba(0,174,230,0.08)] hover:shadow-[0_20px_50px_rgba(0,174,230,0.22)] hover:border-primary/50 transition-all duration-500 flex flex-col justify-between overflow-hidden"
         >
           {/* Full-Bleed Background Image */}
           <img
@@ -78,9 +85,9 @@ function ServiceFlipCard({ item, index, serviceUrl, contactData }) {
             className="absolute inset-0 w-full h-full object-cover transform group-hover/card:scale-110 transition-transform duration-1000 ease-out"
           />
 
-          {/* Clezo Signature Light Blue Gradient Overlays (Inspired by globals.css theme) */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#eaf6fd] via-[#f3f9fe]/92 via-55% to-[#e0f2fe]/10 pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#e0f2fe]/60 via-transparent to-transparent pointer-events-none" />
+          {/* Clezo Signature Light Blue linear Overlays (Inspired by globals.css theme) */}
+          <div className="absolute inset-0 bg-linear-to-t from-[#eaf6fd] via-[#f3f9fe]/92 via-55% to-[#e0f2fe]/10 pointer-events-none" />
+          <div className="absolute inset-0 bg-linear-to-b from-[#e0f2fe]/60 via-transparent to-transparent pointer-events-none" />
           <div className="absolute inset-0 ring-1 ring-inset ring-primary/15 rounded-[2.2rem] pointer-events-none" />
 
           {/* Front Content: Top Row */}
@@ -117,7 +124,7 @@ function ServiceFlipCard({ item, index, serviceUrl, contactData }) {
 
         {/* BACK FACE (Clezo Light Blue Glass with Subtle Image Backdrop) */}
         <div
-          className="absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)] p-6 sm:p-7 rounded-[2.2rem] bg-gradient-to-br from-[#f8fcff] via-[#f0f9ff] to-[#e1f3fd] border border-primary/35 shadow-[0_20px_50px_rgba(0,174,230,0.2)] flex flex-col justify-between overflow-hidden"
+          className="absolute inset-0 w-full h-full [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)] p-6 sm:p-7 rounded-[2.2rem] bg-linear-to-br from-[#f8fcff] via-[#f0f9ff] to-[#e1f3fd] border border-primary/35 shadow-[0_20px_50px_rgba(0,174,230,0.2)] flex flex-col justify-between overflow-hidden"
           onClick={(e) => {
             // Prevent flipping back when clicking interactive buttons or links
             if (e.target.closest('a') || e.target.closest('button.action-btn')) {
@@ -134,7 +141,7 @@ function ServiceFlipCard({ item, index, serviceUrl, contactData }) {
 
           {/* Clezo Signature Light Blue Glass Background Overlays */}
           <div className="absolute inset-0 bg-[#f4faff]/95 backdrop-blur-xl pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#f0f9ff]/90 via-[#e0f2fe]/40 to-[#c4ecfa]/30 pointer-events-none" />
+          <div className="absolute inset-0 bg-linear-to-br from-[#f0f9ff]/90 via-[#e0f2fe]/40 to-[#c4ecfa]/30 pointer-events-none" />
           <div className="absolute inset-0 ring-1 ring-inset ring-primary/20 rounded-[2.2rem] pointer-events-none" />
 
           {/* Back Header & Description (No crowded bullets - clean teaser focus) */}
@@ -171,7 +178,7 @@ function ServiceFlipCard({ item, index, serviceUrl, contactData }) {
             {/* Primary Action to Service Page */}
             <Link
               href={activeUrl}
-              className="inline-flex items-center justify-center gap-2 w-full py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-[0_5px_15px_rgba(0,174,230,0.35)] hover:shadow-[0_8px_20px_rgba(0,174,230,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 w-full py-3 bg-linear-to-r from-primary to-secondary text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-[0_5px_15px_rgba(0,174,230,0.35)] hover:shadow-[0_8px_20px_rgba(0,174,230,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
               onClick={(e) => e.stopPropagation()}
             >
               <span>View Service Details</span>
@@ -398,6 +405,248 @@ const transformCategoryToCard = (cat) => {
   };
 };
 
+const PROCESS_STEPS = [
+  {
+    num: "01",
+    title: "Book First",
+    description: "Share your Thane or Pune address and pick a convenient doorstep slot in 30 seconds.",
+    icon: FaWhatsapp,
+    accentIcon: CalendarCheck,
+  },
+  {
+    num: "02",
+    title: "Hydrocarbon Care",
+    description: "Each item is tagged, spot-treated, and processed in eco-safe hydrocarbon or individual wash drums.",
+    icon: Droplets,
+    accentIcon: Sparkles,
+  },
+  {
+    num: "03",
+    title: "Doorstep Delivery",
+    description: "Receive fresh, odour-free clothes neatly packed at your door—with free pickup and delivery above ₹500.",
+    icon: Truck,
+    accentIcon: ArrowRight,
+  }
+];
+
+function DoorstepProcessBanner({ waNumber, telNumber }) {
+  const [activeStep, setActiveStep] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.7 }}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="mt-16 sm:mt-20 p-6 sm:p-10 lg:p-14 bg-linear-to-br from-white/95 via-[#f0f9ff]/92 to-[#c4ecfa]/78 backdrop-blur-2xl border border-white/90 ring-1 ring-primary/25 rounded-[2.5rem] shadow-[0_24px_65px_rgba(0,174,230,0.14)] relative overflow-hidden group/banner"
+    >
+      {/* Living Ambient Glass Glows */}
+      <motion.div
+        animate={{ scale: [1, 1.15, 1], opacity: [0.35, 0.55, 0.35] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -top-24 -right-24 w-96 h-96 bg-primary/20 blur-[90px] rounded-full pointer-events-none"
+      />
+      <motion.div
+        animate={{ scale: [1, 1.2, 1], opacity: [0.25, 0.45, 0.25] }}
+        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -bottom-24 -left-24 w-96 h-96 bg-secondary/15 blur-[90px] rounded-full pointer-events-none"
+      />
+
+      {/* Architectural Corner-Bleed Clezo Logo Watermark */}
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-16 -right-14 w-64 h-64 sm:w-72 sm:h-72 pointer-events-none select-none z-0 opacity-[0.06] mix-blend-multiply -rotate-12 group-hover/banner:scale-105 group-hover/banner:-rotate-6 transition-transform duration-700"
+      >
+        <Image
+          src={icon}
+          alt=""
+          fill
+          sizes="288px"
+          className="object-contain"
+          draggable={false}
+        />
+      </div>
+
+      {/* Top Header Row: Badge, Headline, Description + Action Cluster */}
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 text-center lg:text-left">
+        <div className="max-w-2xl flex flex-col items-center lg:items-start">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/25 rounded-full font-bold text-[10px] sm:text-xs uppercase tracking-widest text-primary mb-4 shadow-xs">
+            <Sparkles size={13} className="text-secondary animate-pulse" />
+            <span>Simple 3-Step Doorstep Process</span>
+          </div>
+
+          <h3 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black text-slate-900 tracking-tight leading-[1.12] mb-3">
+            Fresh Clothes{" "}
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">
+              Without Stepping Out
+            </span>
+          </h3>
+
+          <p className="text-slate-600 font-medium text-sm sm:text-base leading-relaxed max-w-xl">
+            Convenience built around your busy week, from quick WhatsApp scheduling to crisp doorstep delivery.
+          </p>
+        </div>
+
+        {/* Live Actions Row */}
+        <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-3 shrink-0 w-full lg:w-auto">
+          <Link
+            href="/contact"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-linear-to-r from-primary to-secondary text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-full shadow-[0_10px_28px_rgba(0,174,230,0.35)] hover:shadow-[0_14px_38px_rgba(0,174,230,0.5)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 min-h-[48px] group/cta"
+          >
+            <span>Schedule Your Pickup Now</span>
+            <ArrowRight size={16} className="group-hover/cta:translate-x-1 transition-transform" />
+          </Link>
+
+          <div className="flex items-center gap-2.5 w-full sm:w-auto">
+            <a
+              href={`https://wa.me/${waNumber}?text=${encodeURIComponent('Hi Clezo, I would like to book a doorstep pickup.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Schedule on WhatsApp"
+              title="Message Clezo on WhatsApp"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3.5 bg-emerald-50/90 hover:bg-emerald-500 text-emerald-700 hover:text-white font-bold text-xs uppercase tracking-wider rounded-full border border-emerald-200 hover:border-emerald-500 shadow-xs transition-all duration-300 min-h-[48px]"
+            >
+              <FaWhatsapp size={17} />
+              <span className="sm:hidden lg:inline">WhatsApp</span>
+            </a>
+
+            <a
+              href={`tel:${telNumber}`}
+              aria-label="Call Clezo"
+              title="Call Clezo Customer Care"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3.5 bg-white/90 hover:bg-primary text-primary hover:text-white font-bold text-xs uppercase tracking-wider rounded-full border border-primary/25 hover:border-primary shadow-xs transition-all duration-300 min-h-[48px]"
+            >
+              <Phone size={15} />
+              <span className="sm:hidden lg:inline">Call Us</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Interactive 3-Step Pipeline */}
+      <div className="relative z-10">
+        {/* Desktop Animated Connecting Pipeline Track */}
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute top-11 left-[15%] right-[15%] h-1 rounded-full bg-primary/15 overflow-hidden z-0"
+        >
+          <motion.div
+            animate={{ x: ["-30%", "130%"] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
+            className="w-1/3 h-full rounded-full bg-linear-to-r from-transparent via-primary to-secondary shadow-[0_0_12px_rgba(0,174,230,0.9)]"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 relative z-10">
+          {PROCESS_STEPS.map((step, idx) => {
+            const StepIcon = step.icon;
+            const AccentIcon = step.accentIcon;
+            const isHighlighted = activeStep === idx;
+
+            return (
+              <motion.div
+                key={step.num}
+                onMouseEnter={() => {
+                  setActiveStep(idx);
+                  setIsPaused(true);
+                }}
+                onClick={() => setActiveStep(idx)}
+                whileHover={{ y: -6 }}
+                transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                className={`relative rounded-[1.85rem] p-6 sm:p-7 border backdrop-blur-xl transition-all duration-400 cursor-pointer overflow-hidden flex flex-col justify-between group/step ${
+                  isHighlighted
+                    ? 'bg-white/92 border-primary/45 shadow-[0_18px_45px_rgba(0,174,230,0.18)] ring-1 ring-primary/25'
+                    : 'bg-white/65 hover:bg-white/85 border-white/90 hover:border-primary/30 shadow-xs'
+                }`}
+              >
+                {/* Traveling Shimmer Sweep on Active Card */}
+                {isHighlighted && (
+                  <motion.div
+                    initial={{ x: "-100%" }}
+                    animate={{ x: "200%" }}
+                    transition={{ duration: 1.8, ease: "easeInOut" }}
+                    className="absolute inset-0 bg-linear-to-r from-transparent via-primary/10 to-transparent skew-x-12 pointer-events-none"
+                  />
+                )}
+
+                {/* Editorial Oversized Step Watermark */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-3 right-5 font-black text-5xl sm:text-6xl tracking-tighter select-none pointer-events-none transition-colors duration-300 ${
+                    isHighlighted ? 'text-primary/15' : 'text-slate-300/40'
+                  }`}
+                >
+                  {step.num}
+                </span>
+
+                {/* Top Icon Cluster */}
+                <div className="relative z-10 flex items-center gap-3 mb-6">
+                  <motion.div
+                    animate={isHighlighted ? { scale: [1, 1.08, 1], rotate: [0, -4, 4, 0] } : { scale: 1, rotate: 0 }}
+                    transition={{ duration: 0.6 }}
+                    className={`w-14 h-14 rounded-2xl flex items-center justify-center border shadow-sm transition-all duration-300 ${
+                      isHighlighted
+                        ? 'bg-linear-to-br from-primary to-secondary text-white border-transparent shadow-[0_8px_22px_rgba(0,174,230,0.35)]'
+                        : 'bg-white text-primary border-primary/20'
+                    }`}
+                  >
+                    <StepIcon size={24} />
+                  </motion.div>
+
+                  <div className="flex flex-col">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-primary flex items-center gap-1">
+                      <AccentIcon size={11} className="text-secondary" />
+                      <span>Step {step.num}</span>
+                    </span>
+                    <h4 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight leading-snug">
+                      {step.title}
+                    </h4>
+                  </div>
+                </div>
+
+                {/* Step Description */}
+                <p className="relative z-10 text-slate-600 text-xs sm:text-sm font-medium leading-relaxed">
+                  {step.description}
+                </p>
+
+                {/* Bottom Active Progress Bar */}
+                <div className="relative z-10 mt-5 pt-3 border-t border-primary/10 flex items-center justify-between">
+                  <span className={`text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                    isHighlighted ? 'text-primary' : 'text-slate-400'
+                  }`}>
+                    {isHighlighted ? 'Active Step' : `Phase ${step.num}`}
+                  </span>
+                  <div className="w-16 h-1.5 rounded-full bg-slate-200/70 overflow-hidden">
+                    <motion.div
+                      initial={false}
+                      animate={{ width: isHighlighted ? "100%" : "25%" }}
+                      transition={{ duration: 0.4, ease: "easeOut" }}
+                      className={`h-full rounded-full ${
+                        isHighlighted ? 'bg-linear-to-r from-primary to-secondary' : 'bg-slate-300'
+                      }`}
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function ServicesSection() {
   const [categories, setCategories] = useState([]);
   const [contactData, setContactData] = useState({
@@ -507,7 +756,7 @@ export default function ServicesSection() {
         <div className="flex flex-col items-center text-center mb-12 md:mb-16 relative z-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 md:px-5 md:py-2 bg-primary/10 border border-primary/20 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest shadow-sm mb-4">
             <Sparkles size={14} className="text-secondary" />
-            <span className="text-primary font-bold">OUR SPECIALISED SERVICES</span>
+            <span className="text-primary font-bold">Six Specialized Care Verticals</span>
           </div>
 
           <motion.h2 
@@ -517,7 +766,7 @@ export default function ServicesSection() {
             transition={{ duration: 0.6 }}
             className="text-3xl sm:text-4xl md:text-6xl font-black text-on-surface mb-4 md:mb-6 tracking-tight uppercase"
           >
-            Professional <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary drop-shadow-[0_0_15px_rgba(0,174,230,0.6)]">Garment Care</span>
+            Complete <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary drop-shadow-[0_0_15px_rgba(0,174,230,0.6)]">Wardrobe </span>and <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary drop-shadow-[0_0_15px_rgba(0,174,230,0.6)]">Home</span> Care
           </motion.h2>
 
           <motion.p 
@@ -525,9 +774,9 @@ export default function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-on-surface-variant text-base md:text-lg font-medium leading-relaxed max-w-2xl px-4"
+            className="text-on-surface-variant text-base md:text-lg font-medium leading-relaxed max-w-6xl px-4"
           >
-            Explore our expert garment, footwear, upholstery, and household care solutions, tailored for uncompromising quality and convenience.
+            Thoughtful doorstep dry cleaning, laundry by kilo, and steam press solutions tailored for delicate couture, daily wear, footwear, and living spaces.
           </motion.p>
         </div>
 
@@ -543,57 +792,8 @@ export default function ServicesSection() {
           ))}
         </div>
 
-        {/* Prominent Section-Level Schedule Pickup CTA Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.7 }}
-          className="mt-16 sm:mt-20 p-8 sm:p-12 bg-gradient-to-br from-[#f0f9ff]/90 via-[#f8fcff]/90 to-[#e0f2fe]/90 backdrop-blur-2xl border border-primary/25 rounded-[2.5rem] shadow-[0_15px_45px_rgba(0,174,230,0.1)] relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left"
-        >
-          {/* Ambient Glow */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-primary/20 blur-[80px] rounded-full pointer-events-none -z-10" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary/15 blur-[80px] rounded-full pointer-events-none -z-10" />
-
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full font-bold text-[10px] sm:text-xs uppercase tracking-widest text-primary mb-4 shadow-sm">
-              <Sparkles size={13} className="text-secondary" />
-              <span>Doorstep Pickup &amp; Delivery</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-on-surface tracking-tight mb-3">
-              Ready for Effortless <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Garment Care?</span>
-            </h3>
-            <p className="text-on-surface-variant font-medium text-sm sm:text-base leading-relaxed">
-              Schedule your doorstep pickup in 60 seconds. Our experts collect, care for, and deliver your refreshed garments with complete hygiene and transparency.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0 w-full sm:w-auto">
-            <Link
-              href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-black text-xs sm:text-sm uppercase tracking-widest rounded-full shadow-[0_10px_30px_rgba(0,174,230,0.35)] hover:shadow-[0_15px_40px_rgba(0,174,230,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 min-h-[48px]"
-            >
-              <span>Schedule Pickup</span>
-              <ArrowRight size={16} />
-            </Link>
-            <a
-              href={`https://wa.me/${waNumber}?text=${encodeURIComponent('Hi Clezo, I would like to schedule a garment pickup')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#f0f9ff] hover:bg-[#e0f2fe] text-slate-700 font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full border border-primary/20 shadow-xs hover:shadow transition-all duration-300 min-h-[48px]"
-            >
-              <MessageCircle size={16} className="text-emerald-500" />
-              <span>WhatsApp Us</span>
-            </a>
-            <a
-              href={`tel:${telNumber}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 bg-primary/10 hover:bg-primary/20 text-primary font-bold text-xs sm:text-sm uppercase tracking-wider rounded-full border border-primary/20 shadow-sm transition-all duration-300 min-h-[48px]"
-            >
-              <Phone size={16} className="text-primary" />
-              <span>Call Us</span>
-            </a>
-          </div>
-        </motion.div>
+        {/* Interactive 3-Step Doorstep Process CTA Showcase */}
+        <DoorstepProcessBanner waNumber={waNumber} telNumber={telNumber} />
 
       </div>
     </section>

@@ -130,7 +130,7 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${(!isTransparentNavbarPage || isScrolled) ? 'bg-white/30 backdrop-blur-xl py-2 border-b border-white/40 shadow-sm' : 'bg-transparent py-2.5'}`} role="navigation" aria-label="Primary Navigation">
+    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${(!isTransparentNavbarPage || isScrolled) ? 'bg-black/25 backdrop-blur-xl py-2 border-b border-white/40 shadow-sm' : 'bg-transparent py-2.5'}`} role="navigation" aria-label="Primary Navigation">
       <div className="container flex items-center justify-between px-4 sm:px-6 lg:px-8">
 
         {/* LOGO */}

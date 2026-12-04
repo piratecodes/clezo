@@ -12,85 +12,87 @@ import {
   MessageCircle, 
   Truck, 
   ExternalLink,
-  MapPin,
-  Mail,
-  Layers,
-  ArrowRight
+  Layers
 } from 'lucide-react';
 
 import icon from '@/assets/icon.png';
 
-// Ten Customer-Centric FAQs strictly aligned with Clezo's actual operational capabilities
+// Eleven Customer-Centric FAQs for Clezo Express Laundry
 const faqs = [
   {
     id: 1,
-    category: "General Services",
-    question: "What services does Clezo offer?",
-    answer: "Clezo offers professional garment-care services including hydrocarbon dry cleaning, shoe spa and leather care, curtains, sofa and carpet cleaning, laundry by kilo, steam pressing, and specialised care for soft toys and travel trolley bags."
+    category: "Cleaning & Garment Care",
+    question: "What is hydrocarbon dry cleaning, and how is it safer than regular dry cleaning?",
+    answer: "Hydrocarbon dry cleaning uses a gentle, PERC-free, biodegradable organic solvent instead of harsh petrochemicals. It leaves zero chemical odour, prevents colour fading and fabric shrinkage, and protects delicate fibres - making it ideal for silk sarees, bridal lehengas, woollens, and sensitive skin."
   },
   {
     id: 2,
     category: "Cleaning & Garment Care",
-    question: "What is hydrocarbon dry cleaning?",
-    answer: "Hydrocarbon dry cleaning is a specialised solvent-based cleaning process used for garments that require an alternative to conventional water-based washing. Clezo uses modern hydrocarbon-based dry-cleaning technology for specialised garment-care requirements."
+    question: "Why choose eco-friendly dry cleaning for delicate clothes and wedding outfits?",
+    answer: "Conventional chemical solvents can dull metallic zari, loosen sequin work, and stiffen fine fabrics over time. Clezo's eco-friendly dry cleaning lifts stubborn oil, haldi, and party stains while preserving original softness, embroidery shine, and garment fit."
   },
   {
     id: 3,
     category: "Cleaning & Garment Care",
-    question: "How do you decide which cleaning method is suitable for a garment?",
-    answer: "Different fabrics and garment constructions require different care. Garments are thoroughly assessed according to their fabric type, construction, embellishments, and care requirements before our team selects an appropriate cleaning method."
+    question: "How does Clezo care for silk, Paithani, and Banarasi sarees?",
+    answer: "Every silk, Paithani, or Banarasi saree undergoes individual fabric inspection, gentle spot treatment, PERC-free hydrocarbon dry cleaning, and precision saree roll press and polishing so pleats drape crisply without scorching shine."
   },
   {
     id: 4,
-    category: "General Services",
-    question: "Does Clezo clean shoes and leather products?",
-    answer: "Yes. Clezo offers dedicated Shoe Spa and Leather Care services, including cleaning for suitable sneakers, sports shoes, formal footwear, and leather accessories. Treatment depends on the material, construction, and condition of each item."
+    category: "Cleaning & Garment Care",
+    question: "Can heavy bridal lehengas and sherwanis be safely dry cleaned?",
+    answer: "Yes. Our bridal lehenga dry cleaning and sherwani dry cleaning processes protect zardosi embroidery, mirror work, velvet, and raw silk using controlled-temperature hydrocarbon cycles and cushioned steam finishing."
   },
   {
     id: 5,
-    category: "General Services",
-    question: "Can Clezo clean curtains, sofas and carpets?",
-    answer: "Yes. Clezo provides professional cleaning solutions for curtains, sofas, and carpets. The suitable cleaning method depends on the material, construction, and fabric condition of each household item."
+    category: "Services & Pricing",
+    question: "What is Clezo's dry cleaning price list and starting rate card?",
+    answer: "Hydrocarbon dry cleaning starts at ₹155 (up to ₹399+ for heavy sarees, suits, and lehengas), laundry by kilo is ₹199/kg (wash and fold / wash and iron), steam press is ₹45/piece, and shoe spa and leather care starts at ₹449."
   },
   {
     id: 6,
-    category: "Cleaning & Garment Care",
-    question: "What is Laundry by Kilo?",
-    answer: "Laundry by Kilo is a convenient service for everyday washable garments, with transparent pricing based on weight. The service includes professional washing, tumble drying, and neat wardrobe folding according to the applicable service process."
+    category: "Pickup & Delivery",
+    question: "How do I book doorstep dry cleaning pickup and delivery?",
+    isBooking: true,
+    answer: "Message Clezo on WhatsApp at 9152337000 with your pickup address and preferred time slot. Our rider collects your garments, tags every item, processes them at your nearest Clezo centre, and delivers them fresh and neatly packed to your door."
   },
   {
     id: 7,
-    category: "Cleaning & Garment Care",
-    question: "Does Clezo offer professional steam pressing?",
-    answer: "Yes. Clezo provides professional steam-pressing services using specialized steam equipment to help remove wrinkles and give suitable garments a crisp, well-presented finish."
+    category: "Pickup & Delivery",
+    question: "Is doorstep pickup and delivery free?",
+    answer: "Yes. Clezo provides free doorstep pickup and delivery across Thane and Pune on all orders of ₹500 and above."
   },
   {
     id: 8,
-    category: "General Services",
-    question: "Can Clezo clean soft toys and trolley bags?",
-    answer: "Yes. Clezo offers specialised sanitisation and care for soft toys and travel luggage. The treatment method is carefully selected according to the material, construction, and condition of the item."
+    category: "Services & Pricing",
+    question: "Can suede shoes, white sneakers, and leather handbags be dry cleaned safely?",
+    answer: "Yes. Clezo's specialized shoe spa and leather bag dry cleaning use fabric-specific conditioning, white sole brightening, and low-moisture sanitization to restore suede, nubuck, mesh sneakers, leather jackets, and designer handbags without stiffness or colour bleed."
   },
   {
     id: 9,
-    category: "Pickup & Locations",
-    question: "Where does Clezo currently operate?",
-    isLocation: true,
-    answer: "Clezo's listed service locations include:\n• Thane: Hiranandani Estate, Manpada, Pachpakhadi, and Teen Hath Naka.\n• Pune: Bhosle Nagar and the Undri area near Tribecca High Street Mall.\n\nCustomers should confirm pickup availability for their specific address before placing an order."
+    category: "Services & Pricing",
+    question: "Do you provide sofa dry cleaning, curtain dry cleaning, and carpet dry cleaning?",
+    answer: "Yes. Our low-moisture upholstery care removes dust mites, allergens, and spills from fabric sofas, leather couches, heavy curtains, and carpets without shrinking fibres or leaving damp odours."
   },
   {
     id: 10,
-    category: "Pickup & Locations",
-    question: "How can I schedule a pickup?",
-    isBooking: true,
-    answer: "Customers can use the Schedule Pickup option on the website or contact Clezo's customer-care team directly for convenient coordination."
+    category: "Services & Pricing",
+    question: "How does laundry by kilo work at Clezo?",
+    answer: "With laundry by kilo (₹199/kg), your everyday clothes are weighed transparently and washed in an individual drum - never mixed with other households - using fabric-safe detergents and softeners, then returned neatly folded or crisp on hangers."
+  },
+  {
+    id: 11,
+    category: "Services & Pricing",
+    question: "Do you offer trolley bag dry cleaning and soft toy dry cleaning?",
+    answer: "Yes. Clezo offers trolley bag dry cleaning for hard-shell suitcases, cabin luggage, and backpacks alongside soft toy dry cleaning for teddy bears, plush toys, and baby strollers using skin-safe sanitization."
   }
 ];
 
 const categories = [
   "All", 
-  "General Services", 
   "Cleaning & Garment Care", 
-  "Pickup & Locations"
+  "Services & Pricing", 
+  "Pickup & Delivery"
 ];
 
 // Helper to sanitise phone for WhatsApp links
@@ -138,7 +140,6 @@ export default function FaqSection() {
   const displayPhone = contactData.primaryPhone || '79000 04333';
   const telNumber = cleanPhoneForTel(displayPhone);
   const waNumber = cleanPhoneForWa(contactData.whatsappNumber || displayPhone);
-  const displayEmail = contactData.supportEmail || 'Clezo.connect@gmail.com';
 
   // Complete JSON-LD FAQ Schema for Google Rich Snippets & AEO
   const faqSchema = {
@@ -149,9 +150,7 @@ export default function FaqSection() {
       "name": faq.question,
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": faq.id === 10 
-          ? `Customers can use the Schedule Pickup option on the website or contact Clezo's customer-care team directly. Customer Care: ${displayPhone}, Email: ${displayEmail}.`
-          : faq.answer
+        "text": faq.answer
       }
     }))
   };
@@ -161,7 +160,7 @@ export default function FaqSection() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       
       <section 
-        className="py-20 sm:py-28 relative w-full bg-gradient-to-b from-transparent via-[#f0f9ff]/30 to-transparent" 
+        className="py-20 sm:py-28 relative w-full bg-linear-to-b from-transparent via-[#f0f9ff]/30 to-transparent" 
         aria-label="Frequently Asked Questions"
       >
         {/* Ambient Radial Glares container with overflow-hidden isolated to avoid breaking position:sticky */}
@@ -171,13 +170,13 @@ export default function FaqSection() {
         </div>
 
         {/* Full-width container without narrow max-w constraints */}
-        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        <div className="w-full max-w-345 mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
           
           <TabGroup defaultIndex={0} as="div" className="w-full">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-start">
               
               {/* ================= LEFT COLUMN: STICKY LEAD, TABS & QUICK HELP ================= */}
-              <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 lg:z-20 self-start space-y-6 sm:space-y-8 max-h-[calc(100vh-6.5rem)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 lg:z-20 self-start space-y-6 sm:space-y-7 lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 
                 {/* Header Information */}
                 <motion.div 
@@ -189,18 +188,18 @@ export default function FaqSection() {
                 >
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary/10 border border-primary/20 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest shadow-xs">
                     <HelpCircle size={13} className="text-secondary" />
-                    <span className="text-primary font-bold">KNOWLEDGE BASE &amp; FAQ</span>
+                    <span className="text-primary font-bold">Common Fabric Care Questions</span>
                   </div>
 
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
-                    Frequently Asked <br className="hidden sm:block" />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
-                      Questions.
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-[1.15]">
+                    Answers About Hydrocarbon <br className="hidden sm:block" />
+                    <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">
+                      Dry Cleaning.
                     </span>
                   </h2>
 
                   <p className="text-slate-600 font-medium text-sm sm:text-base leading-relaxed">
-                    Clear answers regarding our garment-care methods, cleaning technologies, operational locations, and pickup coordination.
+                    Everything you need to know about our eco-safe solvents, doorstep pickup rules, and delicate garment care.
                   </p>
                 </motion.div>
 
@@ -226,7 +225,7 @@ export default function FaqSection() {
                           className={({ selected }) => `
                             w-full flex items-center justify-between px-4 py-3 sm:py-3.5 rounded-2xl text-xs sm:text-sm font-bold text-left transition-all duration-200 cursor-pointer outline-none select-none
                             ${selected
-                              ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-[0_6px_20px_rgba(0,174,230,0.32)] translate-x-1.5'
+                              ? 'bg-linear-to-r from-primary to-secondary text-white shadow-[0_6px_20px_rgba(0,174,230,0.32)] translate-x-1.5'
                               : 'bg-white/80 hover:bg-white text-slate-700 hover:text-slate-900 border border-slate-200/80 hover:border-primary/30 shadow-xs'
                             }
                           `}
@@ -258,7 +257,7 @@ export default function FaqSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.2 }}
-                  className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/75 border border-primary/20 shadow-[0_8px_25px_rgba(0,174,230,0.06)] space-y-4 relative overflow-hidden group"
+                  className="p-5 sm:p-6 rounded-3xl bg-linear-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/75 border border-primary/20 shadow-[0_8px_25px_rgba(0,174,230,0.06)] space-y-4 relative overflow-hidden group"
                 >
                   {/* Subtle Sticky-Rail Logo Watermark */}
                   <div
@@ -294,7 +293,7 @@ export default function FaqSection() {
                       href="https://pickup-scheduler.quickdrycleaning.com/en/ClezoExpress/pickup"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-primary to-secondary text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-[0_4px_14px_rgba(0,174,230,0.3)] hover:shadow-[0_6px_20px_rgba(0,174,230,0.4)] hover:scale-[1.02] active:scale-98 transition-all"
+                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-linear-to-r from-primary to-secondary text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-[0_4px_14px_rgba(0,174,230,0.3)] hover:shadow-[0_6px_20px_rgba(0,174,230,0.4)] hover:scale-[1.02] active:scale-98 transition-all"
                     >
                       <Truck size={14} />
                       <span>Schedule Pickup</span>
@@ -349,7 +348,7 @@ export default function FaqSection() {
                             {({ open }) => (
                               <div className={`rounded-2xl sm:rounded-3xl border transition-all duration-300 overflow-hidden select-none ${
                                 open 
-                                  ? 'bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 border-primary/35 shadow-[0_8px_30px_rgba(0,174,230,0.08)]' 
+                                  ? 'bg-linear-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 border-primary/35 shadow-[0_8px_30px_rgba(0,174,230,0.08)]' 
                                   : 'bg-white/80 hover:bg-white border-slate-200/80 hover:border-primary/25 shadow-xs'
                               }`}>
                                 <DisclosureButton className="w-full p-5 sm:p-6 flex items-center justify-between text-left gap-4 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl sm:rounded-3xl">
@@ -394,34 +393,7 @@ export default function FaqSection() {
                                     unmount={false} 
                                     className="px-5 sm:px-6 pb-6 pt-1 text-slate-600 text-xs sm:text-sm font-medium leading-relaxed border-t border-slate-100/80"
                                   >
-                                    {faq.isLocation ? (
-                                      <div className="space-y-3.5">
-                                        <p>Clezo&apos;s listed service locations include:</p>
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                          <div className="p-3.5 rounded-2xl bg-white/90 border border-slate-100 shadow-xs flex items-start gap-2.5">
-                                            <MapPin size={17} className="text-secondary shrink-0 mt-0.5" />
-                                            <div>
-                                              <strong className="block text-slate-900 font-bold text-sm">Thane</strong>
-                                              <span className="text-slate-500 text-xs leading-normal">
-                                                Hiranandani Estate, Manpada, Pachpakhadi &amp; Teen Hath Naka
-                                              </span>
-                                            </div>
-                                          </div>
-                                          <div className="p-3.5 rounded-2xl bg-white/90 border border-slate-100 shadow-xs flex items-start gap-2.5">
-                                            <MapPin size={17} className="text-secondary shrink-0 mt-0.5" />
-                                            <div>
-                                              <strong className="block text-slate-900 font-bold text-sm">Pune</strong>
-                                              <span className="text-slate-500 text-xs leading-normal">
-                                                Bhosle Nagar &amp; Undri area (near Tribecca High Street Mall)
-                                              </span>
-                                            </div>
-                                          </div>
-                                        </div>
-                                        <p className="text-xs text-slate-500 italic pt-1">
-                                          Customers should confirm pickup availability for their specific address before placing an order.
-                                        </p>
-                                      </div>
-                                    ) : faq.isBooking ? (
+                                    {faq.isBooking ? (
                                       <div className="space-y-3.5">
                                         <p>{faq.answer}</p>
                                         <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -429,11 +401,20 @@ export default function FaqSection() {
                                             href="https://pickup-scheduler.quickdrycleaning.com/en/ClezoExpress/pickup"
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-primary to-secondary text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-xs hover:shadow transition-all"
+                                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-linear-to-r from-primary to-secondary text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-xs hover:shadow transition-all"
                                           >
                                             <Truck size={13} />
                                             <span>Online Pickup Scheduler</span>
                                             <ExternalLink size={12} />
+                                          </a>
+                                          <a
+                                            href="https://wa.me/919152337000?text=Hi%20Clezo%2C%20I%20would%20like%20to%20book%20a%20doorstep%20pickup."
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200/80 shadow-xs transition-colors"
+                                          >
+                                            <MessageCircle size={13} className="text-emerald-600" />
+                                            <span>WhatsApp: <strong className="text-emerald-900">9152337000</strong></span>
                                           </a>
                                           <a
                                             href={`tel:${telNumber}`}
@@ -441,13 +422,6 @@ export default function FaqSection() {
                                           >
                                             <Phone size={13} className="text-primary" />
                                             <span>Customer Care: <strong className="text-slate-900">{displayPhone}</strong></span>
-                                          </a>
-                                          <a
-                                            href={`mailto:${displayEmail}`}
-                                            className="inline-flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-xs transition-colors"
-                                          >
-                                            <Mail size={13} className="text-secondary" />
-                                            <span>{displayEmail}</span>
                                           </a>
                                         </div>
                                       </div>

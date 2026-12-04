@@ -63,7 +63,7 @@ export default function HeroSection() {
           className="mb-5 sm:mb-6 inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 rounded-full border border-white/20 backdrop-blur-md bg-white/10 text-white text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase shadow-lg"
         >
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
-          <span>PROFESSIONAL GARMENT CARE</span>
+          <span>6 Years of Eco-Safe Care</span>
         </motion.div>
 
         {/* Main Heading */}
@@ -71,10 +71,10 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black text-white mb-5 sm:mb-6 tracking-tighter leading-[0.95] md:leading-[0.9] mix-blend-difference"
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-5 sm:mb-6 tracking-tighter leading-[0.95] md:leading-[0.9] mix-blend-difference"
         >
-          Garment Care, <br />
-          <span className="text-primary drop-shadow-[0_0_20px_rgba(0,174,230,0.5)]">Redefined.</span>
+          Gentle Care for <br />
+          <span className="text-primary drop-shadow-[0_0_20px_rgba(0,174,230,0.5)]">Cherished Memories</span>
         </motion.h1>
         
         {/* Description */}
@@ -84,7 +84,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
           className="text-base sm:text-lg md:text-xl lg:text-2xl text-slate-200 mb-8 sm:mb-10 max-w-2xl font-medium drop-shadow-md leading-relaxed border-l-4 border-primary pl-4 sm:pl-6"
         >
-          From everyday laundry to specialised garment care, Clezo brings professional cleaning, thoughtful handling and convenient pickup and delivery together.
+          From your wedding lehenga and heirloom silk sarees to everyday wear, sneakers, and living room sofas, Clezo brings odourless, PERC-free hydrocarbon dry cleaning right to your doorstep across Thane and Pune.
         </motion.p>
         
         {/* Primary CTA: Schedule Pickup */}
@@ -97,7 +97,7 @@ export default function HeroSection() {
             href="/contact" 
             className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-black text-xs sm:text-sm uppercase tracking-widest rounded-full hover:scale-105 hover:shadow-[0_0_30px_rgba(0,174,230,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 transition-all duration-300 min-h-[48px]"
           >
-            <span>Schedule Pickup</span>
+            <span>Claim 20% OFF First Pickup</span>
             <svg 
               className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300 shrink-0" 
               fill="none" 
