@@ -276,6 +276,7 @@ export default function DynamicSections({ sections, faqs }) {
                               </div>
                             </Disclosure.Button>
                             <Transition
+                              unmount={false}
                               enter="transition duration-300 ease-out"
                               enterFrom="transform scale-95 opacity-0 -translate-y-2"
                               enterTo="transform scale-100 opacity-100 translate-y-0"
@@ -283,7 +284,7 @@ export default function DynamicSections({ sections, faqs }) {
                               leaveFrom="transform scale-100 opacity-100 translate-y-0"
                               leaveTo="transform scale-95 opacity-0 -translate-y-2"
                             >
-                              <Disclosure.Panel className="px-4 pb-4 text-slate-600 text-xs md:text-sm leading-relaxed">
+                              <Disclosure.Panel unmount={false} className="px-4 pb-4 text-slate-600 text-xs md:text-sm leading-relaxed">
                                 <div dangerouslySetInnerHTML={{ __html: faq.answer }} className="prose prose-sm prose-slate max-w-none" />
                               </Disclosure.Panel>
                             </Transition>

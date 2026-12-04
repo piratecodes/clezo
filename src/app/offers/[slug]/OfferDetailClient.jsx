@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import OfferSlugHero from '@/components/offers/slug/OfferSlugHero';
 import OfferSlugSteps from '@/components/offers/slug/OfferSlugSteps';
 import OfferSlugBody from '@/components/offers/slug/OfferSlugBody';
@@ -15,12 +16,12 @@ export default function OfferDetailClient({ offer }) {
       <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
         <h2 className="text-2xl font-bold text-slate-800 mb-2">Offer Not Found</h2>
         <p className="text-slate-500 mb-6">This promotion may have expired or is currently unavailable.</p>
-        <a 
+        <Link 
           href="/offers" 
           className="bg-primary hover:bg-primary-fixed-variant text-white px-6 py-2.5 rounded-full text-sm font-bold shadow-md transition-all"
         >
           View All Live Offers
-        </a>
+        </Link>
       </div>
     );
   }

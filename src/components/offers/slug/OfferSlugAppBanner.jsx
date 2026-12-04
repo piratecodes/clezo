@@ -1,8 +1,11 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
 import { Smartphone, QrCode, Star, Sparkles, CheckCircle2 } from 'lucide-react';
 import { motion } from 'framer-motion';
+
+import icon from '@/assets/icon.png';
 
 export default function OfferSlugAppBanner({ offer }) {
   const playStoreUrl = offer?.playStoreUrl || "https://play.google.com/store/apps/details?id=com.quickdrycleaning.clezo";
@@ -22,6 +25,21 @@ export default function OfferSlugAppBanner({ offer }) {
           <div className="absolute top-0 right-1/4 w-80 h-80 bg-primary/20 rounded-full blur-[90px] pointer-events-none" />
           <div className="absolute bottom-0 left-10 w-80 h-80 bg-emerald-500/15 rounded-full blur-[90px] pointer-events-none" />
 
+          {/* Architectural Clezo Logo Watermark */}
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-24 -right-16 w-80 h-80 pointer-events-none select-none z-0 opacity-[0.05] -rotate-12"
+          >
+            <Image
+              src={icon}
+              alt=""
+              fill
+              sizes="320px"
+              className="object-contain"
+              draggable={false}
+            />
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
             
             {/* Left Content */}
@@ -37,19 +55,13 @@ export default function OfferSlugAppBanner({ offer }) {
               </h2>
 
               <p className="text-slate-300 text-xs sm:text-sm md:text-base font-medium leading-relaxed">
-                Download the Clezo Express Laundry App on your Android or iPhone. Book free pickup in Thane and Pune, track each wash cycle live, and receive sanitized clothes in 24 hours.
+                Download the Clezo Express Laundry App on your Android or iPhone to explore garment-care services and connect with Clezo across Thane and Pune.
               </p>
 
-              {/* Star Rating */}
-              <div className="flex items-center gap-2 pt-1">
-                <div className="flex items-center text-amber-400 gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={14} fill="currentColor" />
-                  ))}
-                </div>
-                <span className="text-xs text-slate-400 font-bold">
-                  4.9 ★ Rating across 12,000+ app orders
-                </span>
+              {/* Verified App Availability */}
+              <div className="flex items-center gap-2 pt-1 text-xs text-slate-300 font-bold">
+                <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                <span>Available on Android &amp; iOS — Official Clezo Express Laundry App</span>
               </div>
 
               {/* Official Store Buttons */}

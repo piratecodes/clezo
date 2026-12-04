@@ -9,99 +9,96 @@ import UniversalOfferFaqs from '@/components/offers/UniversalOfferFaqs';
 import OfferAppBannerCard from '@/components/offers/OfferAppBannerCard';
 import OfferCtaSection from '@/components/offers/OfferCtaSection';
 
+// Fallback offers shown only when backend data is unavailable in dev/offline environments
 const FALLBACK_OFFERS = [
   {
     id: 1,
-    title: "Flat 30% Off On Your First Live Laundry Order",
-    headline: "Flat 30% Off On Your First Live Laundry Order in Thane & Pune",
+    title: "Flat 30% Off On Your First Clezo App Order",
+    headline: "Flat 30% Off On Your First Clezo App Order in Thane & Pune",
     slug: "flat-30-off-first-order",
-    badge: "Most Popular",
+    badge: "Welcome Offer",
     code: "CLEZO30",
     showCouponCode: true,
     discount: "30% OFF",
     discountType: "PERCENTAGE",
-    description: "Experience premium live laundry hygiene with an instant 30% flat discount on delicate dry cleaning, wash & iron, and steam sanitization.",
+    description: "Enjoy a promotional 30% discount on hydrocarbon dry cleaning, laundry by kilo, and steam pressing via the Clezo Mobile App.",
     terms: [
-      "Valid exclusively for bookings made via the Clezo Mobile App",
-      "Applicable on first order across Thane & Pune live stores",
+      "Valid for bookings made via the Clezo Mobile App",
+      "Applicable on first order across Thane & Pune service areas",
       "Minimum order value ₹499",
       "Cannot be combined with other promotional coupons"
     ],
     bannerImage: {
       url: "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=1200&q=80",
-      alt: "Clezo Live Laundry Offer"
+      alt: "Clezo Express Laundry Promotional Offer"
     },
-    bannerImageAlt: "Clezo Live Laundry Offer",
+    bannerImageAlt: "Clezo Express Laundry Promotional Offer",
     appStoreUrl: "https://apps.apple.com/in/app/clezo-express-laundry/id6756257943",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.quickdrycleaning.clezo",
-    endDate: new Date(Date.now() + 48 * 3600 * 1000).toISOString(),
-    claimedCount: 84,
-    maxClaims: 100,
+    isLimitedTime: false,
     isActive: true,
     isFeatured: true,
   },
   {
     id: 2,
-    title: "Instant ₹150 Flat Off On Express Dry Cleaning",
+    title: "Flat ₹150 Off On Hydrocarbon Dry Cleaning",
     headline: "Save ₹150 Flat On Designer & Formal Dry Cleaning",
     slug: "flat-150-off-express-dry-cleaning",
-    badge: "Limited Slots",
+    badge: "Dry Cleaning",
     code: "EXPRESS150",
     showCouponCode: true,
     discount: "₹150 FLAT",
     discountType: "FIXED",
-    description: "Get lightning-fast 24-hour turnaround on premium designer garments, suits, lehengas, and silk sarees.",
+    description: "Specialised hydrocarbon dry-cleaning care for designer garments, formal suits, lehengas, and delicate sarees.",
     terms: [
-      "Redeemable on the Clezo Android App & Store Pickup",
+      "Redeemable on the Clezo Mobile App",
       "Minimum order value ₹799",
-      "Free doorstep pickup and prompt express drop included"
+      "Subject to service availability in Thane & Pune"
     ],
     bannerImage: {
       url: "https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=1200&q=80",
-      alt: "Express Dry Cleaning Offer"
+      alt: "Hydrocarbon Dry Cleaning Offer"
     },
-    bannerImageAlt: "Express Dry Cleaning Offer",
+    bannerImageAlt: "Hydrocarbon Dry Cleaning Offer",
     appStoreUrl: "https://apps.apple.com/in/app/clezo-express-laundry/id6756257943",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.quickdrycleaning.clezo",
-    endDate: new Date(Date.now() + 72 * 3600 * 1000).toISOString(),
-    claimedCount: 62,
-    maxClaims: 75,
+    isLimitedTime: false,
     isActive: true,
     isFeatured: false,
   },
   {
     id: 3,
-    title: "Home Hygiene Festival: Flat 25% Off Curtains & Shoes",
-    headline: "Refresh Your Home & Shoes With 25% Off Sanitization",
+    title: "Home Upholstery & Shoe Care: Flat 25% Off",
+    headline: "Refresh Curtains, Carpets & Shoes With 25% Off",
     slug: "festival-curtains-shoes-care",
-    badge: "Weekend Special",
+    badge: "Specialised Care",
     code: "CARE25",
     showCouponCode: true,
     discount: "25% OFF",
     discountType: "PERCENTAGE",
-    description: "Deep ultrasonic shoe refurbishment and chemical-free steam sanitization for living room curtains and carpets.",
+    description: "Material-assessed cleaning for footwear and leather care, living room curtains, sofas, and carpets.",
     terms: [
       "Exclusive to Clezo Mobile App orders",
-      "Valid on Shoe Spa and Home Furnishing categories",
-      "Includes anti-bacterial germ shield treatment at zero extra charge"
+      "Valid on Shoe Spa and Home Upholstery categories",
+      "Cannot be combined with other promotional coupons"
     ],
     bannerImage: {
       url: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=1200&q=80",
-      alt: "Shoe & Curtain Care Special"
+      alt: "Shoe Spa & Curtain Care Special"
     },
-    bannerImageAlt: "Shoe & Curtain Care Special",
+    bannerImageAlt: "Shoe Spa & Curtain Care Special",
     appStoreUrl: "https://apps.apple.com/in/app/clezo-express-laundry/id6756257943",
     playStoreUrl: "https://play.google.com/store/apps/details?id=com.quickdrycleaning.clezo",
-    endDate: new Date(Date.now() + 96 * 3600 * 1000).toISOString(),
-    claimedCount: 45,
-    maxClaims: 50,
+    isLimitedTime: false,
     isActive: true,
     isFeatured: false,
   }
 ];
 
 export default function OffersClient({ initialOffers }) {
-  const rawOffers = Array.isArray(initialOffers) ? initialOffers : FALLBACK_OFFERS;
+  const rawOffers = Array.isArray(initialOffers)
+    ? initialOffers
+    : FALLBACK_OFFERS;
   const offers = [...rawOffers].sort((a, b) => {
     const timeA = new Date(a.updatedAt || a.createdAt || 0).getTime();
     const timeB = new Date(b.updatedAt || b.createdAt || 0).getTime();
@@ -112,7 +109,7 @@ export default function OffersClient({ initialOffers }) {
   return (
     <div className="min-h-screen text-slate-800 selection:bg-primary/20 selection:text-primary relative overflow-hidden">
       
-      {/* 1. Splide Banner Slider (No arrows, custom theme dots) */}
+      {/* 1. Splide Banner Slider */}
       <OfferBannerSlider offers={offers} />
 
       {/* 2. Urgency & Scarcity Live IST Ticker */}

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Tab } from '@headlessui/react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Sparkles, Check, ChevronRight } from 'lucide-react';
 
 function classNames(...classes) {
@@ -115,25 +115,24 @@ export default function ServiceProducts({ products = [] }) {
           </div>
 
           <Tab.Panels className="mt-4">
-            <AnimatePresence mode="wait">
-              {tags.map((tag, idx) => (
-                <Tab.Panel
-                  key={idx}
-                  as={motion.div}
-                  initial={{ opacity: 0, y: 20 }}
+            {tags.map((tag) => (
+              <Tab.Panel
+                key={tag}
+                unmount={false}
+                className="outline-none"
+              >
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.3 }}
-                  className="outline-none"
+                  className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6"
                 >
-                  <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
-                    {groupedProducts[tag].map((product) => (
-                      <ProductCard key={product.id} product={product} />
-                    ))}
-                  </div>
-                </Tab.Panel>
-              ))}
-            </AnimatePresence>
+                  {groupedProducts[tag].map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </motion.div>
+              </Tab.Panel>
+            ))}
           </Tab.Panels>
         </Tab.Group>
       </div>

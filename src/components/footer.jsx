@@ -2,8 +2,12 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
 import { FaFacebookSquare, FaInstagram, FaTwitter, FaLinkedin } from 'react-icons/fa';
 import { MapPin, Phone, Mail, ArrowRight } from 'lucide-react';
+
+import icon from '@/assets/icon.png';
 
 export default function Footer() {
   const [contactData, setContactData] = useState({
@@ -16,7 +20,8 @@ export default function Footer() {
     alternatePhone: '',
     supportEmail: 'support@clezo.in'
   });
-
+  const [isLogoHovered, setIsLogoHovered] = useState(false);
+  
   useEffect(() => {
     const fetchContactInfo = async () => {
       try {
@@ -39,6 +44,21 @@ export default function Footer() {
       {/* Ambient Magics */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 blur-[150px] rounded-full pointer-events-none -z-10" />
       <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-secondary/10 blur-[150px] rounded-full pointer-events-none -z-10" />
+
+      {/* Architectural Corner Logo Watermark */}
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-28 -right-24 w-[360px] h-[360px] sm:w-[440px] sm:h-[440px] pointer-events-none select-none z-0 opacity-[0.05] -rotate-12"
+      >
+        <Image
+          src={icon}
+          alt=""
+          fill
+          sizes="440px"
+          className="object-contain"
+          draggable={false}
+        />
+      </div>
 
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto relative z-10">
         
@@ -63,8 +83,54 @@ export default function Footer() {
           
           {/* Brand & Socials */}
           <div className="flex flex-col gap-4">
-            <Link href="/" className="inline-block">
-              <span className="text-3xl font-black text-white uppercase tracking-tighter">CLEZO</span>
+            
+            <Link
+              href="/"
+              className="flex items-center space-x-2 shrink-0 group"
+              onMouseEnter={() => setIsLogoHovered(true)}
+              onMouseLeave={() => setIsLogoHovered(false)}
+            >
+              <motion.div
+                animate={isLogoHovered ? { rotate: [0, -15, 15, -15, 0], scale: 1.1 } : { rotate: 0, scale: 1 }}
+                transition={{ duration: 0.5, ease: "easeInOut" }}
+              >
+                <Image
+                  src={icon}
+                  alt="Clezo Logo"
+                  className="h-16 w-auto object-contain filter brightness-200"
+                  draggable={false}
+                  priority
+                />
+              </motion.div>
+              <div className="relative overflow-hidden px-1 py-0.5 flex items-center">
+                
+                <span className={`relative z-10 self-center text-3xl font-black whitespace-nowrap tracking-widest uppercase transition-colors duration-500 ${isLogoHovered ? 'text-primary/10' : 'text-on-surface'}`}>
+                  Clezo
+                </span>
+    
+                
+                <motion.span
+                  className="absolute inset-0 z-20 self-center text-3xl font-black whitespace-nowrap tracking-widest uppercase bg-clip-text text-transparent pointer-events-none px-1 py-0.5 drop-shadow-sm"
+                  style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath fill='%237dd3fc' opacity='0.7' d='M0,45 Q50,65 100,45 T200,45 L200,150 L0,150 Z' /%3E%3Cpath fill='%2300aee6' d='M0,35 Q50,15 100,35 T200,35 L200,150 L0,150 Z' /%3E%3C/svg%3E")`,
+                    backgroundSize: '60px 150%',
+                    backgroundRepeat: 'repeat-x',
+                  }}
+                  initial={false}
+                  animate={{
+                    backgroundPositionX: ['0px', '-60px'],
+                    backgroundPositionY: isLogoHovered ? '-5px' : '20px',
+                    opacity: isLogoHovered ? 1 : 0
+                  }}
+                  transition={{
+                    backgroundPositionX: { ease: "linear", duration: 1, repeat: Infinity },
+                    backgroundPositionY: { duration: 0.6, type: "spring", bounce: 0.4 },
+                    opacity: { duration: 0.3 }
+                  }}
+                >
+                  Clezo
+                </motion.span>
+              </div>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400 font-medium">
               Join thousands of satisfied clients who trust Clezo for their daily hygiene, product, and management needs.

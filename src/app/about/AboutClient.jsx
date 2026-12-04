@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from 'react';
+import Image from 'next/image';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { 
   ArrowRight, 
@@ -18,6 +19,7 @@ import {
   CheckCircle2 
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import icon from '@/assets/icon.png';
 
 // Custom Magnetic Button Component
 const MagneticButton = ({ children, className, onClick }) => {
@@ -49,6 +51,7 @@ const MagneticButton = ({ children, className, onClick }) => {
 
   return (
     <motion.button
+      type="button"
       ref={ref}
       onMouseMove={handleMouse}
       onMouseLeave={reset}
@@ -109,11 +112,26 @@ export default function AboutClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.7 }}
-              className="w-full lg:w-1/2 bg-white/40 backdrop-blur-xl border border-white/60 p-6 sm:p-10 md:p-12 rounded-[2rem] md:rounded-[3rem] shadow-sm flex flex-col justify-center text-left"
+              className="w-full lg:w-1/2 bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-6 sm:p-10 md:p-12 rounded-[2rem] md:rounded-[3rem] shadow-[0_10px_35px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_50px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-500 flex flex-col justify-center text-left relative overflow-hidden group"
             >
-              <div className="space-y-4 md:space-y-6 text-on-surface-variant leading-relaxed font-medium text-sm md:text-base">
-                <p className="text-base md:text-lg text-slate-700 font-semibold leading-relaxed border-l-2 border-secondary pl-4">
-                  Every great journey begins with a question. Ours began in 2018: <span className="text-primary font-bold">Why can't garment care be better?</span>
+              {/* Subtle Architectural Clezo Logo Watermark */}
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-16 -right-16 w-64 h-64 sm:w-72 sm:h-72 pointer-events-none select-none z-0 opacity-[0.07] mix-blend-multiply -rotate-12 group-hover:scale-105 group-hover:-rotate-6 transition-transform duration-700"
+              >
+                <Image
+                  src={icon}
+                  alt=""
+                  fill
+                  sizes="288px"
+                  className="object-contain"
+                  draggable={false}
+                />
+              </div>
+
+              <div className="relative z-10 space-y-4 md:space-y-6 text-slate-600 leading-relaxed font-medium text-sm md:text-base">
+                <p className="text-base md:text-lg text-slate-800 font-semibold leading-relaxed border-l-2 border-secondary pl-4">
+                  Every great journey begins with a question. Ours began in 2018: <span className="text-primary font-bold">Why can&apos;t garment care be better?</span>
                 </p>
                 <p>
                   We envisioned a more professional, organised and customer-focused approach to an everyday service. After nearly three years of research into garment-care technologies, machinery and operational processes, that vision became reality with the launch of our first Clezo store in 2020.
@@ -176,12 +194,12 @@ export default function AboutClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-10 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm hover:bg-white/60 hover:shadow-md transition-all duration-300 flex flex-col items-center justify-center text-center group"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[1.5rem] md:rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_18px_40px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 flex flex-col items-center justify-center text-center group"
             >
               <span className="text-primary font-black text-3xl sm:text-4xl md:text-5xl leading-none mb-2 md:mb-3 group-hover:scale-105 transition-transform duration-300">
                 1,25,000+
               </span>
-              <span className="text-xs md:text-sm text-on-surface-variant font-bold uppercase tracking-widest">
+              <span className="text-xs md:text-sm text-slate-600 font-bold uppercase tracking-widest">
                 PICKUPS
               </span>
             </motion.div>
@@ -192,12 +210,12 @@ export default function AboutClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-10 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm hover:bg-white/60 hover:shadow-md transition-all duration-300 flex flex-col items-center justify-center text-center group"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[1.5rem] md:rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_18px_40px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 flex flex-col items-center justify-center text-center group"
             >
               <span className="text-secondary font-black text-3xl sm:text-4xl md:text-5xl leading-none mb-2 md:mb-3 group-hover:scale-105 transition-transform duration-300">
                 6,00,000+
               </span>
-              <span className="text-xs md:text-sm text-on-surface-variant font-bold uppercase tracking-widest">
+              <span className="text-xs md:text-sm text-slate-600 font-bold uppercase tracking-widest">
                 GARMENTS PROCESSED
               </span>
             </motion.div>
@@ -208,12 +226,12 @@ export default function AboutClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-10 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm hover:bg-white/60 hover:shadow-md transition-all duration-300 flex flex-col items-center justify-center text-center group"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[1.5rem] md:rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_18px_40px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 flex flex-col items-center justify-center text-center group"
             >
               <span className="text-primary font-black text-3xl sm:text-4xl md:text-5xl leading-none mb-2 md:mb-3 group-hover:scale-105 transition-transform duration-300">
                 25,000+
               </span>
-              <span className="text-xs md:text-sm text-on-surface-variant font-bold uppercase tracking-widest">
+              <span className="text-xs md:text-sm text-slate-600 font-bold uppercase tracking-widest">
                 HAPPY CUSTOMERS
               </span>
             </motion.div>
@@ -234,16 +252,16 @@ export default function AboutClient() {
               viewport={{ once: true, margin: "-50px" }}
               whileHover={{ y: -10 }}
               transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-sm hover:bg-white/60 transition-colors text-center md:text-left flex flex-col justify-between"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_45px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 text-center md:text-left flex flex-col justify-between"
             >
               <div>
-                <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-white/80 shadow-sm text-primary rounded-xl md:rounded-2xl flex items-center justify-center mb-6 mx-auto md:mx-0">
+                <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-primary/20 shadow-sm text-primary rounded-xl md:rounded-2xl flex items-center justify-center mb-6 mx-auto md:mx-0">
                   <FlaskConical size={24} />
                 </div>
-                <h3 className="text-lg md:text-xl font-black text-on-surface mb-3 md:mb-4">
+                <h3 className="text-lg md:text-xl font-black text-slate-900 mb-3 md:mb-4">
                   Advanced Garment-Care Technology
                 </h3>
-                <p className="text-on-surface-variant leading-relaxed font-medium text-sm md:text-base">
+                <p className="text-slate-600 leading-relaxed font-medium text-sm md:text-base">
                   Our investment in modern cleaning technologies, including hydrocarbon dry cleaning and wet-cleaning solutions, supports specialised garment care.
                 </p>
               </div>
@@ -256,16 +274,16 @@ export default function AboutClient() {
               viewport={{ once: true, margin: "-50px" }}
               whileHover={{ y: -10 }}
               transition={{ duration: 0.5, delay: 0.1, type: "spring", stiffness: 100 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-sm hover:bg-white/60 transition-colors text-center md:text-left flex flex-col justify-between"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_45px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 text-center md:text-left flex flex-col justify-between"
             >
               <div>
-                <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-white/80 shadow-sm text-secondary rounded-xl md:rounded-2xl flex items-center justify-center mb-6 mx-auto md:mx-0">
+                <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-primary/20 shadow-sm text-secondary rounded-xl md:rounded-2xl flex items-center justify-center mb-6 mx-auto md:mx-0">
                   <Settings size={24} />
                 </div>
-                <h3 className="text-lg md:text-xl font-black text-on-surface mb-3 md:mb-4">
+                <h3 className="text-lg md:text-xl font-black text-slate-900 mb-3 md:mb-4">
                   Professional Processes
                 </h3>
-                <p className="text-on-surface-variant leading-relaxed font-medium text-sm md:text-base">
+                <p className="text-slate-600 leading-relaxed font-medium text-sm md:text-base">
                   From garment assessment to cleaning and finishing, we focus on structured processes and consistent service standards.
                 </p>
               </div>
@@ -278,16 +296,16 @@ export default function AboutClient() {
               viewport={{ once: true, margin: "-50px" }}
               whileHover={{ y: -10 }}
               transition={{ duration: 0.5, delay: 0.2, type: "spring", stiffness: 100 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-sm hover:bg-white/60 transition-colors text-center md:text-left flex flex-col justify-between"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_45px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 text-center md:text-left flex flex-col justify-between"
             >
               <div>
-                <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-white/80 shadow-sm text-primary rounded-xl md:rounded-2xl flex items-center justify-center mb-6 mx-auto md:mx-0">
+                <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-primary/20 shadow-sm text-primary rounded-xl md:rounded-2xl flex items-center justify-center mb-6 mx-auto md:mx-0">
                   <Users size={24} />
                 </div>
-                <h3 className="text-lg md:text-xl font-black text-on-surface mb-3 md:mb-4">
+                <h3 className="text-lg md:text-xl font-black text-slate-900 mb-3 md:mb-4">
                   People Behind the Process
                 </h3>
-                <p className="text-on-surface-variant leading-relaxed font-medium text-sm md:text-base">
+                <p className="text-slate-600 leading-relaxed font-medium text-sm md:text-base">
                   Our journey is shaped by the teams, customer interactions and operational experience that help us continually improve.
                 </p>
               </div>
@@ -334,15 +352,15 @@ export default function AboutClient() {
                 </div>
                 
                 {/* Milestone Content Card */}
-                <div className="w-full bg-white/40 backdrop-blur-xl border border-white/60 p-6 sm:p-8 rounded-[2rem] shadow-sm hover:bg-white/60 hover:shadow-md transition-all duration-300 flex-1 flex flex-col justify-start">
+                <div className="w-full bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-6 sm:p-8 rounded-[2rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_18px_40px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 flex-1 flex flex-col justify-start">
                   <span className="text-primary font-black text-2xl md:text-3xl tracking-tight mb-2 block">
                     2018
                   </span>
-                  <h3 className="text-lg md:text-xl font-black text-on-surface mb-3">
+                  <h3 className="text-lg md:text-xl font-black text-slate-900 mb-3">
                     The Idea
                   </h3>
-                  <p className="text-on-surface-variant text-sm md:text-base leading-relaxed font-medium">
-                    A question sparked our journey: Why can't garment care be better?
+                  <p className="text-slate-600 text-sm md:text-base leading-relaxed font-medium">
+                    A question sparked our journey: Why can&apos;t garment care be better?
                   </p>
                 </div>
               </motion.div>
@@ -361,14 +379,14 @@ export default function AboutClient() {
                 </div>
                 
                 {/* Milestone Content Card */}
-                <div className="w-full bg-white/40 backdrop-blur-xl border border-white/60 p-6 sm:p-8 rounded-[2rem] shadow-sm hover:bg-white/60 hover:shadow-md transition-all duration-300 flex-1 flex flex-col justify-start">
+                <div className="w-full bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-6 sm:p-8 rounded-[2rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_18px_40px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 flex-1 flex flex-col justify-start">
                   <span className="text-secondary font-black text-2xl md:text-3xl tracking-tight mb-2 block">
                     2018–2020
                   </span>
-                  <h3 className="text-lg md:text-xl font-black text-on-surface mb-3">
-                    Research & Preparation
+                  <h3 className="text-lg md:text-xl font-black text-slate-900 mb-3">
+                    Research &amp; Preparation
                   </h3>
-                  <p className="text-on-surface-variant text-sm md:text-base leading-relaxed font-medium">
+                  <p className="text-slate-600 text-sm md:text-base leading-relaxed font-medium">
                     Nearly three years exploring garment-care technologies, machinery, cleaning methods and customer expectations.
                   </p>
                 </div>
@@ -388,14 +406,14 @@ export default function AboutClient() {
                 </div>
                 
                 {/* Milestone Content Card */}
-                <div className="w-full bg-white/40 backdrop-blur-xl border border-white/60 p-6 sm:p-8 rounded-[2rem] shadow-sm hover:bg-white/60 hover:shadow-md transition-all duration-300 flex-1 flex flex-col justify-start">
+                <div className="w-full bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-6 sm:p-8 rounded-[2rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_18px_40px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 flex-1 flex flex-col justify-start">
                   <span className="text-primary font-black text-2xl md:text-3xl tracking-tight mb-2 block">
                     2020
                   </span>
-                  <h3 className="text-lg md:text-xl font-black text-on-surface mb-3">
+                  <h3 className="text-lg md:text-xl font-black text-slate-900 mb-3">
                     First Live Store
                   </h3>
-                  <p className="text-on-surface-variant text-sm md:text-base leading-relaxed font-medium">
+                  <p className="text-slate-600 text-sm md:text-base leading-relaxed font-medium">
                     The Clezo vision became a real customer experience with the launch of our first live store.
                   </p>
                 </div>
@@ -435,21 +453,21 @@ export default function AboutClient() {
               viewport={{ once: true, margin: "-50px" }}
               whileHover={{ y: -6 }}
               transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] shadow-sm hover:bg-white/60 hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_18px_40px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-white/80 shadow-sm text-primary rounded-xl md:rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-primary/20 shadow-sm text-primary rounded-xl md:rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform">
                     <ShieldCheck size={24} />
                   </div>
-                  <span className="text-xs font-black tracking-widest text-slate-400 font-mono bg-white/60 px-3 py-1 rounded-full border border-white/80 shadow-xs">
+                  <span className="text-xs font-black tracking-widest text-slate-400 font-mono bg-white/80 px-3 py-1 rounded-full border border-primary/15 shadow-xs">
                     01
                   </span>
                 </div>
-                <h3 className="text-xl md:text-2xl font-black text-on-surface mb-3 group-hover:text-primary transition-colors duration-300">
+                <h3 className="text-xl md:text-2xl font-black text-slate-900 mb-3 group-hover:text-primary transition-colors duration-300">
                   Hydrocarbon Dry Cleaning
                 </h3>
-                <p className="text-on-surface-variant text-sm md:text-base leading-relaxed font-medium">
+                <p className="text-slate-600 text-sm md:text-base leading-relaxed font-medium">
                   Modern hydrocarbon dry-cleaning technology designed for specialised garment-care requirements and suitable fabric treatments.
                 </p>
               </div>
@@ -462,21 +480,21 @@ export default function AboutClient() {
               viewport={{ once: true, margin: "-50px" }}
               whileHover={{ y: -6 }}
               transition={{ duration: 0.5, delay: 0.1, type: "spring", stiffness: 100 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] shadow-sm hover:bg-white/60 hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_18px_40px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-white/80 shadow-sm text-secondary rounded-xl md:rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-primary/20 shadow-sm text-secondary rounded-xl md:rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform">
                     <Droplets size={24} />
                   </div>
-                  <span className="text-xs font-black tracking-widest text-slate-400 font-mono bg-white/60 px-3 py-1 rounded-full border border-white/80 shadow-xs">
+                  <span className="text-xs font-black tracking-widest text-slate-400 font-mono bg-white/80 px-3 py-1 rounded-full border border-primary/15 shadow-xs">
                     02
                   </span>
                 </div>
-                <h3 className="text-xl md:text-2xl font-black text-on-surface mb-3 group-hover:text-secondary transition-colors duration-300">
+                <h3 className="text-xl md:text-2xl font-black text-slate-900 mb-3 group-hover:text-secondary transition-colors duration-300">
                   Advanced Wet Cleaning
                 </h3>
-                <p className="text-on-surface-variant text-sm md:text-base leading-relaxed font-medium">
+                <p className="text-slate-600 text-sm md:text-base leading-relaxed font-medium">
                   Professional wet-cleaning methods that use carefully managed washing processes for garments suitable for water-based cleaning.
                 </p>
               </div>
@@ -489,21 +507,21 @@ export default function AboutClient() {
               viewport={{ once: true, margin: "-50px" }}
               whileHover={{ y: -6 }}
               transition={{ duration: 0.5, delay: 0.2, type: "spring", stiffness: 100 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] shadow-sm hover:bg-white/60 hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_18px_40px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-white/80 shadow-sm text-primary rounded-xl md:rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-primary/20 shadow-sm text-primary rounded-xl md:rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform">
                     <ClipboardCheck size={24} />
                   </div>
-                  <span className="text-xs font-black tracking-widest text-slate-400 font-mono bg-white/60 px-3 py-1 rounded-full border border-white/80 shadow-xs">
+                  <span className="text-xs font-black tracking-widest text-slate-400 font-mono bg-white/80 px-3 py-1 rounded-full border border-primary/15 shadow-xs">
                     03
                   </span>
                 </div>
-                <h3 className="text-xl md:text-2xl font-black text-on-surface mb-3 group-hover:text-primary transition-colors duration-300">
+                <h3 className="text-xl md:text-2xl font-black text-slate-900 mb-3 group-hover:text-primary transition-colors duration-300">
                   Professional Garment Assessment
                 </h3>
-                <p className="text-on-surface-variant text-sm md:text-base leading-relaxed font-medium">
+                <p className="text-slate-600 text-sm md:text-base leading-relaxed font-medium">
                   Garments require different levels of attention. Proper assessment helps determine suitable cleaning methods based on fabric, construction and care requirements.
                 </p>
               </div>
@@ -516,21 +534,21 @@ export default function AboutClient() {
               viewport={{ once: true, margin: "-50px" }}
               whileHover={{ y: -6 }}
               transition={{ duration: 0.5, delay: 0.3, type: "spring", stiffness: 100 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] shadow-sm hover:bg-white/60 hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_18px_40px_rgba(0,174,230,0.14)] hover:border-primary/40 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-white/80 shadow-sm text-secondary rounded-xl md:rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <div className="w-12 h-12 md:w-14 md:h-14 bg-white border border-primary/20 shadow-sm text-secondary rounded-xl md:rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform">
                     <CheckCircle2 size={24} />
                   </div>
-                  <span className="text-xs font-black tracking-widest text-slate-400 font-mono bg-white/60 px-3 py-1 rounded-full border border-white/80 shadow-xs">
+                  <span className="text-xs font-black tracking-widest text-slate-400 font-mono bg-white/80 px-3 py-1 rounded-full border border-primary/15 shadow-xs">
                     04
                   </span>
                 </div>
-                <h3 className="text-xl md:text-2xl font-black text-on-surface mb-3 group-hover:text-secondary transition-colors duration-300">
-                  Process & Finishing
+                <h3 className="text-xl md:text-2xl font-black text-slate-900 mb-3 group-hover:text-secondary transition-colors duration-300">
+                  Process &amp; Finishing
                 </h3>
-                <p className="text-on-surface-variant text-sm md:text-base leading-relaxed font-medium">
+                <p className="text-slate-600 text-sm md:text-base leading-relaxed font-medium">
                   Cleaning is only one part of garment care. Professional handling, finishing and quality checks contribute to a more complete service experience.
                 </p>
               </div>
@@ -546,10 +564,10 @@ export default function AboutClient() {
         <div className="container px-4 md:px-8 lg:px-0 relative z-10">
           
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-black text-slate-800 tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight">
               Our Core <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Philosophy</span>
             </h2>
-            <p className="text-slate-500 font-medium mt-4 max-w-2xl mx-auto text-lg">
+            <p className="text-slate-600 font-medium mt-4 max-w-2xl mx-auto text-lg">
               The driving forces behind every garment we process and every customer we serve.
             </p>
           </div>
@@ -563,16 +581,16 @@ export default function AboutClient() {
               viewport={{ once: true, margin: "-50px" }}
               whileHover={{ y: -10 }}
               transition={{ duration: 0.5, delay: 0.1, type: "spring", stiffness: 100 }}
-              className="bg-white/60 backdrop-blur-xl border border-white/80 p-8 md:p-10 rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_rgba(0,174,230,0.15)] hover:border-primary/30 transition-all duration-500 text-center group flex flex-col justify-between"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_40px_rgba(0,174,230,0.16)] hover:border-primary/40 transition-all duration-500 text-center group flex flex-col justify-between"
             >
               <div>
                 <div className="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6 mx-auto group-hover:bg-primary group-hover:text-white group-hover:rotate-6 transition-all duration-500 shadow-sm border border-primary/20 group-hover:border-transparent">
                   <Eye size={32} />
                 </div>
-                <h3 className="text-2xl font-black text-slate-800 mb-4 group-hover:text-primary transition-colors duration-300">
+                <h3 className="text-2xl font-black text-slate-900 mb-4 group-hover:text-primary transition-colors duration-300">
                   Our Vision
                 </h3>
-                <p className="text-slate-500 leading-relaxed font-medium">
+                <p className="text-slate-600 leading-relaxed font-medium">
                   To establish Clezo as a recognised Pan-India garment-care brand through technology, innovation, professional operations and a growing network.
                 </p>
               </div>
@@ -585,11 +603,11 @@ export default function AboutClient() {
               viewport={{ once: true, margin: "-50px" }}
               whileHover={{ y: -10 }}
               transition={{ duration: 0.5, delay: 0.2, type: "spring", stiffness: 100 }}
-              className="bg-slate-900 border border-slate-800 p-8 md:p-10 rounded-[2.5rem] shadow-xl hover:shadow-[0_20px_40px_rgba(150,50,230,0.3)] hover:border-secondary/50 transition-all duration-500 text-center group relative overflow-hidden flex flex-col justify-between"
+              className="bg-[#002333] border border-primary/25 p-8 md:p-10 rounded-[2.5rem] shadow-xl hover:shadow-[0_20px_40px_rgba(0,174,230,0.28)] hover:border-primary/50 transition-all duration-500 text-center group relative overflow-hidden flex flex-col justify-between"
             >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/20 blur-[40px] rounded-full pointer-events-none" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-[40px] rounded-full pointer-events-none" />
               <div>
-                <div className="w-16 h-16 bg-white/10 text-white rounded-2xl flex items-center justify-center mb-6 mx-auto group-hover:bg-secondary group-hover:text-white group-hover:-rotate-6 transition-all duration-500 shadow-sm relative z-10 border border-white/20 group-hover:border-transparent">
+                <div className="w-16 h-16 bg-white/10 text-white rounded-2xl flex items-center justify-center mb-6 mx-auto group-hover:bg-primary group-hover:text-white group-hover:-rotate-6 transition-all duration-500 shadow-sm relative z-10 border border-white/20 group-hover:border-transparent">
                   <Target size={32} />
                 </div>
                 <h3 className="text-2xl font-black text-white mb-4 transition-colors duration-300 relative z-10">
@@ -608,16 +626,16 @@ export default function AboutClient() {
               viewport={{ once: true, margin: "-50px" }}
               whileHover={{ y: -10 }}
               transition={{ duration: 0.5, delay: 0.3, type: "spring", stiffness: 100 }}
-              className="bg-white/60 backdrop-blur-xl border border-white/80 p-8 md:p-10 rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_40px_rgba(0,174,230,0.15)] hover:border-primary/30 transition-all duration-500 text-center group flex flex-col justify-between"
+              className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 backdrop-blur-xl border border-primary/20 p-8 md:p-10 rounded-[2.5rem] shadow-[0_10px_30px_rgba(0,174,230,0.06)] hover:shadow-[0_20px_40px_rgba(0,174,230,0.16)] hover:border-primary/40 transition-all duration-500 text-center group flex flex-col justify-between"
             >
               <div>
                 <div className="w-16 h-16 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-6 mx-auto group-hover:bg-primary group-hover:text-white group-hover:rotate-6 transition-all duration-500 shadow-sm border border-primary/20 group-hover:border-transparent">
                   <Heart size={32} />
                 </div>
-                <h3 className="text-2xl font-black text-slate-800 mb-4 group-hover:text-primary transition-colors duration-300">
+                <h3 className="text-2xl font-black text-slate-900 mb-4 group-hover:text-primary transition-colors duration-300">
                   Work Ethics
                 </h3>
-                <p className="text-slate-500 leading-relaxed font-medium">
+                <p className="text-slate-600 leading-relaxed font-medium">
                   To uphold honesty, reliability and responsibility in our customer relationships, service delivery and business operations.
                 </p>
               </div>
@@ -678,21 +696,36 @@ export default function AboutClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="bg-white/40 backdrop-blur-2xl border border-white/60 rounded-[2rem] md:rounded-[4rem] p-8 md:p-20 shadow-sm relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-12"
+            className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/75 backdrop-blur-2xl border border-primary/20 rounded-[2rem] md:rounded-[4rem] p-8 md:p-20 shadow-[0_15px_50px_rgba(0,174,230,0.08)] relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-12 group"
           >
             
             {/* Background Details */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/30 to-transparent opacity-50 blur-2xl pointer-events-none"></div>
 
+            {/* Subtle Architectural Clezo Logo Watermark */}
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-20 -left-16 w-72 h-72 sm:w-80 sm:h-80 pointer-events-none select-none z-0 opacity-[0.06] mix-blend-multiply -rotate-12 group-hover:scale-105 group-hover:-rotate-6 transition-transform duration-700"
+            >
+              <Image
+                src={icon}
+                alt=""
+                fill
+                sizes="320px"
+                className="object-contain"
+                draggable={false}
+              />
+            </div>
+
             {/* Left Content */}
             <div className="w-full lg:w-3/5 relative z-10 text-center lg:text-left flex flex-col items-center lg:items-start">
-              <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] md:text-xs uppercase tracking-[0.4em] mb-4 md:mb-6 bg-white/60 border border-white/80 shadow-sm px-4 md:px-5 py-2 rounded-full">
+              <div className="inline-flex items-center gap-2 text-primary font-black text-[10px] md:text-xs uppercase tracking-[0.4em] mb-4 md:mb-6 bg-white/80 border border-primary/20 shadow-sm px-4 md:px-5 py-2 rounded-full">
                 <Sparkles size={14} /> THE NEXT CHAPTER
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-on-surface leading-[1.1] tracking-tighter mb-6">
-                Let's Build the <br className="hidden sm:block" /> Next Chapter Together.
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.1] tracking-tighter mb-6">
+                Let&apos;s Build the <br className="hidden sm:block" /> Next Chapter Together.
               </h2>
-              <p className="text-slate-500 leading-relaxed font-medium text-base md:text-lg max-w-xl">
+              <p className="text-slate-600 leading-relaxed font-medium text-base md:text-lg max-w-xl">
                 We aspire to establish Clezo as a recognised Pan-India garment-care brand. We see every franchise partner as an entrepreneur building a business with the support of an established brand, operating systems, service standards and industry experience.
               </p>
             </div>

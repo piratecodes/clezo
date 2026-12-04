@@ -9,23 +9,23 @@ export default function OfferSlugBody({ offer }) {
 
   const guaranteeItems = [
     {
-      title: "Individual Machine Drums",
-      desc: "Zero clothes mixing. Your garments are sanitized in dedicated individual cycles.",
+      title: "Hydrocarbon Dry Cleaning",
+      desc: "Specialised solvent-based cleaning suited for delicate fabrics, designer wear, and formal garments.",
       icon: ShieldCheck
     },
     {
-      title: "German Eco-Friendly Solvents",
-      desc: "Preserves delicate fabric fibers, protects colors, and leaves zero chemical odor.",
+      title: "Fabric-Specific Assessment",
+      desc: "Every item is assessed for fabric, construction, and care requirements before selecting a cleaning method.",
       icon: Droplets
     },
     {
-      title: "24-Hour Express Turnaround",
-      desc: "Wash, steam press, and airtight packing delivered back within 24 business hours.",
+      title: "Professional Finishing",
+      desc: "Dedicated handling, steam pressing, and quality checks before your order is returned.",
       icon: Clock
     },
     {
-      title: "Live Video Feed & Hygiene Audit",
-      desc: "Watch our transparent, certified clean wash room in Thane and Pune.",
+      title: "Convenient Doorstep Logistics",
+      desc: "Streamlined pickup and delivery coordination across Clezo service locations in Thane and Pune.",
       icon: Sparkles
     }
   ];
@@ -63,10 +63,10 @@ export default function OfferSlugBody({ offer }) {
             className="mb-16 bg-white/25 backdrop-blur-xl p-8 sm:p-10 md:p-12 rounded-[2.5rem] border border-white/80 shadow-[0_15px_40px_rgba(0,35,51,0.05)]"
           >
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-4">
-              Premium Hygiene Laundry Delivered to Your Doorstep
+              Professional Garment Care Built on Research and Trust
             </h2>
             <p className="text-slate-600 text-sm md:text-base leading-relaxed font-medium">
-              At Clezo, we believe laundry shouldn&apos;t be a compromise on personal health or clothing longevity. Traditional laundry services bundle clothes from multiple households together, leading to cross-contamination, fiber wear, and dull fabrics. With this exclusive promotional offer, experience medical-grade drum isolation and eco-conscious care at an unbeatable discount.
+              At Clezo, we combine specialised garment-care equipment with structured inspection and finishing processes. From everyday laundry by kilo to hydrocarbon dry cleaning, shoe care, and household upholstery, every item receives care matched to its fabric and condition.
             </p>
           </motion.div>
         )}
@@ -80,7 +80,7 @@ export default function OfferSlugBody({ offer }) {
               viewport={{ once: true }}
               className="text-xl md:text-2xl font-black text-slate-900"
             >
-              The Clezo 4-Pillar Hygiene Guarantee
+              The Clezo 4-Pillar Care Standard
             </motion.h3>
             <motion.p 
               initial={{ opacity: 0, y: 15 }}

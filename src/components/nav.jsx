@@ -130,7 +130,7 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${(!isTransparentNavbarPage || isScrolled) ? 'bg-white/30 backdrop-blur-xl py-3 border-b border-white/40 shadow-sm' : 'bg-transparent py-4'}`} role="navigation" aria-label="Primary Navigation">
+    <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${(!isTransparentNavbarPage || isScrolled) ? 'bg-white/30 backdrop-blur-xl py-2 border-b border-white/40 shadow-sm' : 'bg-transparent py-2.5'}`} role="navigation" aria-label="Primary Navigation">
       <div className="container flex items-center justify-between px-4 sm:px-6 lg:px-8">
 
         {/* LOGO */}
@@ -147,18 +147,18 @@ export default function Nav() {
             <Image
               src={icon}
               alt="Clezo Logo"
-              className="h-8 w-auto object-contain filter brightness-200"
+              className="h-20 w-auto object-contain filter brightness-200"
               draggable={false}
               priority
             />
           </motion.div>
-          <div className="relative overflow-hidden px-1 py-0.5 flex items-center">
-            {/* Base Text */}
+          {/* <div className="relative overflow-hidden px-1 py-0.5 flex items-center">
+            
             <span className={`relative z-10 self-center text-xl font-black whitespace-nowrap tracking-widest uppercase transition-colors duration-500 ${isLogoHovered ? 'text-primary/10' : 'text-on-surface'}`}>
               Clezo
             </span>
 
-            {/* Magical Liquid Wave Fill */}
+            
             <motion.span
               className="absolute inset-0 z-20 self-center text-xl font-black whitespace-nowrap tracking-widest uppercase bg-clip-text text-transparent pointer-events-none px-1 py-0.5 drop-shadow-sm"
               style={{
@@ -180,13 +180,13 @@ export default function Nav() {
             >
               Clezo
             </motion.span>
-          </div>
+          </div> */}
         </Link>
 
         {/* --- DESKTOP ISLAND NAVIGATION --- */}
         <nav className="hidden md:flex items-center justify-center absolute left-1/2 -translate-x-1/2">
           <ul
-            className={`flex items-center p-1.5 border border-gray-100/50 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.08)] ${(!isTransparentNavbarPage || isScrolled) ? 'bg-white' : 'bg-white/60 text-white'}`}
+            className={`flex items-center px-1.5 py-2.5 border border-gray-100/50 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.08)] ${(!isTransparentNavbarPage || isScrolled) ? 'bg-white' : 'bg-white/60 text-white'}`}
             onMouseLeave={() => {
               if (!isDesktopMenuOpen) {
                 setHoveredPath(getActivePath(pathname));
@@ -198,7 +198,7 @@ export default function Nav() {
               <Link
                 href="/"
                 onMouseEnter={() => setHoveredPath('/')}
-                className={`relative block px-6 py-2 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
+                className={`relative block px-6 py-2.5 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
               >
                 <span className="relative z-10">Home</span>
                 {hoveredPath === '/' && (
@@ -212,7 +212,7 @@ export default function Nav() {
               <Link
                 href="/about"
                 onMouseEnter={() => setHoveredPath('/about')}
-                className={`relative block px-6 py-2 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/about' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
+                className={`relative block px-6 py-2.5 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/about' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
               >
                 <span className="relative z-10">About</span>
                 {hoveredPath === '/about' && (
@@ -231,7 +231,7 @@ export default function Nav() {
               <button
                 type="button"
                 onClick={handleButtonClick}
-                className={`relative flex items-center gap-1.5 px-6 py-2 rounded-full text-sm font-bold outline-none transition-colors duration-300 ${hoveredPath === '/services' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
+                className={`relative flex items-center gap-1.5 px-6 py-2.5 rounded-full text-sm font-bold outline-none transition-colors duration-300 ${hoveredPath === '/services' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
               >
                 <span className="relative z-10 flex items-center gap-1.5">
                   Services <ChevronDown size={14} className={`transition-transform duration-300 ${isDesktopMenuOpen ? 'rotate-180' : ''}`} />
@@ -278,7 +278,7 @@ export default function Nav() {
               <Link
                 href="/blogs"
                 onMouseEnter={() => setHoveredPath('/blogs')}
-                className={`relative block px-6 py-2 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/blogs' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
+                className={`relative block px-6 py-2.5 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/blogs' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
               >
                 <span className="relative z-10">Blogs</span>
                 {hoveredPath === '/blogs' && (
@@ -292,7 +292,7 @@ export default function Nav() {
               <Link
                 href="/photo-gallery"
                 onMouseEnter={() => setHoveredPath('/photo-gallery')}
-                className={`relative block px-6 py-2 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/photo-gallery' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
+                className={`relative block px-6 py-2.5 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/photo-gallery' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
               >
                 <span className="relative z-10">Gallery</span>
                 {hoveredPath === '/photo-gallery' && (
@@ -306,7 +306,7 @@ export default function Nav() {
               <Link
                 href="/offers"
                 onMouseEnter={() => setHoveredPath('/offers')}
-                className={`relative block px-6 py-2 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/offers' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
+                className={`relative block px-6 py-2.5 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/offers' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
               >
                 <span className="relative z-10">Offers</span>
                 {hoveredPath === '/offers' && (
@@ -319,7 +319,7 @@ export default function Nav() {
 
         {/* --- ACTIONS & MOBILE --- */}
         <nav className="flex items-center space-x-3">
-          <Link href="/contact" className={`hidden sm:block ${(!isTransparentNavbarPage || isScrolled) ? 'bg-white text-on-surface-variant' : 'bg-white/60 text-on-surface-variant'} hover:bg-primary hover:text-white border border-outline-variant rounded-full font-bold text-sm px-6 py-2 transition-all shadow-sm`}>Contact Us</Link>
+          <Link href="/contact" className={`hidden sm:block ${(!isTransparentNavbarPage || isScrolled) ? 'bg-white text-on-surface-variant' : 'bg-white/60 text-on-surface-variant'} hover:bg-primary hover:text-white border border-outline-variant rounded-full font-bold text-sm px-6 py-3.5 transition-all shadow-sm`}>Contact Us</Link>
 
           <Disclosure as="div" className="md:hidden">
             {({ open, close }) => (

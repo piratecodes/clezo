@@ -5,8 +5,14 @@ import { ChevronDown, HelpCircle, Sparkles, MessageSquare, ArrowRight } from 'lu
 import { motion } from 'framer-motion';
 import { Disclosure, DisclosureButton, DisclosurePanel, TabGroup, TabList, Tab, TabPanels, TabPanel } from '@headlessui/react';
 
+const cleanPhoneForWa = (num) => {
+  if (!num) return '917900004333';
+  const cleaned = num.replace(/\D/g, '');
+  return cleaned.length === 10 ? `91${cleaned}` : cleaned;
+};
+
 export default function UniversalOfferFaqs() {
-  const [whatsappUrl, setWhatsappUrl] = useState("https://wa.me/7900004333?text=Hi%20Clezo,%20I%20have%20a%20question%20about%20your%20promotional%20offers");
+  const [whatsappUrl, setWhatsappUrl] = useState("https://wa.me/917900004333?text=Hi%20Clezo,%20I%20have%20a%20question%20about%20your%20promotional%20offers");
 
   useEffect(() => {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
@@ -16,8 +22,8 @@ export default function UniversalOfferFaqs() {
         const contact = data?.data?.contact;
         const phone = contact?.whatsappNumber || contact?.primaryPhone;
         if (phone) {
-          const cleanPhone = phone.replace(/\D/g, '');
-          setWhatsappUrl(`https://wa.me/${cleanPhone}?text=Hi%20Clezo,%20I%20have%20a%20question%20about%20your%20promotional%20offers`);
+          const waNum = cleanPhoneForWa(phone);
+          setWhatsappUrl(`https://wa.me/${waNum}?text=Hi%20Clezo,%20I%20have%20a%20question%20about%20your%20promotional%20offers`);
         }
       })
       .catch(() => {});
@@ -47,18 +53,18 @@ export default function UniversalOfferFaqs() {
       category: "rules"
     },
     {
-      q: "Are pickup and delivery charges free when using a discount offer?",
-      a: "Yes! Doorstep pickup and prompt delivery across our live service hubs in Thane and Pune are 100% complimentary on all qualifying orders above our basic threshold.",
+      q: "Are pickup and delivery available when using a discount offer?",
+      a: "Yes. Convenient pickup and delivery across our service locations in Thane and Pune are supported on qualifying orders meeting the standard minimum order threshold.",
       category: "services"
     },
     {
       q: "What happens if a coupon code shows 'Expired' or 'Limit Reached'?",
-      a: "To ensure supreme hygiene and 24-hour turnaround, our live laundry machines have daily slot limits. If an offer has met its daily quota, you can check other ongoing seasonal codes or retry the next morning.",
+      a: "Promotional offers may have daily redemption quotas or validity dates to maintain service quality. If a code has expired or reached its limit, you can check other active offers or contact our support team.",
       category: "rules"
     },
     {
       q: "Can promotional offers be used for delicate fabrics, shoe spa, or curtains?",
-      a: "Yes! While some coupons like CLEZO30 are universal across wash, fold, and steam iron, others like CARE25 and EXPRESS150 are specifically formulated for shoe refurbishment, curtains, and express designer dry cleaning.",
+      a: "Yes. Eligible promotions cover services such as laundry by kilo, hydrocarbon dry cleaning, shoe spa & leather care, curtains, sofas, carpets, and steam pressing depending on individual coupon terms.",
       category: "services"
     }
   ];
@@ -102,6 +108,7 @@ export default function UniversalOfferFaqs() {
               </DisclosureButton>
 
               <DisclosurePanel
+                unmount={false}
                 transition
                 className="p-5 sm:p-6 pt-3 text-slate-600 text-xs sm:text-sm font-medium leading-relaxed border-t border-white/50 bg-white/40 transition duration-300 ease-out data-[closed]:opacity-0 data-[closed]:-translate-y-2"
               >
@@ -172,22 +179,22 @@ export default function UniversalOfferFaqs() {
           {/* Tab Panels */}
           <TabPanels>
             {/* All FAQs */}
-            <TabPanel className="space-y-4 focus:outline-none">
+            <TabPanel unmount={false} className="space-y-4 focus:outline-none">
               {faqs.map((faq, idx) => renderFaqItem(faq, idx))}
             </TabPanel>
 
             {/* App & Redemption */}
-            <TabPanel className="space-y-4 focus:outline-none">
+            <TabPanel unmount={false} className="space-y-4 focus:outline-none">
               {faqs.filter(f => f.category === 'app').map((faq, idx) => renderFaqItem(faq, idx))}
             </TabPanel>
 
             {/* Rules & Limits */}
-            <TabPanel className="space-y-4 focus:outline-none">
+            <TabPanel unmount={false} className="space-y-4 focus:outline-none">
               {faqs.filter(f => f.category === 'rules').map((faq, idx) => renderFaqItem(faq, idx))}
             </TabPanel>
 
             {/* Services & Delivery */}
-            <TabPanel className="space-y-4 focus:outline-none">
+            <TabPanel unmount={false} className="space-y-4 focus:outline-none">
               {faqs.filter(f => f.category === 'services').map((faq, idx) => renderFaqItem(faq, idx))}
             </TabPanel>
           </TabPanels>

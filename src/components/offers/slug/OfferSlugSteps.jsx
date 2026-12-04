@@ -16,14 +16,14 @@ export default function OfferSlugSteps() {
     {
       step: "02",
       title: "Select Pickup Slot",
-      desc: "Choose a convenient pickup date & time. Our hygienic van rider collects your garments right at your doorstep.",
+      desc: "Choose a convenient pickup date & time in the app for doorstep collection across Thane and Pune.",
       icon: Calendar,
       color: "from-primary to-emerald-500"
     },
     {
       step: "03",
       title: "Discount Applied & Delivered",
-      desc: "Apply the promo or enjoy automatic deduction. Receive sanitized, crisply pressed clothes in 24 hours.",
+      desc: "Apply the promo code at checkout and receive freshly cleaned, neatly pressed garments back at your door.",
       icon: Sparkles,
       color: "from-emerald-500 to-teal-500"
     }

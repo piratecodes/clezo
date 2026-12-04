@@ -1,12 +1,15 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
 import { 
   Smartphone, QrCode, Star, Sparkles, 
   CheckCircle2, Clock, ShieldCheck, Download,
   Wifi, Battery, Droplets, MapPin, ArrowRight
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+
+import icon from '@/assets/icon.png';
 
 export default function AppDownloadSection() {
   const playStoreUrl = "https://play.google.com/store/apps/details?id=com.quickdrycleaning.clezo";
@@ -30,6 +33,21 @@ export default function AppDownloadSection() {
           <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-primary/15 rounded-full blur-[110px] pointer-events-none" />
           <div className="absolute -bottom-10 left-10 w-[350px] h-[350px] bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.7),transparent_65%)] pointer-events-none" />
+
+          {/* Architectural Brand Watermark behind Mockup */}
+          <div
+            aria-hidden="true"
+            className="absolute top-1/2 -right-12 sm:right-4 lg:right-10 -translate-y-1/2 w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] pointer-events-none select-none z-0 opacity-[0.06] mix-blend-multiply -rotate-12"
+          >
+            <Image
+              src={icon}
+              alt=""
+              fill
+              sizes="400px"
+              className="object-contain"
+              draggable={false}
+            />
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center relative z-10">
             

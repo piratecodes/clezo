@@ -280,7 +280,7 @@ export default function OfferBannerSlider({ offers = [] }) {
                                   <Flame size={13} className="text-amber-400" /> Daily Machine Capacity:
                                 </span>
                                 <span className="text-emerald-400 font-extrabold text-xs">
-                                  {offer.claimedCount || 82}%
+                                  {claimRatio}%
                                 </span>
                               </div>
                               <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">

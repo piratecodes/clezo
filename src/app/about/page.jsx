@@ -9,18 +9,15 @@ export const metadata = {
 const JsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "name": "Clezo Premium Care",
+  "name": "Clezo Express Laundry",
   "url": "https://clezo.com/",
   "image": "https://clezo.com/logo.png",
-  "telephone": "+91 9830070983",
-  "description": "Clezo is a premium, tech-driven care service offering eco-friendly laundry, specialized couture dry cleaning, and professional appliance maintenance.",
-  "priceRange": "₹₹₹",
+  "telephone": "+91 79000 04333",
+  "description": "Clezo Express Laundry provides professional garment-care services including hydrocarbon dry cleaning, wet cleaning, shoe spa and leather care, curtains, sofa and carpet cleaning, laundry by kilo, steam pressing, and soft toy & trolley bag cleaning.",
+  "areaServed": ["Thane", "Pune"],
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Clezo HQ",
-    "addressLocality": "Kolkata",
-    "addressRegion": "West Bengal",
-    "postalCode": "700096",
+    "addressRegion": "Maharashtra",
     "addressCountry": "IN"
   }
 };

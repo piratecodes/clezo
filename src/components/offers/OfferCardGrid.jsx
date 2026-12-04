@@ -251,6 +251,7 @@ export default function OfferCardGrid({ offers = [] }) {
                       </DisclosureButton>
 
                       <DisclosurePanel
+                        unmount={false}
                         transition
                         className="space-y-1 text-xs text-slate-600 pt-2 pb-1 pl-2.5 border-l-2 border-primary/40 transition duration-200 ease-out data-[closed]:opacity-0 data-[closed]:-translate-y-1"
                       >
@@ -358,7 +359,7 @@ export default function OfferCardGrid({ offers = [] }) {
             {/* Tab Panels */}
             <TabPanels>
               {dynamicTabs.map((tab) => (
-                <TabPanel key={tab.id} className="focus:outline-none">
+                <TabPanel key={tab.id} unmount={false} className="focus:outline-none">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {tab.offers.map((offer, idx) => renderOfferCard(offer, idx))}
                   </div>

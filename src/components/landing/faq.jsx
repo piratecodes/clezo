@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { Tab, Disclosure, Transition, TabPanel, TabPanels, TabGroup, TabList, DisclosurePanel, DisclosureButton  } from '@headlessui/react';
 import { motion } from 'framer-motion';
 import { 
@@ -16,6 +17,8 @@ import {
   Layers,
   ArrowRight
 } from 'lucide-react';
+
+import icon from '@/assets/icon.png';
 
 // Ten Customer-Centric FAQs strictly aligned with Clezo's actual operational capabilities
 const faqs = [
@@ -255,9 +258,24 @@ export default function FaqSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.2 }}
-                  className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/75 border border-primary/20 shadow-[0_8px_25px_rgba(0,174,230,0.06)] space-y-4"
+                  className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/75 border border-primary/20 shadow-[0_8px_25px_rgba(0,174,230,0.06)] space-y-4 relative overflow-hidden group"
                 >
-                  <div>
+                  {/* Subtle Sticky-Rail Logo Watermark */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -bottom-12 -right-12 w-44 h-44 pointer-events-none select-none z-0 opacity-[0.07] mix-blend-multiply -rotate-12 group-hover:scale-105 group-hover:-rotate-6 transition-transform duration-700"
+                  >
+                    <Image
+                      src={icon}
+                      alt=""
+                      fill
+                      sizes="176px"
+                      className="object-contain"
+                      draggable={false}
+                    />
+                  </div>
+
+                  <div className="relative z-10">
                     <div className="inline-flex items-center gap-1.5 text-primary text-[10px] font-black uppercase tracking-wider mb-1">
                       <Sparkles size={12} className="text-secondary" />
                       <span>Direct Support</span>
@@ -270,7 +288,7 @@ export default function FaqSection() {
                     </p>
                   </div>
 
-                  <div className="space-y-2 pt-1">
+                  <div className="relative z-10 space-y-2 pt-1">
                     {/* Action 1: Schedule Pickup */}
                     <a
                       href="https://pickup-scheduler.quickdrycleaning.com/en/ClezoExpress/pickup"

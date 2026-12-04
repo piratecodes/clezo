@@ -6,6 +6,7 @@ import { Sparkles, PhoneCall, Loader2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Hero({ title, introText }) {
+  const cleanTitle = typeof title === 'string' ? title.replace(/Clening/g, 'Cleaning') : title;
   // Prevent iframe from auto-focusing and jumping page on load
   const [loadIframe, setLoadIframe] = useState(false);
 
@@ -75,7 +76,7 @@ export default function Hero({ title, introText }) {
               className="text-4xl md:text-5xl lg:text-[3.5rem] font-black text-slate-800 leading-[1.15] tracking-tight mb-6"
             >
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-slate-700">
-                {title}
+                {cleanTitle}
               </span>
             </motion.h1>
 
@@ -150,7 +151,7 @@ export default function Hero({ title, introText }) {
               <motion.div
                 animate={{ y: [10, -10, 10], scale: [1, 1.05, 1] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute -bottom-4 -left-4 md:bottom-12 md:-left-8 w-16 h-16 bg-gradient-to-br from-primary to-purple-500 rounded-full shadow-lg blur-[2px] opacity-50 hidden md:block"
+                className="absolute -bottom-4 -left-4 md:bottom-12 md:-left-8 w-16 h-16 bg-gradient-to-br from-primary to-secondary rounded-full shadow-lg blur-[2px] opacity-50 hidden md:block"
               />
 
             </motion.div>

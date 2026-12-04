@@ -1,12 +1,15 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
 import { 
   Smartphone, Download, QrCode, Star, Sparkles, 
   CheckCircle2, Clock, Zap, Gift, ShieldCheck, ArrowRight,
   Wifi, Battery, Bell, Calendar, Truck
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+
+import icon from '@/assets/icon.png';
 
 export default function OfferAppBannerCard({ offers = [] }) {
   const playStoreUrl = "https://play.google.com/store/apps/details?id=com.quickdrycleaning.clezo";
@@ -22,22 +25,22 @@ export default function OfferAppBannerCard({ offers = [] }) {
   const hasAnyDeal = hasPermanent || hasFlash;
 
   // Dynamic headings & copy based strictly on active promotions
-  let badgeText = "Smart Garment Care";
-  let headingText = "Experience Seamless Live Hygiene Laundry on the Clezo App";
-  let descriptionText = "Schedule doorstep pickups in 60 seconds, track individual wash cycles in real-time, and enjoy transparent pricing with zero delivery fees across Thane and Pune.";
+  let badgeText = "The Clezo App";
+  let headingText = "Explore Services & Offers on the Clezo Mobile App";
+  let descriptionText = "Discover hydrocarbon dry cleaning, laundry by kilo, shoe spa, and upholstery care across Thane and Pune on the official Clezo App.";
 
   if (hasPermanent && hasFlash) {
     badgeText = "App-Exclusive Promotions";
-    headingText = "Claim Welcome Deals & Live Flash Specials on the Clezo App";
-    descriptionText = "Redeem your welcome discount and catch limited-time machine capacity specials directly inside the Clezo mobile app. Schedule pickups in 60 seconds with live drum tracking.";
+    headingText = "Claim Welcome Deals & Flash Specials on the Clezo App";
+    descriptionText = "Redeem your welcome discount and view limited-time promotional coupons directly inside the Clezo mobile app across Thane and Pune.";
   } else if (hasPermanent) {
     badgeText = "App-Exclusive Welcome Perk";
     headingText = `Unlock ${permanentDeal.discount || 'Your Welcome Discount'} on the Clezo Mobile App`;
-    descriptionText = `Redeem coupon ${permanentDeal.code} directly inside the Clezo mobile app. Schedule pickups in 60 seconds and enjoy 100% individual wash drum hygiene.`;
+    descriptionText = `Redeem coupon ${permanentDeal.code} inside the Clezo mobile app for laundry by kilo, dry cleaning, and specialised garment care.`;
   } else if (hasFlash) {
-    badgeText = "Live Flash Promotion";
-    headingText = `Claim ${flashDeal.discount || 'Exclusive Flash Deals'} on the Clezo Mobile App`;
-    descriptionText = `Catch coupon ${flashDeal.code} before daily machine capacity slots fill up. Schedule doorstep pickups in 60 seconds with real-time order tracking.`;
+    badgeText = "Limited-Time Promotion";
+    headingText = `Claim ${flashDeal.discount || 'Special Deals'} on the Clezo Mobile App`;
+    descriptionText = `Apply coupon ${flashDeal.code} on the Clezo mobile app across available promotional slots in Thane and Pune.`;
   }
 
   return (
@@ -58,6 +61,21 @@ export default function OfferAppBannerCard({ offers = [] }) {
           <div className="absolute top-0 right-1/4 w-[450px] h-[450px] bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
           <div className="absolute -bottom-10 left-10 w-[400px] h-[400px] bg-emerald-500/15 rounded-full blur-[110px] pointer-events-none" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.06),transparent_60%)] pointer-events-none" />
+
+          {/* Architectural Clezo Logo Watermark */}
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-24 -right-16 w-[340px] h-[340px] sm:w-[400px] sm:h-[400px] pointer-events-none select-none z-0 opacity-[0.05] -rotate-12"
+          >
+            <Image
+              src={icon}
+              alt=""
+              fill
+              sizes="400px"
+              className="object-contain"
+              draggable={false}
+            />
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
             
@@ -114,22 +132,22 @@ export default function OfferAppBannerCard({ offers = [] }) {
                       <span className="text-[11px] font-bold text-slate-400">100% Isolated</span>
                     </div>
                     <h4 className="text-sm font-black text-white mb-2">
-                      Dedicated Wash Drums
+                      Specialised Garment Care
                     </h4>
                     <ul className="space-y-1.5 text-xs text-slate-300 font-medium">
                       <li className="flex items-center gap-2">
                         <CheckCircle2 size={13} className="text-primary shrink-0" />
-                        <span>Zero clothes mixing with others</span>
+                        <span>Hydrocarbon dry cleaning &amp; wet cleaning</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <CheckCircle2 size={13} className="text-primary shrink-0" />
-                        <span>Eco-friendly German sanitizing solvents</span>
+                        <span>Fabric-assessed treatment &amp; finishing</span>
                       </li>
                     </ul>
                   </div>
                 )}
 
-                {/* Pillar 2: Flash Deal OR Express Turnaround */}
+                {/* Pillar 2: Flash Deal OR Service Coverage */}
                 {hasFlash ? (
                   <div className="bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-md transition-all duration-300">
                     <div className="flex items-center justify-between mb-2.5">
@@ -137,7 +155,7 @@ export default function OfferAppBannerCard({ offers = [] }) {
                         <Zap size={11} />
                         Flash Special
                       </span>
-                      <span className="text-[11px] font-bold text-amber-300">Limited Capacity</span>
+                      <span className="text-[11px] font-bold text-amber-300">Limited Quota</span>
                     </div>
                     <h4 className="text-sm font-black text-white mb-2">
                       {flashDeal.discount ? `${flashDeal.discount} (${flashDeal.code})` : flashDeal.title}
@@ -149,7 +167,7 @@ export default function OfferAppBannerCard({ offers = [] }) {
                       </li>
                       <li className="flex items-center gap-2">
                         <CheckCircle2 size={13} className="text-amber-400 shrink-0" />
-                        <span>Push alerts before daily slots fill up</span>
+                        <span>Check terms &amp; active slots in app</span>
                       </li>
                     </ul>
                   </div>
@@ -158,21 +176,21 @@ export default function OfferAppBannerCard({ offers = [] }) {
                     <div className="flex items-center justify-between mb-2.5">
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase tracking-wider">
                         <Truck size={11} />
-                        Doorstep Delivery
+                        Pickup &amp; Delivery
                       </span>
-                      <span className="text-[11px] font-bold text-slate-400">24hr Turnaround</span>
+                      <span className="text-[11px] font-bold text-slate-400">Thane &amp; Pune</span>
                     </div>
                     <h4 className="text-sm font-black text-white mb-2">
-                      Prompt Doorstep Service
+                      Convenient Coordination
                     </h4>
                     <ul className="space-y-1.5 text-xs text-slate-300 font-medium">
                       <li className="flex items-center gap-2">
                         <CheckCircle2 size={13} className="text-emerald-400 shrink-0" />
-                        <span>Zero delivery fees on qualifying orders</span>
+                        <span>Doorstep pickup &amp; drop across listed areas</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <CheckCircle2 size={13} className="text-emerald-400 shrink-0" />
-                        <span>Live real-time garment status tracking</span>
+                        <span>Direct connection with Clezo services</span>
                       </li>
                     </ul>
                   </div>
@@ -180,16 +198,10 @@ export default function OfferAppBannerCard({ offers = [] }) {
 
               </div>
 
-              {/* Rating Proof */}
-              <div className="flex items-center gap-3 pt-1">
-                <div className="flex items-center text-amber-400 gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={15} fill="currentColor" />
-                  ))}
-                </div>
-                <span className="text-xs text-slate-400 font-bold">
-                  4.9 / 5.0 Star Rating across 12,000+ households in Thane &amp; Pune
-                </span>
+              {/* Official App Availability */}
+              <div className="flex items-center gap-2.5 pt-1 text-xs text-slate-300 font-bold">
+                <CheckCircle2 size={15} className="text-emerald-400 shrink-0" />
+                <span>Available on Android (Google Play) &amp; iOS (App Store)</span>
               </div>
 
               {/* Official Store Buttons */}
@@ -275,8 +287,9 @@ export default function OfferAppBannerCard({ offers = [] }) {
                         <div className="bg-gradient-to-r from-emerald-950/60 to-slate-900 border border-emerald-500/30 p-3 rounded-xl flex items-center justify-between">
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[9px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/20 px-1.5 py-0.2 rounded">
-                                ♾️ Lifetime Deal
+                              <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/20 px-1.5 py-0.5 rounded">
+                                <Sparkles size={10} />
+                                <span>Lifetime Deal</span>
                               </span>
                               <span className="text-[10px] text-slate-400">Auto-Applied</span>
                             </div>
@@ -297,8 +310,9 @@ export default function OfferAppBannerCard({ offers = [] }) {
                       {hasFlash && (
                         <div className="bg-gradient-to-r from-primary/15 to-slate-900 border border-primary/35 p-3 rounded-xl">
                           <div className="flex items-center justify-between">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-primary bg-primary/20 px-1.5 py-0.2 rounded">
-                              ⚡ Flash Deal
+                            <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-primary bg-primary/20 px-1.5 py-0.5 rounded">
+                              <Zap size={10} />
+                              <span>Flash Deal</span>
                             </span>
                             <span className="text-[10px] font-black text-amber-300 flex items-center gap-1">
                               <Clock size={10} />

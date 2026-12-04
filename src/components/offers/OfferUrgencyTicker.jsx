@@ -30,25 +30,15 @@ export default function OfferUrgencyTicker({ offers = [], targetEndDate }) {
     o.showInUrgencyTicker === true
   );
 
-  // If no offer has live urgency ticker enabled in the admin/backend, DO NOT DISPLAY THE SECTION AT ALL!
-  if (tickerEligibleOffers.length === 0) {
-    return null;
-  }
-
   const validCodesList = tickerEligibleOffers.map(o => o.code).filter(Boolean);
-  if (validCodesList.length === 0) {
-    return null;
-  }
-  
-  const codesRef = useRef(validCodesList);
-  useEffect(() => {
-    codesRef.current = validCodesList;
-  }, [validCodesList.join(',')]);
+  const isTickerActive = tickerEligibleOffers.length > 0 && validCodesList.length > 0;
+  const codesKey = validCodesList.join(',');
 
   // Determine limited-time offer expiration from eligible offers only
   const limitedTimeOffer = tickerEligibleOffers.find(o => o.endDate);
   const activeEndDate = targetEndDate || limitedTimeOffer?.endDate;
 
+  const codesRef = useRef(validCodesList);
   const [timeLeft, setTimeLeft] = useState({ hours: 18, minutes: 45, seconds: 20 });
   const [noticeIndex, setNoticeIndex] = useState(0);
   const [currentNotice, setCurrentNotice] = useState({
@@ -58,9 +48,13 @@ export default function OfferUrgencyTicker({ offers = [], targetEndDate }) {
     ago: "2 mins ago"
   });
 
+  useEffect(() => {
+    codesRef.current = validCodesList;
+  }, [codesKey]);
+
   // 1. Independent Countdown Effect (Updates every 1s)
   useEffect(() => {
-    if (!activeEndDate) return;
+    if (!isTickerActive || !activeEndDate) return;
 
     const updateCountdown = () => {
       const remaining = calculateRemainingTime(activeEndDate);
@@ -83,13 +77,15 @@ export default function OfferUrgencyTicker({ offers = [], targetEndDate }) {
     updateCountdown();
     const timer = setInterval(updateCountdown, 1000);
     return () => clearInterval(timer);
-  }, [activeEndDate]);
+  }, [isTickerActive, activeEndDate]);
 
   // 2. Independent Notice Rotation Effect (7-second rotation with codes from eligible offers only)
   useEffect(() => {
+    if (!isTickerActive) return;
+
     const rotate = () => {
-      const availableCodes = codesRef.current.length > 0 ? codesRef.current : validCodesList;
-      if (availableCodes.length === 0) return;
+      const availableCodes = codesRef.current;
+      if (!availableCodes || availableCodes.length === 0) return;
 
       const randomName = INDIAN_NAMES[Math.floor(Math.random() * INDIAN_NAMES.length)];
       const randomLocality = LOCALITIES[Math.floor(Math.random() * LOCALITIES.length)];
@@ -108,7 +104,11 @@ export default function OfferUrgencyTicker({ offers = [], targetEndDate }) {
 
     const interval = setInterval(rotate, 7000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isTickerActive]);
+
+  if (!isTickerActive) {
+    return null;
+  }
 
   return (
     <section className="py-3 sm:py-3.5 bg-[#001a2c]/90 backdrop-blur-xl text-white border-y border-white/10 relative z-20 shadow-md">

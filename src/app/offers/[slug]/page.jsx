@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 async function fetchOfferBySlug(slug) {
   try {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000/api/v1';
     const res = await fetch(`${apiUrl}/offers/slug/${slug}`, { cache: 'no-store' });
     if (!res.ok) return null;
     const data = await res.json();
@@ -64,7 +64,12 @@ export default async function OfferSlugPage({ params }) {
       {offer.seoJsonLdSchema && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: offer.seoJsonLdSchema }}
+          dangerouslySetInnerHTML={{
+            __html:
+              typeof offer.seoJsonLdSchema === 'string'
+                ? offer.seoJsonLdSchema
+                : JSON.stringify(offer.seoJsonLdSchema),
+          }}
         />
       )}
       <OfferDetailClient offer={offer} />

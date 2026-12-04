@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 
 import AboutImage from "@/assets/hero.png";
+import icon from "@/assets/icon.png";
 
 export default function AboutSection() {
   const containerVariants = {
@@ -102,6 +103,21 @@ export default function AboutSection() {
               <p>
                 Today, Clezo continues to evolve through specialised garment-care services, modern cleaning technologies and a growing vision for professional garment care across India.
               </p>
+            </div>
+
+            {/* Subtle Architectural Clezo Logo Watermark */}
+            <div 
+              aria-hidden="true"
+              className="absolute -bottom-16 -right-16 w-72 h-72 sm:w-80 sm:h-80 pointer-events-none select-none z-0 opacity-[0.07] mix-blend-multiply -rotate-12 group-hover:scale-105 group-hover:-rotate-6 transition-transform duration-700"
+            >
+              <Image
+                src={icon}
+                alt=""
+                fill
+                sizes="320px"
+                className="object-contain"
+                draggable={false}
+              />
             </div>
 
             {/* Clear, Prominent CTA Button Linking to Verified /about Route */}

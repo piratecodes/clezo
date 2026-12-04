@@ -12,16 +12,16 @@ export default function OfferSlugFaqs({ offer }) {
       answer: `Download the Clezo App, add your garments to the bag, and on the checkout summary screen, enter promo code ${offer.code || 'CLEZO30'} or tap Apply. Your discount will be deducted automatically.`
     },
     {
-      question: "Are doorstep pickup and express drop included with this offer?",
-      answer: "Yes, free doorstep pickup and prompt 24h delivery across our live service hubs in Thane and Pune are fully included."
+      question: "Are pickup and delivery supported with this offer?",
+      answer: "Yes, pickup and delivery coordination across Clezo's active service locations in Thane and Pune is supported on qualifying bookings."
     },
     {
       question: "Can I combine this code with other loyalty rewards?",
-      answer: "This promotion offers an exclusive flat discount and cannot be combined with other promotional vouchers on the same booking."
+      answer: "This promotion offers an exclusive discount and cannot be combined with other promotional vouchers on the same booking."
     },
     {
-      question: "What if my address is in an apartment complex or gated society?",
-      answer: "Our riders regularly service top societies across Thane and Pune (e.g. Hiranandani Estate, Lodha Amara, Rustomjee, Amanora, Magarpatta). Simply mention your tower/flat number in the app."
+      question: "Which locations are currently covered?",
+      answer: "Clezo's listed service areas include Thane (Hiranandani Estate, Manpada, Pachpakhadi, Teen Hath Naka) and Pune (Bhosle Nagar and the Undri area near Tribecca High Street Mall). Please confirm pickup availability for your address."
     }
   ];
 
@@ -129,6 +129,7 @@ export default function OfferSlugFaqs({ offer }) {
                       </DisclosureButton>
 
                       <DisclosurePanel
+                        unmount={false}
                         transition
                         className="p-5 sm:p-6 pt-3 text-slate-600 text-xs sm:text-sm font-medium leading-relaxed border-t border-white/50 bg-white/40 transition duration-300 ease-out data-[closed]:opacity-0 data-[closed]:-translate-y-2"
                       >
