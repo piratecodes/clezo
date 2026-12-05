@@ -12,26 +12,34 @@ import icon from '@/assets/icon.png';
 const THANE_CENTRES = [
   {
     name: "Manpada",
-    address: "Ghodbunder Rd, Chitalsar, Thane West 400610"
+    address: "Ghodbunder Rd, Chitalsar, Thane West 400610",
+    phone: "8373006000",
+    mapLink: "https://maps.app.goo.gl/oPBbW7oh8BUHNqRx9"
   },
   {
     name: "Panchpakhadi",
-    address: "Shop 17, Lakhani's Empire Towers, LBS Marg, Teen Hath Naka, Thane 400602"
+    address: "Shop No. 17, Lakhani's Empire Towers, LBS Marg, Teen Hath Naka Flyover, Thane 400602",
+    phone: "070211 12858",
+    mapLink: "https://maps.app.goo.gl/kPsKcW7F2LeNhbex6"
   },
   {
     name: "Hiranandani Estate",
-    address: "Shop 5, Penrose Building, Ghodbunder Rd, Thane West 400607"
+    address: "Shop No. 5, Penrose Building, Ghodbunder Rd, Thane West 400607",
+    phone: "091366 61644",
+    mapLink: "https://maps.app.goo.gl/dqnJhfQ9cER6ZKKB6"
   }
 ];
 
 const PUNE_CENTRES = [
   {
     name: "Mohammed Wadi",
-    address: "Shop 12 & 13, B-Wing, Raheja Circle, near Tribeca High Street, Pune 411060"
+    address: "Shop No. 12 & 13, B-Wing, Raheja Circle, near Tribeca High Street, Pune 411060",
+    mapLink: "https://maps.app.goo.gl/JXALkZHDvC9qRYLv5"
   },
   {
     name: "Bhoslenagar",
-    address: "Siddha Sankul, 3, Range Hill Rd, Ashok Nagar, Pune 411007"
+    address: "Siddha Sankul, 3, Range Hill Rd, Ashok Nagar, Pune 411007",
+    mapLink: "https://maps.app.goo.gl/muKy36juc1bZ9i6h7"
   }
 ];
 
@@ -44,7 +52,7 @@ export default function Footer() {
     headOfficeAddress: 'Kolkata, West Bengal, India',
     primaryPhone: '+91 98765 43210',
     alternatePhone: '',
-    supportEmail: 'support@clezo.in'
+    supportEmail: 'Clezo.connect@gmail.com'
   });
   const [isLogoHovered, setIsLogoHovered] = useState(false);
   
@@ -126,11 +134,11 @@ export default function Footer() {
                 </a>
 
                 <a
-                  href="mailto:clezo.connect@gmail.com"
+                  href={`mailto:${contactData.supportEmail || 'Clezo.connect@gmail.com'}`}
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 transition-colors"
                 >
                   <Mail size={13} className="text-primary shrink-0" />
-                  <strong className="text-white font-semibold">clezo.connect@gmail.com</strong>
+                  <strong className="text-white font-semibold">{contactData.supportEmail || 'Clezo.connect@gmail.com'}</strong>
                 </a>
               </div>
 
@@ -182,15 +190,33 @@ export default function Footer() {
                 {THANE_CENTRES.map((centre) => (
                   <div
                     key={centre.name}
-                    className="p-3.5 rounded-2xl bg-[#001a28]/70 border border-white/10 hover:border-primary/40 transition-colors flex flex-col justify-between gap-2 group/card"
+                    className="p-3.5 rounded-2xl bg-[#001a28]/70 border border-white/10 hover:border-primary/40 transition-colors flex flex-col justify-between gap-3 group/card"
                   >
-                    <div className="flex items-center gap-1.5 text-white font-black text-xs sm:text-sm group-hover/card:text-primary transition-colors">
-                      <MapPin size={13} className="text-primary shrink-0" />
-                      <span>{centre.name}</span>
+                    <div className="space-y-1.5">
+                      <a
+                        href={centre.mapLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 text-white font-black text-xs sm:text-sm group-hover/card:text-primary transition-colors w-fit"
+                        title={`Open Clezo ${centre.name} in Google Maps`}
+                      >
+                        <MapPin size={13} className="text-primary shrink-0" />
+                        <span>{centre.name}</span>
+                        <ExternalLink size={10} className="opacity-70" />
+                      </a>
+                      <p className="text-[11px] sm:text-xs text-slate-300 font-medium leading-relaxed">
+                        {centre.address}
+                      </p>
                     </div>
-                    <p className="text-[11px] sm:text-xs text-slate-300 font-medium leading-relaxed">
-                      {centre.address}
-                    </p>
+                    {centre.phone && (
+                      <a
+                        href={`tel:${centre.phone.replace(/\s+/g, '')}`}
+                        className="inline-flex items-center gap-1.5 pt-2.5 border-t border-white/10 text-[11px] sm:text-xs font-bold text-primary hover:text-white transition-colors whitespace-nowrap w-fit"
+                      >
+                        <Phone size={12} className="shrink-0" />
+                        <span>{centre.phone}</span>
+                      </a>
+                    )}
                   </div>
                 ))}
               </div>
@@ -230,10 +256,17 @@ export default function Footer() {
                     key={centre.name}
                     className="p-3.5 rounded-2xl bg-[#001a28]/70 border border-white/10 hover:border-primary/40 transition-colors flex flex-col justify-between gap-2 group/card"
                   >
-                    <div className="flex items-center gap-1.5 text-white font-black text-xs sm:text-sm group-hover/card:text-primary transition-colors">
+                    <a
+                      href={centre.mapLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-white font-black text-xs sm:text-sm group-hover/card:text-primary transition-colors w-fit"
+                      title={`Open Clezo ${centre.name} in Google Maps`}
+                    >
                       <MapPin size={13} className="text-primary shrink-0" />
                       <span>{centre.name}</span>
-                    </div>
+                      <ExternalLink size={10} className="opacity-70" />
+                    </a>
                     <p className="text-[11px] sm:text-xs text-slate-300 font-medium leading-relaxed">
                       {centre.address}
                     </p>

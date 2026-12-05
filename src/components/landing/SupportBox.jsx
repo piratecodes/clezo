@@ -95,8 +95,12 @@ const cleanPhoneForTel = (num) => {
   return num.replace(/\s+/g, '');
 };
 
-export default function SupportBox({ compactMode = false }) {
+export default function SupportBox({ compactMode = false, onScheduleClick }) {
   const sectionRef = useRef(null);
+  const cardRef = useRef(null);
+  const tabBodyRef = useRef(null);
+  const iframeRef = useRef(null);
+  const pointerInsideIframeRef = useRef(false);
   const isInView = useInView(sectionRef, { once: true, margin: "200px" });
 
   const [activeTab, setActiveTab] = useState(compactMode ? 'support' : 'book'); // 'book' or 'support'
@@ -141,6 +145,50 @@ export default function SupportBox({ compactMode = false }) {
     };
 
     fetchContact();
+  }, []);
+
+  // Prevent QuickDryCleaning iframe autofocus from scrolling the card/tabs out of view
+  useEffect(() => {
+    const resetScroll = () => {
+      if (cardRef.current) cardRef.current.scrollTop = 0;
+      if (tabBodyRef.current) tabBodyRef.current.scrollTop = 0;
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        if (document.activeElement?.tagName === 'IFRAME') {
+          document.activeElement.blur();
+          window.focus();
+        }
+      } else {
+        resetScroll();
+        if (!pointerInsideIframeRef.current && document.activeElement?.tagName === 'IFRAME') {
+          document.activeElement.blur();
+          window.focus();
+        }
+      }
+    };
+
+    const handleWindowBlur = () => {
+      if (!pointerInsideIframeRef.current && document.activeElement === iframeRef.current) {
+        const savedY = window.scrollY;
+        requestAnimationFrame(() => {
+          resetScroll();
+          if (Math.abs(window.scrollY - savedY) > 10) {
+            window.scrollTo({ top: savedY, behavior: 'instant' });
+          }
+          iframeRef.current?.blur();
+          window.focus();
+        });
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('blur', handleWindowBlur);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('blur', handleWindowBlur);
+    };
   }, []);
 
   const {
@@ -231,7 +279,13 @@ export default function SupportBox({ compactMode = false }) {
   const labelClass = "block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2";
 
   const innerContent = (
-    <div className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 rounded-[2.5rem] shadow-xl overflow-hidden border border-primary/20 flex flex-col h-full backdrop-blur-2xl">
+    <div
+      ref={cardRef}
+      onScroll={(e) => {
+        if (e.currentTarget.scrollTop !== 0) e.currentTarget.scrollTop = 0;
+      }}
+      className="bg-gradient-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/70 rounded-[2.5rem] shadow-xl overflow-clip border border-primary/20 flex flex-col h-full backdrop-blur-2xl"
+    >
       
       {/* 1. Customer Convenience & Quick Actions Bar */}
       <div className="p-4 sm:p-6 bg-gradient-to-r from-primary/5 via-sky-50/70 to-secondary/5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
@@ -239,18 +293,26 @@ export default function SupportBox({ compactMode = false }) {
         {/* Prominent Action Buttons */}
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
           {/* Primary Action A: Schedule Pickup */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('book')}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-black text-xs uppercase tracking-wider transition-all duration-300 shadow-sm ${
-              activeTab === 'book'
-                ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-[0_4px_15px_rgba(0,174,230,0.35)] scale-105'
-                : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 hover:border-primary/30'
-            }`}
-          >
-            <Truck size={15} />
-            <span>Schedule Pickup</span>
-          </button>
+          {(!compactMode || onScheduleClick) && (
+            <button
+              type="button"
+              onClick={() => {
+                if (compactMode && onScheduleClick) {
+                  onScheduleClick();
+                } else {
+                  setActiveTab('book');
+                }
+              }}
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-black text-xs uppercase tracking-wider transition-all duration-300 shadow-sm cursor-pointer ${
+                activeTab === 'book'
+                  ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-[0_4px_15px_rgba(0,174,230,0.35)] scale-105'
+                  : 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 hover:border-primary/30'
+              }`}
+            >
+              <Truck size={15} />
+              <span>Schedule Pickup</span>
+            </button>
+          )}
 
           {/* Action B: Call Us (Tel link with customer care number) */}
           <a
@@ -321,7 +383,13 @@ export default function SupportBox({ compactMode = false }) {
       )}
 
       {/* 3. Tab Contents Container */}
-      <div className="bg-white/40 min-h-[620px] relative overflow-hidden flex-grow flex flex-col">
+      <div
+        ref={tabBodyRef}
+        onScroll={(e) => {
+          if (e.currentTarget.scrollTop !== 0) e.currentTarget.scrollTop = 0;
+        }}
+        className="bg-white/40 min-h-[620px] relative overflow-clip flex-grow flex flex-col"
+      >
         
         {/* TAB 1: SCHEDULE PICKUP (Interactive Verified Online Scheduler) */}
         {!compactMode && (
@@ -350,10 +418,25 @@ export default function SupportBox({ compactMode = false }) {
               </a>
             </div>
 
-            <div className="w-full flex-grow min-h-[550px] rounded-2xl overflow-hidden border border-slate-200/80 bg-white shadow-xs">
+            <div
+              onMouseEnter={() => { pointerInsideIframeRef.current = true; }}
+              onMouseLeave={() => { pointerInsideIframeRef.current = false; }}
+              onTouchStart={() => { pointerInsideIframeRef.current = true; }}
+              className="w-full flex-grow min-h-[550px] rounded-2xl overflow-clip border border-slate-200/80 bg-white shadow-xs"
+            >
               {isInView ? (
                 <iframe 
+                  ref={iframeRef}
                   src="https://pickup-scheduler.quickdrycleaning.com/en/ClezoExpress/pickup" 
+                  loading="lazy"
+                  onLoad={() => {
+                    if (!pointerInsideIframeRef.current) {
+                      if (cardRef.current) cardRef.current.scrollTop = 0;
+                      if (tabBodyRef.current) tabBodyRef.current.scrollTop = 0;
+                      iframeRef.current?.blur();
+                      window.focus();
+                    }
+                  }}
                   className="w-full h-full min-h-[550px] border-none bg-white"
                   title="Schedule Pickup with Clezo Express"
                 />
