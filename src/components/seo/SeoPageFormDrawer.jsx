@@ -1,5 +1,5 @@
 import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild, Listbox, ListboxButton, ListboxOptions, ListboxOption, Switch } from '@headlessui/react';
-import { Fragment, useState, useEffect, useMemo } from 'react';
+import { Fragment, useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { X, Save, Loader2, LayoutTemplate, Plus, Trash2, Image as ImageIcon, UploadCloud, ChevronDown, Check } from 'lucide-react';
 import { fetchClient } from '@/api/fetchClient';
 import toast from 'react-hot-toast';
@@ -10,6 +10,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 const FaqItem = ({ faq, idx, removeFaq, updateFaq, minimalJoditConfig }) => {
   // We only pass the initial answer to Jodit so it doesn't reset when parent re-renders!
   const [initialAnswer] = useState(faq.answer || '');
+  const handleBlur = useCallback(
+    (newContent) => updateFaq(idx, 'answer', newContent),
+    [idx, updateFaq]
+  );
   
   return (
     <div className="bg-white/5 border border-white/10 p-4 rounded-lg relative group transition-colors">
@@ -28,7 +32,7 @@ const FaqItem = ({ faq, idx, removeFaq, updateFaq, minimalJoditConfig }) => {
           <JoditEditor
             value={initialAnswer}
             config={minimalJoditConfig}
-            onBlur={newContent => updateFaq(idx, 'answer', newContent)}
+            onBlur={handleBlur}
             onChange={() => {}} 
           />
         </div>
@@ -39,6 +43,7 @@ const FaqItem = ({ faq, idx, removeFaq, updateFaq, minimalJoditConfig }) => {
 
 export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSuccess, existingPages = [] }) {
   const [isLoading, setIsLoading] = useState(false);
+  const joditPopupRootRef = useRef(null);
   
   const minimalJoditConfig = useMemo(() => ({
     readonly: false,
@@ -46,6 +51,16 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
     height: 90,
     toolbarAdaptive: false,
     useNativeTooltip: true,
+    dialog: {
+      zIndex: 120,
+    },
+    events: {
+      afterInit: (editor) => {
+        if (joditPopupRootRef.current) {
+          editor.o.popupRoot = joditPopupRootRef.current;
+        }
+      },
+    },
     buttons: [
       'bold', 'italic', 'underline', 'strikethrough', 'eraser', '|',
       'ul', 'ol', '|',
@@ -60,12 +75,40 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
     metaTitle: '', metaDescription: '', metaKeywords: '', canonicalUrl: '', isNoIndex: false, jsonLdSchema: '',
     headerBadge: '', headerTitle: '', introText: '',
     sections: [],
+    faqBadge: '', faqTitle: '', faqDescription: '',
+    faqCtaBadge: '', faqCtaTitle: '', faqCtaDescription: '',
     faqs: []
   });
 
   // Track image modifications to prevent orphaned files in Cloudinary
-  const [pendingDeletions, setPendingDeletions] = useState([]); // Delete these ONLY if user saves
-  const [sessionUploads, setSessionUploads] = useState([]); // Delete these ONLY if user cancels/closes
+  const formDataRef = useRef(formData);
+  formDataRef.current = formData;
+  const pendingDeletionsRef = useRef([]); // Delete these ONLY if user saves
+  const sessionUploadsRef = useRef([]); // Delete these ONLY if user cancels/closes
+
+  const resetMediaSession = useCallback(() => {
+    pendingDeletionsRef.current = [];
+    sessionUploadsRef.current = [];
+  }, []);
+
+  const stagePendingDeletion = useCallback((url) => {
+    if (url && !pendingDeletionsRef.current.includes(url)) {
+      pendingDeletionsRef.current.push(url);
+    }
+  }, []);
+
+  const deleteCloudinaryUrls = useCallback((urls) => {
+    const uniqueUrls = [...new Set((urls || []).filter(Boolean))];
+    if (uniqueUrls.length === 0) return Promise.resolve();
+    return Promise.allSettled(
+      uniqueUrls.map((url) =>
+        fetchClient('/delete-image', {
+          method: 'POST',
+          body: JSON.stringify({ imageUrl: url }),
+        }).catch(console.error)
+      )
+    );
+  }, []);
 
   // Load Existing Data
   useEffect(() => {
@@ -85,21 +128,26 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
           ...s,
           image: { url: s.image?.url || '', alt: s.image?.alt || '' }
         })),
+        faqBadge: pageData.faqBadge || '',
+        faqTitle: pageData.faqTitle || '',
+        faqDescription: pageData.faqDescription || '',
+        faqCtaBadge: pageData.faqCtaBadge || '',
+        faqCtaTitle: pageData.faqCtaTitle || '',
+        faqCtaDescription: pageData.faqCtaDescription || '',
         faqs: pageData.faqs || []
       });
     } else {
       setFormData({
         categoryId: '',
         metaTitle: '', metaDescription: '', metaKeywords: '', canonicalUrl: '', isNoIndex: false, jsonLdSchema: '',
-        headerBadge: '', headerTitle: '', introText: '', sections: [], faqs: []
+        headerBadge: '', headerTitle: '', introText: '', sections: [],
+        faqBadge: '', faqTitle: '', faqDescription: '',
+        faqCtaBadge: '', faqCtaTitle: '', faqCtaDescription: '', faqs: []
       });
     }
-    // Reset trackers when drawer opens
-    if (isOpen) {
-      setPendingDeletions([]);
-      setSessionUploads([]);
-    }
-  }, [pageData, isOpen]);
+    // Always reset Cloudinary session trackers when drawer opens, closes, or switches pageData
+    resetMediaSession();
+  }, [pageData, isOpen, resetMediaSession]);
 
   const availableCategories = useMemo(() => {
     if (pageData) return existingPages.filter(p => p.id === pageData.id);
@@ -164,10 +212,10 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
   };
 
   const removeSection = async (index) => {
-    const section = formData.sections[index];
+    const section = formDataRef.current.sections[index];
     // Stage image for deletion (do not delete yet)
-    if (section.image?.url) {
-      setPendingDeletions(prev => [...prev, section.image.url]);
+    if (section?.image?.url) {
+      stagePendingDeletion(section.image.url);
     }
     
     setFormData(prev => ({
@@ -185,13 +233,18 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
   };
 
   // --- FAQ HANDLERS ---
-  const addFaq = () => setFormData(prev => ({ ...prev, faqs: [...prev.faqs, { _id: Date.now().toString(), question: '', answer: '' }] }));
-  const removeFaq = (idx) => setFormData(prev => ({ ...prev, faqs: prev.faqs.filter((_, i) => i !== idx) }));
-  const updateFaq = (idx, field, value) => {
-    const newFaqs = [...formData.faqs];
-    newFaqs[idx][field] = value;
-    setFormData(prev => ({ ...prev, faqs: newFaqs }));
-  };
+  const addFaq = useCallback(() => {
+    setFormData(prev => ({ ...prev, faqs: [...prev.faqs, { _id: Date.now().toString(), question: '', answer: '' }] }));
+  }, []);
+  const removeFaq = useCallback((idx) => {
+    setFormData(prev => ({ ...prev, faqs: prev.faqs.filter((_, i) => i !== idx) }));
+  }, []);
+  const updateFaq = useCallback((idx, field, value) => {
+    setFormData(prev => ({
+      ...prev,
+      faqs: prev.faqs.map((faq, i) => (i === idx ? { ...faq, [field]: value } : faq))
+    }));
+  }, []);
 
   // 🌟 CLOUDINARY UPLOAD WIDGET TRIGGER 🌟
   const openCloudinaryWidget = (sectionIndex) => {
@@ -219,15 +272,17 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
       (error, result) => {
         if (!error && result && result.event === "success") {
           const newImageUrl = result.info.secure_url;
-          const oldImageUrl = formData.sections[sectionIndex].image?.url;
+          const oldImageUrl = formDataRef.current.sections[sectionIndex]?.image?.url;
           
           // If they are replacing an image, stage the old one for deletion
           if (oldImageUrl && oldImageUrl !== newImageUrl) {
-             setPendingDeletions(prev => [...prev, oldImageUrl]);
+            stagePendingDeletion(oldImageUrl);
           }
 
           // Track the new upload in case they cancel
-          setSessionUploads(prev => [...prev, newImageUrl]);
+          if (newImageUrl && !sessionUploadsRef.current.includes(newImageUrl)) {
+            sessionUploadsRef.current.push(newImageUrl);
+          }
 
           updateSection(sectionIndex, 'image', 'url', newImageUrl);
           toast.success("Image uploaded successfully!");
@@ -259,6 +314,12 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
       headerTitle: formData.headerTitle,
       headerIntroText: formData.introText,
       sections: formData.sections,
+      faqBadge: formData.faqBadge,
+      faqTitle: formData.faqTitle,
+      faqDescription: formData.faqDescription,
+      faqCtaBadge: formData.faqCtaBadge,
+      faqCtaTitle: formData.faqCtaTitle,
+      faqCtaDescription: formData.faqCtaDescription,
       faqs: payloadFaqs
     };
 
@@ -268,10 +329,16 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
         body: JSON.stringify(payload) 
       });
       
-      // Cleanup Cloudinary - ONLY execute staged deletions on success
-      pendingDeletions.forEach(url => {
-        fetchClient('/delete-image', { method: 'POST', body: JSON.stringify({ imageUrl: url }) }).catch(console.error);
-      });
+      // Cleanup Cloudinary - ONLY execute staged deletions that are not in the final saved sections
+      const activeSectionUrls = new Set(
+        (payload.sections || []).map((s) => s?.image?.url).filter(Boolean)
+      );
+      const urlsToDelete = pendingDeletionsRef.current.filter(
+        (url) => !activeSectionUrls.has(url)
+      );
+
+      resetMediaSession();
+      void deleteCloudinaryUrls(urlsToDelete);
       
       toast.success(pageData ? 'SEO Page updated successfully' : 'SEO Page created successfully');
       
@@ -285,10 +352,10 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
   };
 
   const handleClose = () => {
-    // If the user closes without saving, delete any images uploaded during this session
-    sessionUploads.forEach(url => {
-       fetchClient('/delete-image', { method: 'POST', body: JSON.stringify({ imageUrl: url }) }).catch(console.error);
-    });
+    // Snapshot & reset session immediately before deleting orphaned uploads so nothing carries over
+    const urlsToCleanup = [...sessionUploadsRef.current];
+    resetMediaSession();
+    void deleteCloudinaryUrls(urlsToCleanup);
     setIsOpen(false);
   };
 
@@ -305,6 +372,8 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
               <TransitionChild as={Fragment} enter="transform transition ease-in-out duration-300" enterFrom="translate-x-full" enterTo="translate-x-0" leave="transform transition ease-in-out duration-300" leaveFrom="translate-x-0" leaveTo="translate-x-full">
                 
                 <DialogPanel className="pointer-events-auto w-screen max-w-4xl">
+                  {/* Mount Jodit dialogs/popups inside DialogPanel (outside backdrop-blur/overflow-hidden) so they center on viewport and remain clickable */}
+                  <div ref={joditPopupRootRef} className="pointer-events-auto" />
                   <form onSubmit={handleSubmit} className="flex h-full flex-col bg-on-primary-fixed/95 backdrop-blur-3xl shadow-[0_0_60px_rgba(0,174,230,0.15)] border-l border-white/10 relative overflow-hidden">
                     
                     {/* Drawer Sky Glare */}
@@ -555,7 +624,7 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
                                           <button type="button" 
                                             onClick={async () => {
                                               if (section.image?.url) {
-                                                setPendingDeletions(prev => [...prev, section.image.url]);
+                                                stagePendingDeletion(section.image.url);
                                               }
                                               updateSection(sIndex, 'image', 'url', '');
                                               updateSection(sIndex, 'image', 'alt', '');
@@ -620,6 +689,39 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
                             <Plus size={14} /> Add FAQ
                           </button>
                         </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-black/20 p-4 rounded-xl border border-white/10">
+                          <div>
+                            <label className="block text-xs font-bold text-slate-400 mb-1.5 uppercase">FAQ Top Badge / Eyebrow</label>
+                            <input
+                              type="text"
+                              className="w-full p-2.5 bg-black/40 border border-white/10 rounded-lg outline-none text-sm font-bold text-white focus:border-primary transition-all placeholder-slate-600"
+                              value={formData.faqBadge}
+                              onChange={(e) => setFormData({ ...formData, faqBadge: e.target.value })}
+                              placeholder="e.g. Questions?"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs font-bold text-slate-400 mb-1.5 uppercase">FAQ Section Title</label>
+                            <input
+                              type="text"
+                              className="w-full p-2.5 bg-black/40 border border-white/10 rounded-lg outline-none text-sm font-bold text-white focus:border-primary transition-all placeholder-slate-600"
+                              value={formData.faqTitle}
+                              onChange={(e) => setFormData({ ...formData, faqTitle: e.target.value })}
+                              placeholder="e.g. Frequently Asked Questions"
+                            />
+                          </div>
+                          <div className="sm:col-span-2">
+                            <label className="block text-xs font-bold text-slate-400 mb-1.5 uppercase">FAQ Description</label>
+                            <textarea
+                              rows="2"
+                              className="w-full p-2.5 bg-black/40 border border-white/10 rounded-lg outline-none text-sm text-white focus:border-primary transition-all placeholder-slate-600"
+                              value={formData.faqDescription}
+                              onChange={(e) => setFormData({ ...formData, faqDescription: e.target.value })}
+                              placeholder="Short introductory text for the FAQ section..."
+                            />
+                          </div>
+                        </div>
                         
                         {formData.faqs.length === 0 ? (
                           <div className="text-center py-8 bg-black/40 rounded-xl border border-white/5 border-dashed">
@@ -639,6 +741,43 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
                             ))}
                           </div>
                         )}
+                      </div>
+
+                      {/* 6. FAQ Sidebar CTA Card */}
+                      <div className="bg-black/20 p-6 rounded-2xl border border-white/10 space-y-4">
+                        <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">6. Direct Support CTA (Under FAQ Header)</h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-black/20 p-4 rounded-xl border border-white/10">
+                          <div>
+                            <label className="block text-xs font-bold text-slate-400 mb-1.5 uppercase">CTA Top Badge / Eyebrow</label>
+                            <input
+                              type="text"
+                              className="w-full p-2.5 bg-black/40 border border-white/10 rounded-lg outline-none text-sm font-bold text-white focus:border-primary transition-all placeholder-slate-600"
+                              value={formData.faqCtaBadge}
+                              onChange={(e) => setFormData({ ...formData, faqCtaBadge: e.target.value })}
+                              placeholder="e.g. Direct Support"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs font-bold text-slate-400 mb-1.5 uppercase">CTA Title</label>
+                            <input
+                              type="text"
+                              className="w-full p-2.5 bg-black/40 border border-white/10 rounded-lg outline-none text-sm font-bold text-white focus:border-primary transition-all placeholder-slate-600"
+                              value={formData.faqCtaTitle}
+                              onChange={(e) => setFormData({ ...formData, faqCtaTitle: e.target.value })}
+                              placeholder="e.g. Still Have Questions?"
+                            />
+                          </div>
+                          <div className="sm:col-span-2">
+                            <label className="block text-xs font-bold text-slate-400 mb-1.5 uppercase">CTA Description</label>
+                            <textarea
+                              rows="2"
+                              className="w-full p-2.5 bg-black/40 border border-white/10 rounded-lg outline-none text-sm text-white focus:border-primary transition-all placeholder-slate-600"
+                              value={formData.faqCtaDescription}
+                              onChange={(e) => setFormData({ ...formData, faqCtaDescription: e.target.value })}
+                              placeholder="Reach out to our team for delicate garment queries or quick doorstep pickup scheduling."
+                            />
+                          </div>
+                        </div>
                       </div>
 
                     </div>

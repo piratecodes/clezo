@@ -1,5 +1,5 @@
 import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild, Combobox, ComboboxInput, ComboboxButton, ComboboxOptions, ComboboxOption } from '@headlessui/react';
-import { Fragment, useState, useEffect, useMemo, useRef } from 'react';
+import { Fragment, useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { X, Save, Loader2, Image as ImageIcon, Plus, Trash2, UploadCloud, FileText, Settings, Code, ChevronsUpDown, Check, Link, Unlink, RotateCcw } from 'lucide-react';
 import { fetchClient } from '@/api/fetchClient';
 import toast from 'react-hot-toast';
@@ -9,10 +9,14 @@ import JoditEditor from 'jodit-react';
 const FaqItem = ({ faq, idx, removeFaq, updateFaq, minimalJoditConfig }) => {
   // We only pass the initial answer to Jodit so it doesn't reset when parent re-renders!
   const [initialAnswer] = useState(faq.answer || '');
+  const handleBlur = useCallback(
+    (newContent) => updateFaq(idx, 'answer', newContent),
+    [idx, updateFaq]
+  );
   
   return (
     <div className="bg-white/5 border border-white/10 p-4 rounded-lg relative group transition-colors">
-      <button onClick={() => removeFaq(idx)} className="absolute top-2 right-2 text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 rounded shadow-sm p-1 opacity-0 group-hover:opacity-100 transition-all">
+      <button type="button" onClick={() => removeFaq(idx)} className="absolute top-2 right-2 text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 rounded shadow-sm p-1 opacity-0 group-hover:opacity-100 transition-all">
         <Trash2 size={14} />
       </button>
       <div className="space-y-3 pr-8">
@@ -27,7 +31,7 @@ const FaqItem = ({ faq, idx, removeFaq, updateFaq, minimalJoditConfig }) => {
           <JoditEditor
             value={initialAnswer}
             config={minimalJoditConfig}
-            onBlur={newContent => updateFaq(idx, 'answer', newContent)}
+            onBlur={handleBlur}
             onChange={() => {}} 
           />
         </div>
@@ -46,18 +50,28 @@ export default function BlogFormDrawer({ isOpen, onClose, blog, onSuccess }) {
     ? existingCategories 
     : existingCategories.filter((cat) => cat.toLowerCase().includes(query.toLowerCase()));
 
-  // Jodit config
+  // Jodit config & shared DialogPanel popup root
   const editorRef = useRef(null);
+  const joditPopupRootRef = useRef(null);
   const joditConfig = useMemo(() => ({
     readonly: false,
     placeholder: 'Start writing your blog...',
     height: 500,
     enableDragAndDropFileToEditor: true,
     uploader: { insertImageAsBase64URI: true }, // Simple base64 for inline images
-    toolbarAdaptive: false, // dYOY FIX: Prevents toolbar buttons from vanishing when resizing/toggling code view!
+    toolbarAdaptive: false, // Prevents toolbar buttons from vanishing when resizing/toggling code view
     showTooltip: true,
-    
     useNativeTooltip: true, // Native browser tooltips are fully reliable for hover
+    dialog: {
+      zIndex: 120,
+    },
+    events: {
+      afterInit: (editor) => {
+        if (joditPopupRootRef.current) {
+          editor.o.popupRoot = joditPopupRootRef.current;
+        }
+      },
+    },
     buttons: [
       'bold', 'italic', 'underline', 'strikethrough', 'eraser', '|',
       'ul', 'ol', '|',
@@ -79,6 +93,16 @@ export default function BlogFormDrawer({ isOpen, onClose, blog, onSuccess }) {
     height: 90,
     toolbarAdaptive: false,
     useNativeTooltip: true,
+    dialog: {
+      zIndex: 120,
+    },
+    events: {
+      afterInit: (editor) => {
+        if (joditPopupRootRef.current) {
+          editor.o.popupRoot = joditPopupRootRef.current;
+        }
+      },
+    },
     buttons: [
       'bold', 'italic', 'underline', 'strikethrough', 'eraser', '|',
       'ul', 'ol', '|',
@@ -134,6 +158,36 @@ export default function BlogFormDrawer({ isOpen, onClose, blog, onSuccess }) {
   const [touchedFields, setTouchedFields] = useState({ seoMetaTitle: false, seoMetaDescription: false, seoJsonLdSchema: false });
   const [editorContent, setEditorContent] = useState('');
 
+  // Track Cloudinary media changes transactionally per drawer session
+  const formDataRef = useRef(formData);
+  formDataRef.current = formData;
+  const pendingDeletionsRef = useRef([]); // Delete only if saved
+  const sessionUploadsRef = useRef([]); // Delete only if closed without saving
+
+  const resetMediaSession = useCallback(() => {
+    pendingDeletionsRef.current = [];
+    sessionUploadsRef.current = [];
+  }, []);
+
+  const stagePendingDeletion = useCallback((url) => {
+    if (url && !pendingDeletionsRef.current.includes(url)) {
+      pendingDeletionsRef.current.push(url);
+    }
+  }, []);
+
+  const deleteCloudinaryUrls = useCallback((urls) => {
+    const uniqueUrls = [...new Set((urls || []).filter(Boolean))];
+    if (uniqueUrls.length === 0) return Promise.resolve();
+    return Promise.allSettled(
+      uniqueUrls.map((url) =>
+        fetchClient('/delete-image', {
+          method: 'POST',
+          body: JSON.stringify({ imageUrl: url }),
+        }).catch(console.error)
+      )
+    );
+  }, []);
+
   useEffect(() => {
     if (blog && isOpen) {
       setFormData({
@@ -172,7 +226,8 @@ export default function BlogFormDrawer({ isOpen, onClose, blog, onSuccess }) {
       setEditorContent('');
       setActiveTab('basic');
     }
-  }, [blog, isOpen]);
+    resetMediaSession();
+  }, [blog, isOpen, resetMediaSession]);
 
   // Automated SEO Engine
   useEffect(() => {
@@ -256,15 +311,18 @@ export default function BlogFormDrawer({ isOpen, onClose, blog, onSuccess }) {
           callback(res.data?.signature || res.signature);
         } catch (err) { toast.error("Signature failed. Check backend."); }
       }
-    }, async (error, result) => {
+    }, (error, result) => {
       if (!error && result && result.event === "success") {
-        // If they already had an image, delete the old one from Cloudinary to save space
-        if (formData.coverImage) {
-          try {
-            await fetchClient('/location-pages/delete-image', { method: 'POST', body: JSON.stringify({ imageUrl: formData.coverImage }) });
-          } catch(e) { console.error("Failed to delete old image", e); }
+        const newImageUrl = result.info.secure_url;
+        const oldImageUrl = formDataRef.current.coverImage;
+        if (oldImageUrl && oldImageUrl !== newImageUrl) {
+          stagePendingDeletion(oldImageUrl);
         }
-        setFormData(prev => ({ ...prev, coverImage: result.info.secure_url }));
+        if (newImageUrl && !sessionUploadsRef.current.includes(newImageUrl)) {
+          sessionUploadsRef.current.push(newImageUrl);
+        }
+        setFormData(prev => ({ ...prev, coverImage: newImageUrl }));
+        toast.success("Cover image uploaded!");
       }
     });
   };
@@ -294,15 +352,18 @@ export default function BlogFormDrawer({ isOpen, onClose, blog, onSuccess }) {
     }
   };
 
-  const handleDeleteImage = async () => {
-    if (!formData.coverImage) return;
-    try {
-      await fetchClient('/location-pages/delete-image', { method: 'POST', body: JSON.stringify({ imageUrl: formData.coverImage }) });
-      setFormData(prev => ({ ...prev, coverImage: '' }));
-      toast.success("Image deleted from Cloudinary");
-    } catch (err) {
-      toast.error("Failed to delete image");
-    }
+  const handleDeleteImage = () => {
+    const currentImage = formDataRef.current.coverImage;
+    if (!currentImage) return;
+    stagePendingDeletion(currentImage);
+    setFormData(prev => ({ ...prev, coverImage: '' }));
+  };
+
+  const handleClose = () => {
+    const urlsToCleanup = [...sessionUploadsRef.current];
+    resetMediaSession();
+    void deleteCloudinaryUrls(urlsToCleanup);
+    onClose();
   };
 
   const handleSave = async () => {
@@ -338,6 +399,11 @@ export default function BlogFormDrawer({ isOpen, onClose, blog, onSuccess }) {
         await fetchClient('/blogs', { method: 'POST', body: JSON.stringify(payload) });
         toast.success("Blog created!");
       }
+      const urlsToDelete = pendingDeletionsRef.current.filter(
+        (url) => url && url !== payload.coverImage
+      );
+      resetMediaSession();
+      void deleteCloudinaryUrls(urlsToDelete);
       onSuccess();
       onClose();
     } catch (error) {
@@ -353,13 +419,18 @@ export default function BlogFormDrawer({ isOpen, onClose, blog, onSuccess }) {
     setFormData(prev => ({ ...prev, slug: newSlug }));
   };
 
-  const addFaq = () => setFormData(prev => ({ ...prev, faqs: [...prev.faqs, { _id: Date.now().toString(), question: '', answer: '' }] }));
-  const removeFaq = (idx) => setFormData(prev => ({ ...prev, faqs: prev.faqs.filter((_, i) => i !== idx) }));
-  const updateFaq = (idx, field, val) => {
-    const newFaqs = [...formData.faqs];
-    newFaqs[idx][field] = val;
-    setFormData(prev => ({ ...prev, faqs: newFaqs }));
-  };
+  const addFaq = useCallback(() => {
+    setFormData(prev => ({ ...prev, faqs: [...prev.faqs, { _id: Date.now().toString(), question: '', answer: '' }] }));
+  }, []);
+  const removeFaq = useCallback((idx) => {
+    setFormData(prev => ({ ...prev, faqs: prev.faqs.filter((_, i) => i !== idx) }));
+  }, []);
+  const updateFaq = useCallback((idx, field, val) => {
+    setFormData(prev => ({
+      ...prev,
+      faqs: prev.faqs.map((faq, i) => (i === idx ? { ...faq, [field]: val } : faq))
+    }));
+  }, []);
 
   return (
     <>
@@ -372,7 +443,10 @@ export default function BlogFormDrawer({ isOpen, onClose, blog, onSuccess }) {
         <div className="fixed inset-0 overflow-y-auto">
           <div className="flex min-h-full items-center justify-end p-0">
             <TransitionChild as={Fragment} enter="transform transition ease-in-out duration-300 sm:duration-500" enterFrom="translate-x-full" enterTo="translate-x-0" leave="transform transition ease-in-out duration-300 sm:duration-500" leaveFrom="translate-x-0" leaveTo="translate-x-full">
-              <DialogPanel className="w-full max-w-5xl transform overflow-hidden bg-on-primary-fixed/95 backdrop-blur-2xl border-l border-white/10 h-screen shadow-[0_0_60px_rgba(0,174,230,0.15)] flex flex-col relative">
+              <DialogPanel className="pointer-events-auto w-full max-w-5xl h-screen">
+                {/* Mount Jodit dialogs/popups inside DialogPanel (outside backdrop-blur/overflow-hidden) so they center on viewport and remain clickable */}
+                <div ref={joditPopupRootRef} className="pointer-events-auto" />
+                <div className="flex h-full flex-col overflow-hidden bg-on-primary-fixed/95 backdrop-blur-2xl border-l border-white/10 shadow-[0_0_60px_rgba(0,174,230,0.15)] relative">
                 
                 {/* Modal Sky Glare */}
                 <div className="absolute top-0 right-0 w-[400px] h-[300px] bg-primary/20 blur-[80px] pointer-events-none -z-10 rounded-full"></div>
@@ -382,7 +456,7 @@ export default function BlogFormDrawer({ isOpen, onClose, blog, onSuccess }) {
                   <DialogTitle as="h3" className="text-lg font-bold text-white tracking-tight drop-shadow-md">
                     {blog ? 'Edit Blog Post' : 'Create New Blog'}
                   </DialogTitle>
-                  <button onClick={onClose} className="text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-full p-2 shadow-sm border border-white/10 transition-colors">
+                  <button type="button" onClick={handleClose} className="text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-full p-2 shadow-sm border border-white/10 transition-colors">
                     <X className="h-5 w-5" />
                   </button>
                 </div>
@@ -670,13 +744,14 @@ export default function BlogFormDrawer({ isOpen, onClose, blog, onSuccess }) {
 
                 {/* Footer Footer */}
                 <div className="p-4 border-t border-white/10 bg-white/5 flex justify-end gap-3 shrink-0 relative z-10">
-                  <button onClick={onClose} className="px-5 py-2.5 text-sm font-bold text-white bg-white/10 hover:bg-white/20 rounded-xl transition-colors">
+                  <button type="button" onClick={handleClose} className="px-5 py-2.5 text-sm font-bold text-white bg-white/10 hover:bg-white/20 rounded-xl transition-colors">
                     Cancel
                   </button>
-                  <button onClick={handleSave} disabled={isLoading} className="flex items-center gap-2 px-6 py-2.5 text-sm font-bold text-white bg-primary hover:bg-primary-fixed-variant rounded-xl transition-all shadow-[0_5px_15px_rgba(0,174,230,0.3)] hover:-translate-y-0.5 disabled:opacity-50">
+                  <button type="button" onClick={handleSave} disabled={isLoading} className="flex items-center gap-2 px-6 py-2.5 text-sm font-bold text-white bg-primary hover:bg-primary-fixed-variant rounded-xl transition-all shadow-[0_5px_15px_rgba(0,174,230,0.3)] hover:-translate-y-0.5 disabled:opacity-50">
                     {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
                     {blog ? 'Update Blog' : 'Publish Blog'}
                   </button>
+                </div>
                 </div>
 
               </DialogPanel>
