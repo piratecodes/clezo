@@ -6,13 +6,14 @@ import Testimonials from '@/components/landing/testimonials';
 
 export default function ServiceTemplate({ categoryData }) {
   // Extract fields from categoryData
-  const { headerTitle, headerIntroText, name, sections, faqs } = categoryData;
+  const { headerBadge, headerTitle, headerIntroText, name, sections, faqs } = categoryData;
 
   return (
     <main className="bg-slate-50/30 overflow-hidden">
       
       {/* 1. HERO */}
       <Hero
+        badge={headerBadge}
         title={headerTitle || name}
         introText={headerIntroText || `Experience the best ${name} services with premium garment care.`}
       />

@@ -7,41 +7,14 @@ import { motion } from 'framer-motion';
 import { FaFacebookSquare, FaInstagram, FaTwitter, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
 import { MapPin, Phone, Mail, ArrowRight, Sparkles, ExternalLink, Building2 } from 'lucide-react';
 
-import icon from '@/assets/icon.png';
+import icon from '@/assets/clezo_logo_mask.png';
+import { THANE_CENTRES, PUNE_CENTRES } from '@/data/centres';
 
-const THANE_CENTRES = [
-  {
-    name: "Manpada",
-    address: "Ghodbunder Rd, Chitalsar, Thane West 400610",
-    phone: "8373006000",
-    mapLink: "https://maps.app.goo.gl/oPBbW7oh8BUHNqRx9"
-  },
-  {
-    name: "Panchpakhadi",
-    address: "Shop No. 17, Lakhani's Empire Towers, LBS Marg, Teen Hath Naka Flyover, Thane 400602",
-    phone: "070211 12858",
-    mapLink: "https://maps.app.goo.gl/kPsKcW7F2LeNhbex6"
-  },
-  {
-    name: "Hiranandani Estate",
-    address: "Shop No. 5, Penrose Building, Ghodbunder Rd, Thane West 400607",
-    phone: "091366 61644",
-    mapLink: "https://maps.app.goo.gl/dqnJhfQ9cER6ZKKB6"
-  }
-];
-
-const PUNE_CENTRES = [
-  {
-    name: "Mohammed Wadi",
-    address: "Shop No. 12 & 13, B-Wing, Raheja Circle, near Tribeca High Street, Pune 411060",
-    mapLink: "https://maps.app.goo.gl/JXALkZHDvC9qRYLv5"
-  },
-  {
-    name: "Bhoslenagar",
-    address: "Siddha Sankul, 3, Range Hill Rd, Ashok Nagar, Pune 411007",
-    mapLink: "https://maps.app.goo.gl/muKy36juc1bZ9i6h7"
-  }
-];
+const cleanPhoneForWa = (num) => {
+  if (!num) return '917900004333';
+  const cleaned = String(num).replace(/\D/g, '');
+  return cleaned.length === 10 ? `91${cleaned}` : cleaned;
+};
 
 export default function Footer() {
   const [contactData, setContactData] = useState({
@@ -49,12 +22,19 @@ export default function Footer() {
     instagramUrl: '',
     linkedinUrl: '',
     twitterUrl: '',
-    headOfficeAddress: 'Kolkata, West Bengal, India',
-    primaryPhone: '+91 98765 43210',
+    headOfficeAddress: 'Thane & Pune, Maharashtra, India',
+    primaryPhone: '+91 7900004333',
+    whatsappNumber: '+91 7900004333',
     alternatePhone: '',
     supportEmail: 'Clezo.connect@gmail.com'
   });
   const [isLogoHovered, setIsLogoHovered] = useState(false);
+
+  const rawWhatsapp =
+    contactData.whatsappNumber?.trim() ||
+    contactData.primaryPhone?.trim() ||
+    '+91 7900004333';
+  const waHrefNumber = cleanPhoneForWa(rawWhatsapp);
   
   useEffect(() => {
     const fetchContactInfo = async () => {
@@ -108,7 +88,7 @@ export default function Footer() {
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-3 tracking-tight leading-[1.12]">
-                Visit Your Nearest{" "}
+                Find Your Nearest{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#7dd3fc] to-secondary">
                   Clezo Centre
                 </span>
@@ -123,14 +103,14 @@ export default function Footer() {
             <div className="flex flex-col sm:items-start lg:items-end gap-3 shrink-0">
               <div className="flex flex-wrap items-center gap-2.5 text-xs">
                 <a
-                  href="https://wa.me/919152337000"
+                  href={`https://wa.me/${waHrefNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 transition-colors"
                 >
                   <FaWhatsapp size={14} className="text-emerald-400 shrink-0" />
                   <span className="text-slate-400">WhatsApp Booking:</span>
-                  <strong className="text-white font-bold tracking-wide">9152337000</strong>
+                  <strong className="text-white font-bold tracking-wide">{rawWhatsapp}</strong>
                 </a>
 
                 <a
@@ -143,13 +123,13 @@ export default function Footer() {
               </div>
 
               <a
-                href="https://wa.me/919152337000?text=Hi%20Clezo%2C%20I%20would%20like%20to%20book%20a%20free%20doorstep%20pickup."
+                href={`https://wa.me/${waHrefNumber}?text=Hi%20Clezo%2C%20I%20would%20like%20to%20book%20a%20free%20doorstep%20pickup.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_10px_30px_rgba(0,174,230,0.35)] hover:shadow-[0_14px_38px_rgba(0,174,230,0.5)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300"
               >
                 <FaWhatsapp size={17} />
-                <span>Book Free Pickup on WhatsApp</span>
+                <span>Book Via WhatsApp</span>
                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
@@ -208,7 +188,7 @@ export default function Footer() {
                         {centre.address}
                       </p>
                     </div>
-                    {centre.phone && (
+                    {/* {centre.phone && (
                       <a
                         href={`tel:${centre.phone.replace(/\s+/g, '')}`}
                         className="inline-flex items-center gap-1.5 pt-2.5 border-t border-white/10 text-[11px] sm:text-xs font-bold text-primary hover:text-white transition-colors whitespace-nowrap w-fit"
@@ -216,7 +196,7 @@ export default function Footer() {
                         <Phone size={12} className="shrink-0" />
                         <span>{centre.phone}</span>
                       </a>
-                    )}
+                    )} */}
                   </div>
                 ))}
               </div>
@@ -286,7 +266,7 @@ export default function Footer() {
             
             <Link
               href="/"
-              className="flex items-center space-x-2 shrink-0 group"
+              className="flex items-center shrink-0 group"
               onMouseEnter={() => setIsLogoHovered(true)}
               onMouseLeave={() => setIsLogoHovered(false)}
             >
@@ -297,12 +277,12 @@ export default function Footer() {
                 <Image
                   src={icon}
                   alt="Clezo Logo"
-                  className="h-16 w-auto object-contain filter brightness-200"
+                  className="h-16 w-auto object-contain filter brightness-200 -translate-x-2.5"
                   draggable={false}
                   priority
                 />
               </motion.div>
-              <div className="relative overflow-hidden px-1 py-0.5 flex items-center">
+              {/* <div className="relative overflow-hidden px-1 py-0.5 flex items-center">
                 
                 <span className={`relative z-10 self-center text-3xl font-black whitespace-nowrap tracking-widest uppercase transition-colors duration-500 ${isLogoHovered ? 'text-primary/10' : 'text-on-surface'}`}>
                   Clezo
@@ -330,10 +310,10 @@ export default function Footer() {
                 >
                   Clezo
                 </motion.span>
-              </div>
+              </div> */}
             </Link>
             <p className="text-sm leading-relaxed text-slate-400 font-medium">
-              Join thousands of satisfied clients who trust Clezo for their daily hygiene, product, and management needs.
+              6 years of care for clothes. Eco-safe hydrocarbon dry cleaning, shoe spa & doorstep pickup across Thane and Pune.
             </p>
 
             {/* Branch Locations */}
@@ -395,7 +375,7 @@ export default function Footer() {
               <li><Link href="/contact" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Contact Support</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Privacy Policy</Link></li>
               <li><Link href="/terms-and-conditions" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Terms & Conditions</Link></li>
-              <li><Link href="/sitemap.xml" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Sitemap</Link></li>
+              {/* <li><Link href="/sitemap.xml" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Sitemap</Link></li> */}
             </ul>
           </div>
 
@@ -453,7 +433,7 @@ export default function Footer() {
           </p>
           
           <p className="text-center uppercase tracking-widest text-[10px]">
-            Developed by: <a href="https://subhamsarkar.dev" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-white font-bold transition-colors sr-only">Subham Sarkar |</a> <a href="https://subham.digital" target="_blank" rel="noopener noreferrer" className="text-white hover:text-primary font-bold transition-colors">Straxcel Business Solutions</a>
+            Developed by: <a href="https://subhamsarkar.dev" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-white font-bold transition-colors sr-only">Subham Sarkar |</a> <a href="https://straxcel.com" target="_blank" rel="noopener noreferrer" className="text-white hover:text-primary font-bold transition-colors">Straxcel Business Solutions</a>
           </p>
         </div>
 

@@ -143,11 +143,7 @@ const transformCategory = (cat) => {
     title = title.replace(/Clening/g, 'Cleaning');
   }
 
-  const subtitle =
-    cat.sections?.[0]?.badge?.text ||
-    cat.headerTitle ||
-    cat.icon ||
-    fallback.subtitle;
+  const subtitle = cat.headerBadge?.trim() || fallback.subtitle;
 
   const description =
     cat.description ||

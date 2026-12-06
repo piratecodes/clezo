@@ -73,7 +73,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
           className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-5 sm:mb-6 tracking-tighter leading-[0.95] md:leading-[0.9] mix-blend-difference"
         >
-          Gentle Care for <br />
+          Gentle Care For <br />
           <span className="text-primary drop-shadow-[0_0_20px_rgba(0,174,230,0.5)]">Cherished Memories</span>
         </motion.h1>
         

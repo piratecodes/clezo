@@ -363,12 +363,8 @@ const transformCategoryToCard = (cat) => {
     title = title.replace(/Clening/g, 'Cleaning');
   }
 
-  // 2. Subtitle: real badge/headerTitle from backend, or fallback
-  const subtitle =
-    cat.sections?.[0]?.badge?.text ||
-    cat.headerTitle ||
-    cat.icon ||
-    fallback.subtitle;
+  // 2. Subtitle: dedicated hero headerBadge from backend, or curated fallback
+  const subtitle = cat.headerBadge?.trim() || fallback.subtitle;
 
   // 3. Descriptions: real description / headerIntroText from backend
   const description =

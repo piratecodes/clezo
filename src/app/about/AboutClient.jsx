@@ -21,11 +21,16 @@ import {
   Award,
   Truck,
   Layers,
-  Tag
+  Tag,
+  MapPin,
+  Phone,
+  Building2,
+  ExternalLink
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { useRouter } from 'next/navigation';
 import icon from '@/assets/icon.png';
+import { THANE_CENTRES, PUNE_CENTRES } from '@/data/centres';
 
 // Custom Magnetic Button Component
 const MagneticButton = ({ children, className, onClick }) => {
@@ -753,6 +758,193 @@ export default function AboutClient() {
             </div>
 
           </motion.div>
+        </div>
+      </section>
+
+      {/* 7.5 FIVE CENTRES ACROSS TWO CITIES (SEO Section 6) */}
+      <section className="py-16 md:py-20 relative">
+        <div className="container px-4 md:px-8 lg:px-0">
+          <div className="text-center mb-12 md:mb-14">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 md:px-5 md:py-2 bg-primary/10 border border-primary/20 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-widest shadow-sm mb-4">
+              <MapPin size={14} className="text-secondary" />
+              <span className="text-primary font-bold">Growing Closer to Your Home</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-5">
+              Five Centres Across{" "}
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">
+                Two Cities
+              </span>
+            </h2>
+            <p className="text-slate-600 font-medium text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
+              What began as a trusted local store has grown into five active centres across Thane and Pune - combining walk-in warmth with fast doorstep pickup.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 max-w-7xl mx-auto">
+            {/* Thane Centres Hub */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-7 bg-linear-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/75 backdrop-blur-xl border border-primary/20 rounded-[2rem] md:rounded-[2.5rem] p-6 sm:p-8 shadow-[0_12px_36px_rgba(0,174,230,0.07)] hover:border-primary/40 transition-all relative overflow-hidden"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-16 -right-12 w-48 h-48 pointer-events-none select-none opacity-[0.045] -rotate-12"
+              >
+                <Image src={icon} alt="" fill sizes="192px" className="object-contain" draggable={false} />
+              </div>
+
+              <div className="relative z-10">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-primary/15">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-white border border-primary/20 shadow-xs text-primary flex items-center justify-center">
+                      <Building2 size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
+                        Thane Centres
+                      </h3>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        3 Neighbourhood Stores
+                      </span>
+                    </div>
+                  </div>
+
+                  <a
+                    href="https://thane.clezo.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-primary text-primary hover:text-white border border-primary/25 text-xs font-bold shadow-xs transition-all"
+                  >
+                    <span>thane.clezo.in</span>
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {THANE_CENTRES.map((centre) => (
+                    <div
+                      key={centre.id}
+                      className="p-4 rounded-2xl bg-white/85 border border-primary/15 hover:border-primary/40 shadow-xs transition-all flex flex-col justify-between gap-3"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-1.5 font-black text-sm text-slate-900">
+                          <MapPin size={14} className="text-primary shrink-0" />
+                          <span>{centre.name}</span>
+                        </div>
+                        <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                          {centre.address}
+                        </p>
+                      </div>
+
+                      <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        {centre.phone && (
+                          <a
+                            href={`tel:${centre.phone.replace(/\s+/g, '')}`}
+                            className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-secondary transition-colors whitespace-nowrap"
+                          >
+                            <Phone size={12} className="shrink-0" />
+                            <span>{centre.phone}</span>
+                          </a>
+                        )}
+                        <a
+                          href={centre.mapLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-primary transition-colors"
+                          title={`Open Clezo ${centre.name} in Google Maps`}
+                        >
+                          <span>Directions</span>
+                          <ExternalLink size={11} />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Pune Centres Hub */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="lg:col-span-5 bg-linear-to-br from-white/95 via-[#f8fcff]/90 to-[#e0f2fe]/75 backdrop-blur-xl border border-primary/20 rounded-[2rem] md:rounded-[2.5rem] p-6 sm:p-8 shadow-[0_12px_36px_rgba(0,174,230,0.07)] hover:border-primary/40 transition-all relative overflow-hidden"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute -bottom-16 -right-12 w-48 h-48 pointer-events-none select-none opacity-[0.045] -rotate-12"
+              >
+                <Image src={icon} alt="" fill sizes="192px" className="object-contain" draggable={false} />
+              </div>
+
+              <div className="relative z-10 h-full flex flex-col">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-primary/15">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-white border border-primary/20 shadow-xs text-secondary flex items-center justify-center">
+                      <Building2 size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
+                        Pune Centres
+                      </h3>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        2 Neighbourhood Stores
+                      </span>
+                    </div>
+                  </div>
+
+                  <a
+                    href="https://pune.clezo.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-primary text-primary hover:text-white border border-primary/25 text-xs font-bold shadow-xs transition-all"
+                  >
+                    <span>pune.clezo.in</span>
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+                  {PUNE_CENTRES.map((centre) => (
+                    <div
+                      key={centre.id}
+                      className="p-4 rounded-2xl bg-white/85 border border-primary/15 hover:border-primary/40 shadow-xs transition-all flex flex-col justify-between gap-3"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-1.5 font-black text-sm text-slate-900">
+                          <MapPin size={14} className="text-primary shrink-0" />
+                          <span>{centre.name}</span>
+                        </div>
+                        <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                          {centre.address}
+                        </p>
+                      </div>
+
+                      <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                          Walk-in &amp; Pickup
+                        </span>
+                        <a
+                          href={centre.mapLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-secondary transition-colors"
+                          title={`Open Clezo ${centre.name} in Google Maps`}
+                        >
+                          <span>Directions</span>
+                          <ExternalLink size={11} />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 

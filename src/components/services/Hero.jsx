@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, PhoneCall, Loader2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
-export default function Hero({ title, introText }) {
+export default function Hero({ badge, title, introText }) {
   const cleanTitle = typeof title === 'string' ? title.replace(/Clening/g, 'Cleaning') : title;
   // Prevent iframe from auto-focusing and jumping page on load
   const [loadIframe, setLoadIframe] = useState(false);
@@ -66,7 +66,9 @@ export default function Hero({ title, introText }) {
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
               <Sparkles size={16} className="animate-pulse" />
-              <span className="text-xs font-black uppercase tracking-widest">Premium Garment Care</span>
+              <span className="text-xs font-black uppercase tracking-widest">
+                {badge?.trim() || 'Premium Garment Care'}
+              </span>
             </motion.div>
 
             <motion.h1
