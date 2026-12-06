@@ -51,6 +51,10 @@ export class CreateServiceCategoryDto {
 
   @IsString()
   @IsOptional()
+  headerBadge?: string;
+
+  @IsString()
+  @IsOptional()
   headerTitle?: string;
 
   @IsString()

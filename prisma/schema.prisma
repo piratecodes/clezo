@@ -99,6 +99,7 @@ model ServiceCategory {
   seoCanonicalUrl    String?
   seoIsNoIndex       Boolean @default(false)
   seoJsonLdSchema    String?
+  headerBadge        String?
   headerTitle        String?
   headerIntroText    String?
   sections           Json?
