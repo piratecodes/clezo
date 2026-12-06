@@ -58,7 +58,7 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
   const [formData, setFormData] = useState({
     categoryId: '',
     metaTitle: '', metaDescription: '', metaKeywords: '', canonicalUrl: '', isNoIndex: false, jsonLdSchema: '',
-    headerTitle: '', introText: '',
+    headerBadge: '', headerTitle: '', introText: '',
     sections: [],
     faqs: []
   });
@@ -78,6 +78,7 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
         canonicalUrl: pageData.seoCanonicalUrl || '', 
         isNoIndex: pageData.seoIsNoIndex || false, 
         jsonLdSchema: pageData.seoJsonLdSchema || '',
+        headerBadge: pageData.headerBadge || '', 
         headerTitle: pageData.headerTitle || '', 
         introText: pageData.headerIntroText || '',
         sections: (pageData.sections || []).map(s => ({
@@ -90,7 +91,7 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
       setFormData({
         categoryId: '',
         metaTitle: '', metaDescription: '', metaKeywords: '', canonicalUrl: '', isNoIndex: false, jsonLdSchema: '',
-        headerTitle: '', introText: '', sections: [], faqs: []
+        headerBadge: '', headerTitle: '', introText: '', sections: [], faqs: []
       });
     }
     // Reset trackers when drawer opens
@@ -254,6 +255,7 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
       seoCanonicalUrl: formData.canonicalUrl,
       seoIsNoIndex: formData.isNoIndex,
       seoJsonLdSchema: formData.jsonLdSchema,
+      headerBadge: formData.headerBadge,
       headerTitle: formData.headerTitle,
       headerIntroText: formData.introText,
       sections: formData.sections,
@@ -407,6 +409,10 @@ export default function SeoPageFormDrawer({ isOpen, setIsOpen, pageData, onSucce
                       {/* 3. MAIN CONTENT */}
                       <div className="bg-black/20 p-6 rounded-2xl border border-white/10 space-y-4">
                         <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">3. Main Header</h3>
+                        <div>
+                          <label className="block text-sm font-bold text-slate-300 mb-1">Top Badge / Eyebrow</label>
+                          <input type="text" className="w-full p-3 bg-black/40 border border-white/10 rounded-xl focus:ring-1 focus:ring-primary outline-none text-sm font-bold text-white transition-all placeholder-slate-500" value={formData.headerBadge} onChange={(e) => setFormData({...formData, headerBadge: e.target.value})} placeholder="e.g. Premium Garment Care" />
+                        </div>
                         <div>
                           <label className="block text-sm font-bold text-slate-300 mb-1">Page H1 Title</label>
                           <input type="text" className="w-full p-3 bg-black/40 border border-white/10 rounded-xl focus:ring-1 focus:ring-primary outline-none font-bold text-lg text-white transition-all placeholder-slate-500" value={formData.headerTitle} onChange={(e) => setFormData({...formData, headerTitle: e.target.value})} placeholder="e.g. Best Deep Cleaning Services in Mumbai" />
