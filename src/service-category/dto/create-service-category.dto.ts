@@ -64,6 +64,30 @@ export class CreateServiceCategoryDto {
   @IsOptional()
   sections?: any;
 
+  @IsString()
+  @IsOptional()
+  faqBadge?: string;
+
+  @IsString()
+  @IsOptional()
+  faqTitle?: string;
+
+  @IsString()
+  @IsOptional()
+  faqDescription?: string;
+
+  @IsString()
+  @IsOptional()
+  faqCtaBadge?: string;
+
+  @IsString()
+  @IsOptional()
+  faqCtaTitle?: string;
+
+  @IsString()
+  @IsOptional()
+  faqCtaDescription?: string;
+
   @IsOptional()
   faqs?: any;
 

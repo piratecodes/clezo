@@ -103,6 +103,12 @@ model ServiceCategory {
   headerTitle        String?
   headerIntroText    String?
   sections           Json?
+  faqBadge           String?
+  faqTitle           String?
+  faqDescription     String?
+  faqCtaBadge        String?
+  faqCtaTitle        String?
+  faqCtaDescription  String?
   faqs               Json?
 
   options ServiceOption[]
