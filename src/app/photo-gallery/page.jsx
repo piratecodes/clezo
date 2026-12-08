@@ -4,8 +4,8 @@ import GalleryShowcase from '@/components/gallery/GalleryShowcase'; // 🚨 Note
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Photo Gallery Clezo Express Laundry',
-  description: 'Explore Clezo Express Laundry gallery to see our packing, moving, car shifting, and storage solution services in action across multiple cities.',
+  title: { absolute: "CLEZO Gallery - Real Before & After Garment Care Results" },
+  description: 'View real before-and-after results from CLEZO across silk saree roll press, bridal lehenga care, white sneaker brightening, and sofa dry cleaning.',
 };
 
 async function getGalleries() {

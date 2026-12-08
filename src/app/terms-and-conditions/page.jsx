@@ -2,8 +2,8 @@ import React from 'react';
 import TermsClient from './TermsClient';
 
 export const metadata = {
-  title: 'Terms & Conditions | Clezo Express Laundry',
-  description: 'Operational guidelines, garment care policies, delivery terms, payment details, and legal conditions for Clezo Express Laundry.',
+  title: { absolute: "Terms and Conditions - CLEZO Express Laundry Service" },
+  description: 'Review CLEZO Express Laundry Terms and Conditions covering 3-day turnaround, next-day 7 PM express delivery, ₹500 free pickup rules, and garment care policies.',
 };
 
 export default function TermsConditionsPage() {

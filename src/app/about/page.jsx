@@ -2,8 +2,8 @@ import React from 'react';
 import AboutClient from './AboutClient';
 
 export const metadata = {
-  title: 'About Clezo | Built on Research. Driven by Trust.',
-  description: 'Learn about Clezo: our journey from 2018 research to our first live store in 2020, our specialized garment-care technologies, and our commitment to trust and professional standards.',
+  title: { absolute: "About CLEZO - 6 Years of Best Laundry Service & Care" },
+  description: 'Read how CLEZO grew into the best laundry service across 5 centres in Thane West and Pune - offering dry cleaning, shoe spa, sofas, kilo laundry & bags.',
 };
 
 const JsonLd = {

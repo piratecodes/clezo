@@ -4,8 +4,8 @@ import OffersClient from './OffersClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Special Offers & App Coupons | Clezo Express Laundry',
-  description: 'Explore promotional offers and mobile app coupons from Clezo Express Laundry across Thane and Pune.',
+  title: { absolute: "CLEZO Offers & Dry Cleaning Price List - Flat 20% OFF" },
+  description: 'Check the CLEZO dry cleaning price list starting at ₹45, claim Flat 20% OFF your 1st order with FIRST20, plus Care Pass, 10% referrals & Gold Card rewards!',
 };
 
 const JsonLd = {

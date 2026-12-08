@@ -2,8 +2,8 @@ import React from 'react';
 import CsrClient from './CsrClient';
 
 export const metadata = {
-  title: 'Corporate Social Responsibility (CSR) | Clezo Express Laundry',
-  description: 'Learn about Clezo\'s Give & Share initiative, women empowerment, eco-friendly laundry practices, and community care commitments.',
+  title: { absolute: "CLEZO CSR - Eco Friendly Dry Cleaners & Give & Share" },
+  description: 'As eco friendly dry cleaners in Thane & Pune, CLEZO empowers a 70%+ women workforce and offers free sanitization for donated clothes via Give & Share.',
 };
 
 const JsonLd = {

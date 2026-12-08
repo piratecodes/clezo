@@ -13,8 +13,8 @@ import FaqSection from "@/components/landing/faq";
 import AppDownloadSection from "@/components/landing/AppDownloadSection";
 
 export const metadata = {
-  title: 'Clezo | Premium Fashion',
-  description: 'Shop the latest trends in Men, Women, Kids fashion and Accessories.',
+  title: 'CLEZO Express Laundry Service - Dry Cleaning & Home Care',
+  description: '6 years of care for clothes with CLEZO Express Laundry Service - hydrocarbon dry cleaning, shoe spa, sofas, kilo laundry, steam press & bags in Thane & Pune.',
 };
 
 export default function Home() {
