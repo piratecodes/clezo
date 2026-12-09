@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { FaFacebookSquare, FaInstagram, FaTwitter, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
-import { MapPin, Phone, Mail, ArrowRight, Sparkles, ExternalLink, Building2 } from 'lucide-react';
+import { MapPin, Phone, Mail, ArrowRight, ExternalLink, Building2 } from 'lucide-react';
 
 import icon from '@/assets/clezo_logo_mask.png';
 import { THANE_CENTRES, PUNE_CENTRES } from '@/data/centres';
@@ -76,61 +76,39 @@ export default function Footer() {
 
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto relative z-10">
         
-        {/* Top Section: 5 Centres Across Two Cities + WhatsApp Pickup Showcase */}
+        {/* Top Section: Nearest Clezo Centres & Booking Contacts */}
         <div className="mb-14 pb-12 border-b border-white/10 space-y-8">
           
-          {/* Header & Primary Booking Bar */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          {/* Header & Central Booking Contacts */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/15 border border-primary/30 text-primary text-[10px] sm:text-xs font-black uppercase tracking-widest mb-4 shadow-sm">
-                <Sparkles size={13} className="text-primary animate-pulse" />
-                <span>5 Centres Across Two Cities</span>
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-3 tracking-tight leading-[1.12]">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.12]">
                 Find Your Nearest{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#7dd3fc] to-secondary">
                   Clezo Centre
                 </span>
               </h2>
-
-              <p className="text-slate-300 text-sm sm:text-base font-medium leading-relaxed max-w-xl">
-                Drop by your neighbourhood store or schedule a doorstep pickup across Thane and Pune today.
-              </p>
             </div>
 
-            {/* Central Booking Contacts & Primary WhatsApp CTA */}
-            <div className="flex flex-col sm:items-start lg:items-end gap-3 shrink-0">
-              <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                <a
-                  href={`https://wa.me/${waHrefNumber}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 transition-colors"
-                >
-                  <FaWhatsapp size={14} className="text-emerald-400 shrink-0" />
-                  <span className="text-slate-400">WhatsApp Booking:</span>
-                  <strong className="text-white font-bold tracking-wide">{rawWhatsapp}</strong>
-                </a>
-
-                <a
-                  href={`mailto:${contactData.supportEmail || 'Clezo.connect@gmail.com'}`}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 transition-colors"
-                >
-                  <Mail size={13} className="text-primary shrink-0" />
-                  <strong className="text-white font-semibold">{contactData.supportEmail || 'Clezo.connect@gmail.com'}</strong>
-                </a>
-              </div>
-
+            {/* Central Booking Contacts */}
+            <div className="flex flex-wrap items-center gap-2.5 text-xs shrink-0">
               <a
-                href={`https://wa.me/${waHrefNumber}?text=Hi%20Clezo%2C%20I%20would%20like%20to%20book%20a%20free%20doorstep%20pickup.`}
+                href={`https://wa.me/${waHrefNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_10px_30px_rgba(0,174,230,0.35)] hover:shadow-[0_14px_38px_rgba(0,174,230,0.5)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 transition-colors"
               >
-                <FaWhatsapp size={17} />
-                <span>Book Via WhatsApp</span>
-                <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                <FaWhatsapp size={14} className="text-emerald-400 shrink-0" />
+                <span className="text-slate-400">WhatsApp Booking:</span>
+                <strong className="text-white font-bold tracking-wide">{rawWhatsapp}</strong>
+              </a>
+
+              <a
+                href={`mailto:${contactData.supportEmail || 'Clezo.connect@gmail.com'}`}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 transition-colors"
+              >
+                <Mail size={13} className="text-primary shrink-0" />
+                <strong className="text-white font-semibold">{contactData.supportEmail || 'Clezo.connect@gmail.com'}</strong>
               </a>
             </div>
           </div>
@@ -315,20 +293,6 @@ export default function Footer() {
             <p className="text-sm leading-relaxed text-slate-400 font-medium">
               6 years of care for clothes. Eco-safe hydrocarbon dry cleaning, shoe spa & doorstep pickup across Thane and Pune.
             </p>
-
-            {/* Branch Locations */}
-            <div className="flex flex-col gap-1.5 text-xs text-slate-400 border-l-2 border-primary/40 pl-3 py-1 my-1">
-              <span className="font-bold uppercase tracking-wider text-white text-[11px] flex items-center gap-1.5">
-                <MapPin size={12} className="text-primary shrink-0" />
-                Located @
-              </span>
-              <p className="leading-relaxed">
-                <span className="font-bold text-slate-200">Thane:</span> Hiranandani Estate | Manpada | Pachpakhadi | Teen hath naka.
-              </p>
-              <p className="leading-relaxed">
-                <span className="font-bold text-slate-200">Pune:</span> Bhosle nagar | Near Tribecca High Street mall Undri
-              </p>
-            </div>
 
             <div className="flex items-center gap-4 mt-1">
               {contactData.facebookUrl && (
