@@ -45,6 +45,47 @@ export async function generateMetadata({ params }) {
   }
 }
 
+// Wrap HTML tables in a scrollable container so wide tables do not overflow mobile viewports
+function wrapTablesForScroll(html) {
+  if (!html || typeof html !== 'string' || !html.toLowerCase().includes('<table')) {
+    return html || '';
+  }
+
+  const tokenRegex = /<\/?table\b[^>]*>/gi;
+  let result = '';
+  let lastIndex = 0;
+  let depth = 0;
+  let match;
+
+  while ((match = tokenRegex.exec(html)) !== null) {
+    const tag = match[0];
+    const isClosing = tag.startsWith('</');
+
+    if (!isClosing) {
+      if (depth === 0) {
+        result += html.slice(lastIndex, match.index);
+        result += '<div class="blog-table-wrap">';
+        lastIndex = match.index;
+      }
+      depth += 1;
+    } else if (depth > 0) {
+      depth -= 1;
+      if (depth === 0) {
+        const endIdx = match.index + tag.length;
+        result += html.slice(lastIndex, endIdx);
+        result += '</div>';
+        lastIndex = endIdx;
+      }
+    }
+  }
+
+  result += html.slice(lastIndex);
+  if (depth > 0) {
+    result += '</div>';
+  }
+  return result;
+}
+
 // 2. SERVER COMPONENT PAGE
 export default async function SingleBlogPage({ params }) {
   const resolvedParams = await params;
@@ -97,14 +138,16 @@ export default async function SingleBlogPage({ params }) {
     />
   ) : null;
 
+  const formattedContent = wrapTablesForScroll(blog.content);
+
   return (
-    <main className="min-h-screen pt-2 pb-12">
+    <main className="min-h-screen pt-2 pb-12 overflow-x-clip">
       {jsonLd}
 
       <div className="container px-4 sm:px-6 lg:px-8">
 
         {/* HEADER SECTION */}
-        <div className="max-w-6xl mx-auto text-center pt-[140px] pb-8 relative">
+        <div className="max-w-6xl mx-auto text-center pt-28 md:pt-[140px] pb-8 relative">
           {/* Ambient Header Glares */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/20 blur-[100px] rounded-full pointer-events-none -z-10 animate-pulse"></div>
 
@@ -140,18 +183,19 @@ export default async function SingleBlogPage({ params }) {
 
         {/* FEATURED IMAGE */}
         {blog.coverImage && (
-          <div className="max-w-6xl mx-auto relative mb-16 z-0">
+          <div className="max-w-6xl mx-auto relative mb-10 md:mb-16 z-0">
             {/* The sweeping background color blast */}
             <div className="absolute -inset-4 md:-inset-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/30 via-secondary/10 to-transparent blur-[60px] rounded-[3rem] -z-10 animate-pulse"></div>
 
-            <GlareHover glareColor="#00aee6" glareOpacity={0.4} glareAngle={-30} glareSize={400} transitionDuration={800} playOnce={false} className="w-full h-[400px] md:h-[500px] lg:h-[600px] rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-white/50 bg-white" >
+            <GlareHover glareColor="#00aee6" glareOpacity={0.4} glareAngle={-30} glareSize={400} transitionDuration={800} playOnce={false} className="w-full grid-cols-1 rounded-2xl sm:rounded-3xl lg:rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-white/50 bg-white" >
               <Image
                 src={blog.coverImage}
                 alt={blog.title}
-                fill
-                sizes="100vw"
+                width={1600}
+                height={900}
+                sizes="(max-width: 1280px) 100vw, 1152px"
                 priority
-                className="object-cover object-top hover:scale-105 transition transform duration-[2s] ease-out"
+                className="w-full h-auto block object-cover hover:scale-105 transition-transform duration-[2s] ease-out"
               />
             </GlareHover>
           </div>
@@ -165,7 +209,7 @@ export default async function SingleBlogPage({ params }) {
             {/* The blog-content class is used by TableOfContents to find headings */}
             <div
               className="blog-content prose prose-lg prose-blue max-w-none prose-headings:font-bold prose-headings:text-primary prose-headings:scroll-mt-28 prose-a:text-secondary hover:prose-a:opacity-80 prose-img:rounded-2xl prose-img:shadow-md"
-              dangerouslySetInnerHTML={{ __html: blog.content }}
+              dangerouslySetInnerHTML={{ __html: formattedContent }}
             />
 
             {/* Dynamic FAQs */}
@@ -202,14 +246,15 @@ export default async function SingleBlogPage({ params }) {
                   {/* Color Blast inside Card */}
                   <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-primary/20 blur-[50px] rounded-full group-hover:bg-primary/40 group-hover:scale-150 transition-all duration-700 pointer-events-none -z-10" />
 
-                  <div className="relative h-56 w-full overflow-hidden shrink-0 rounded-t-[2rem] border-b border-white/50">
+                  <div className="relative w-full overflow-hidden shrink-0 rounded-t-[2rem] border-b border-white/50 bg-white">
                     <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 mix-blend-overlay transition-opacity duration-500 z-10 pointer-events-none"></div>
                     <Image
                       src={similar.coverImage || '/default-placeholder.png'}
                       alt={similar.title}
-                      fill
+                      width={1600}
+                      height={900}
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
+                      className="w-full h-auto block object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
                     />
                   </div>
                   <div className="p-6 md:p-8 flex-1 flex flex-col relative z-10">

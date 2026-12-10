@@ -66,14 +66,15 @@ export default function BlogClientGrid({ initialBlogs, categories }) {
         {/* Color Blast inside Card */}
         <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-primary/20 blur-[50px] rounded-full group-hover:bg-primary/40 group-hover:scale-150 transition-all duration-700 pointer-events-none -z-10" />
 
-        <div className="relative h-56 w-full overflow-hidden shrink-0 rounded-t-[2rem] border-b border-white/50">
+        <div className="relative w-full overflow-hidden shrink-0 rounded-t-[2rem] border-b border-white/50 bg-white">
           <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 mix-blend-overlay transition-opacity duration-500 z-10 pointer-events-none"></div>
           <Image
             src={blog.coverImage || '/default-placeholder.png'}
             alt={blog.title}
-            fill
+            width={1600}
+            height={900}
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
+            className="w-full h-auto block object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
           />
         </div>
         <div className="p-6 md:p-8 flex-1 flex flex-col relative z-10">
@@ -112,28 +113,35 @@ export default function BlogClientGrid({ initialBlogs, categories }) {
                   <div className="absolute -top-10 -left-10 w-[80%] h-[120%] bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-primary/30 via-secondary/10 to-transparent blur-[80px] rounded-full pointer-events-none -z-10 animate-pulse"></div>
 
                   <h2 className="text-3xl font-black text-on-surface mb-8 tracking-tight uppercase">Featured <span className="text-primary">Insight</span></h2>
-                  <Link href={`/blogs/${initialBlogs[0].slug}`} className="group relative rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_60px_rgba(0,174,230,0.2)] hover:-translate-y-2 transition-all duration-500 block bg-white h-[450px] md:h-[550px]">
-                    <GlareHover glareColor="#00aee6" glareOpacity={0.4} glareAngle={-30} glareSize={400} transitionDuration={800} playOnce={false} className="w-full h-full rounded-[2.5rem]">
-                      <figure className="w-full h-[450px] md:h-[550px] relative rounded-[2.5rem] overflow-hidden" >
-                        <div className="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 mix-blend-overlay transition-opacity duration-500 z-10 pointer-events-none"></div>
-                        <Image
-                          src={initialBlogs[0].coverImage || '/default-placeholder.png'} alt={initialBlogs[0].title}
-                          fill sizes="100vw" priority className="object-cover object-center group-hover:scale-105 transition-transform duration-[2s] ease-out"
-                        />
-                      </figure>
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#020b14]/90 via-[#020b14]/40 to-transparent z-10 rounded-[2.5rem]" />
-                      <div className="absolute bottom-0 left-0 p-8 md:p-12 w-full md:w-3/4 z-20">
-                        {initialBlogs[0].category && (
-                          <span className="inline-block bg-primary/20 backdrop-blur-md border border-primary/50 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full mb-5 shadow-[0_0_15px_rgba(0,174,230,0.5)]">
-                            {initialBlogs[0].category}
-                          </span>
-                        )}
-                        <h3 className="text-3xl md:text-5xl font-black text-white mb-4 leading-tight group-hover:text-primary transition-colors duration-300 tracking-tight">{initialBlogs[0].title}</h3>
-                        <p className="text-white/80 text-base md:text-lg mb-6 line-clamp-2 font-medium">{initialBlogs[0].excerpt}</p>
-                        <div className="flex items-center text-white/60 text-xs font-bold uppercase tracking-widest">
-                          <span className="text-white">{initialBlogs[0].customAuthor || initialBlogs[0].author?.name || 'Clezo Team'}</span>
-                          <span className="mx-3">•</span>
-                          <span>{new Date(initialBlogs[0].createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                  <Link href={`/blogs/${initialBlogs[0].slug}`} className="group relative rounded-2xl md:rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_60px_rgba(0,174,230,0.2)] hover:-translate-y-2 transition-all duration-500 block bg-[#020b14] overflow-hidden">
+                    <GlareHover glareColor="#00aee6" glareOpacity={0.4} glareAngle={-30} glareSize={400} transitionDuration={800} playOnce={false} className="w-full grid-cols-1 rounded-2xl md:rounded-[2.5rem] border-0">
+                      <div className="relative w-full">
+                        <figure className="w-full relative overflow-hidden bg-white">
+                          <div className="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 mix-blend-overlay transition-opacity duration-500 z-10 pointer-events-none"></div>
+                          <Image
+                            src={initialBlogs[0].coverImage || '/default-placeholder.png'}
+                            alt={initialBlogs[0].title}
+                            width={1600}
+                            height={900}
+                            sizes="(max-width: 1024px) 100vw, 75vw"
+                            priority
+                            className="w-full h-auto block object-cover group-hover:scale-105 transition-transform duration-[2s] ease-out"
+                          />
+                        </figure>
+                        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#020b14]/90 via-[#020b14]/40 to-transparent z-10" />
+                        <div className="relative bg-[#020b14] p-6 sm:p-8 md:bg-transparent md:absolute md:bottom-0 md:left-0 md:p-10 lg:p-12 w-full md:w-4/5 z-20">
+                          {initialBlogs[0].category && (
+                            <span className="inline-block bg-primary/20 backdrop-blur-md border border-primary/50 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 md:mb-5 shadow-[0_0_15px_rgba(0,174,230,0.5)]">
+                              {initialBlogs[0].category}
+                            </span>
+                          )}
+                          <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white mb-3 md:mb-4 leading-tight group-hover:text-primary transition-colors duration-300 tracking-tight">{initialBlogs[0].title}</h3>
+                          <p className="text-white/80 text-sm sm:text-base md:text-lg mb-4 md:mb-6 line-clamp-2 font-medium">{initialBlogs[0].excerpt}</p>
+                          <div className="flex items-center text-white/60 text-xs font-bold uppercase tracking-widest">
+                            <span className="text-white">{initialBlogs[0].customAuthor || initialBlogs[0].author?.name || 'Clezo Team'}</span>
+                            <span className="mx-3">•</span>
+                            <span>{new Date(initialBlogs[0].createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                          </div>
                         </div>
                       </div>
                     </GlareHover>

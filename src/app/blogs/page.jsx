@@ -26,7 +26,7 @@ export default async function BlogsPage() {
   }
 
   return (
-    <main className="min-h-screen pb-12 overflow-hidden">
+    <main className="min-h-screen pb-12 overflow-x-clip">
       <div className="py-24 px-4 sm:px-6 lg:px-8 text-center relative">
         {/* Ambient Color Blasts */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[300px] bg-primary/20 blur-[120px] rounded-full pointer-events-none -z-10 animate-pulse"></div>
