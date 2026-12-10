@@ -326,7 +326,7 @@ export default function Footer() {
               <li><Link href="/about" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> About Us</Link></li>
               <li><Link href="/services" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Services</Link></li>
               <li><Link href="/blogs" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Blogs</Link></li>
-              <li><Link href="/photo-gallery" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Gallery</Link></li>
+              <li><Link href="/gallery" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Gallery</Link></li>
               <li><Link href="/offers" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Offers &amp; Deals</Link></li>
             </ul>
           </div>
@@ -335,7 +335,7 @@ export default function Footer() {
           <div className="flex flex-col gap-6">
             <h4 className="text-white font-bold uppercase tracking-widest text-sm">Legal & Support</h4>
             <ul className="flex flex-col gap-3 text-sm font-medium text-slate-400">
-              <li><Link href="/csr" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Corporate Responsibility</Link></li>
+              <li><Link href="/corporate-responsibility" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Corporate Responsibility</Link></li>
               <li><Link href="/contact" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Contact Support</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Privacy Policy</Link></li>
               <li><Link href="/terms-and-conditions" className="hover:text-primary transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-primary/50" /> Terms & Conditions</Link></li>

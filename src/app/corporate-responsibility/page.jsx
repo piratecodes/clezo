@@ -2,7 +2,7 @@ import React from 'react';
 import CsrClient from './CsrClient';
 
 export const metadata = {
-  title: { absolute: "CLEZO CSR - Eco Friendly Dry Cleaners & Give & Share" },
+  title: { absolute: "Corporate Social Responsibilities - CLEZO INDIA PVT LTD" },
   description: 'As eco friendly dry cleaners in Thane & Pune, CLEZO empowers a 70%+ women workforce and offers free sanitization for donated clothes via Give & Share.',
 };
 

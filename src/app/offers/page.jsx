@@ -4,7 +4,7 @@ import OffersClient from './OffersClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: { absolute: "CLEZO Offers & Dry Cleaning Price List - Flat 20% OFF" },
+  title: { absolute: "CLEZO Offers - Flat 20% WELCOME OFFER" },
   description: 'Check the CLEZO dry cleaning price list starting at ₹45, claim Flat 20% OFF your 1st order with FIRST20, plus Care Pass, 10% referrals & Gold Card rewards!',
 };
 

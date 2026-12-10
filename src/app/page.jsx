@@ -13,8 +13,8 @@ import FaqSection from "@/components/landing/faq";
 import AppDownloadSection from "@/components/landing/AppDownloadSection";
 
 export const metadata = {
-  title: 'CLEZO Express Laundry Service - Dry Cleaning & Home Care',
-  description: '6 years of care for clothes with CLEZO Express Laundry Service - hydrocarbon dry cleaning, shoe spa, sofas, kilo laundry, steam press & bags in Thane & Pune.',
+  title: "CLEZO - India's Leading Dry Cleaning And Laundry Chain",
+  description: "6 years of care for clothes with CLEZO - 100% PERC-free eco friendly dry cleaning and laundry services for clothes, shoes, sofas, steam press & bags in Thane & Pune.",
 };
 
 export default function Home() {

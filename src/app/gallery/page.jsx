@@ -4,8 +4,8 @@ import GalleryShowcase from '@/components/gallery/GalleryShowcase'; // 🚨 Note
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: { absolute: "CLEZO Gallery - Real Before & After Garment Care Results" },
-  description: 'View real before-and-after results from CLEZO across silk saree roll press, bridal lehenga care, white sneaker brightening, and sofa dry cleaning.',
+  title: { absolute: "Gallery - CLEZO INDIA PVT LTD" },
+  description: 'View real before-and-after results from CLEZO across silk saree roll press, bridal lehenga dry cleaning, white sneaker spa, and sofa dry cleaning.',
 };
 
 async function getGalleries() {

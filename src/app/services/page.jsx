@@ -2,8 +2,8 @@ import React from 'react';
 import ServicesClient from './ServicesClient';
 
 export const metadata = {
-  title: 'Our Services | Clezo Express Laundry',
-  description: 'Explore Clezo Express Laundry services including hydrocarbon dry cleaning, shoe spa and leather care, curtains, sofa and carpet cleaning, laundry by kilo, steam pressing, and soft toy & trolley bag care.',
+  title: { absolute: 'Dry Cleaning and Laundry Services - CLEZO' },
+  description: 'Book CLEZO online dry cleaning service across 6 verticals - hydrocarbon dry cleaning, shoe spa, sofas, steam press, bags & kilo wash in Thane and Pune.',
 };
 
 const servicesSchema = {

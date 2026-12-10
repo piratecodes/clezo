@@ -2,8 +2,8 @@ import React from 'react';
 import AboutClient from './AboutClient';
 
 export const metadata = {
-  title: { absolute: "About CLEZO - 6 Years of Best Laundry Service & Care" },
-  description: 'Read how CLEZO grew into the best laundry service across 5 centres in Thane West and Pune - offering dry cleaning, shoe spa, sofas, kilo laundry & bags.',
+  title: { absolute: "About CLEZO - 6 Years of Best Dry Cleaning Service & Care" },
+  description: 'Read how CLEZO built the best dry cleaning service across 5 centres in Thane West and Pune - offering PERC-free solvent care for delicate fabrics & more.',
 };
 
 const JsonLd = {

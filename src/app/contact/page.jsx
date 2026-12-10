@@ -4,8 +4,8 @@ import ContactClient from './ContactClient';
 export const revalidate = 600; // revalidate every 10 minutes
 
 export const metadata = {
-  title: { absolute: "Contact CLEZO - Book Laundry Pickup and Delivery" },
-  description: 'Schedule free laundry pickup and delivery for dry cleaning, shoe spa, sofas, kilo laundry, steam press & bags in Thane & Pune on orders ₹500+. 20% OFF 1st!',
+  title: { absolute: "Contact CLEZO - Dry Cleaning Pickup and Delivery Booking" },
+  description: 'Book free dry cleaning pickup and delivery across Thane West and Pune on orders ₹500+. Message WhatsApp 79000 04333 and get Flat 20% OFF your 1st order!',
   alternates: {
     canonical: 'https://clezo.com/contact',
   }

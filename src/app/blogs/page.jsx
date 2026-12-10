@@ -2,8 +2,8 @@ import React, { Suspense } from 'react';
 import BlogClientGrid from '@/components/blogs/BlogClientGrid';
 
 export const metadata = {
-  title: { absolute: "CLEZO Blogs - Garment, Saree & Sneaker Care Guides" },
-  description: "Read practical guides from CLEZO on removing saree stains, storing Paithani silks, caring for leather bags, and keeping outfits fresh in Thane and Pune.",
+  title: { absolute: "CLEZO Blogs - Delicate Fabric & Dry Cleaning Care Guides" },
+  description: "Read specialist guides from CLEZO on solvent dry cleaning, removing saree stains, storing Paithani silks, and caring for leather bags in Thane & Pune.",
 };
 export const revalidate = 300;
 export default async function BlogsPage() {

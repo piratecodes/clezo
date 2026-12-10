@@ -28,7 +28,7 @@ export default function Nav() {
 
   const getActivePath = (p) => {
     if (p.startsWith('/blogs')) return '/blogs';
-    if (p.startsWith('/photo-gallery')) return '/photo-gallery';
+    if (p.startsWith('/gallery')) return '/gallery';
     if (p.startsWith('/offers')) return '/offers';
     if (p === '/' || p === '/about' || p === '/contact' || p === '/csr') return p;
     return '/services';
@@ -287,12 +287,12 @@ export default function Nav() {
             {/* GALLERY */}
             <li className="relative z-10">
               <Link
-                href="/photo-gallery"
-                onMouseEnter={() => setHoveredPath('/photo-gallery')}
-                className={`relative block px-6 py-1.5 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/photo-gallery' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
+                href="/gallery"
+                onMouseEnter={() => setHoveredPath('/gallery')}
+                className={`relative block px-6 py-1.5 rounded-full text-sm font-bold transition-colors duration-300 ${hoveredPath === '/gallery' ? 'text-white' : 'text-on-surface-variant hover:text-on-surface'}`}
               >
                 <span className="relative z-10">Gallery</span>
-                {hoveredPath === '/photo-gallery' && (
+                {hoveredPath === '/gallery' && (
                   <motion.div layoutId="nav-pill" className="absolute inset-0 bg-primary rounded-full -z-10 shadow-md" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />
                 )}
               </Link>
@@ -368,7 +368,7 @@ export default function Nav() {
                       </Disclosure>
 
                       <Link href="/blogs" onClick={() => close()} className="block text-xl font-bold text-white py-4 border-y border-white/10">Blog</Link>
-                      <Link href="/photo-gallery" onClick={() => close()} className="block text-xl font-bold text-white pb-4 border-b border-white/10">Gallery</Link>
+                      <Link href="/gallery" onClick={() => close()} className="block text-xl font-bold text-white pb-4 border-b border-white/10">Gallery</Link>
                       <Link href="/offers" onClick={() => close()} className="block text-xl font-bold text-white pb-4 border-b border-white/10">Offers &amp; Deals</Link>
                       <Link href="/contact" onClick={() => close()} className="w-full block bg-primary text-white text-center font-bold py-4 rounded-full mt-auto text-lg">Contact</Link>
                     </div>
