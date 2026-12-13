@@ -49,6 +49,9 @@ next-env.d.ts
 *.sln
 *.sw?
 
+# Files
+/public/assets/clezo.mp4
+
 # AI Instructions
 AGENTS.md
 CLAUDE.md

@@ -42,13 +42,13 @@ export default function HeroSection() {
         transition={{ duration: 0.8, ease: "easeOut" }}
         className="absolute inset-0 w-full h-full object-cover object-center z-10 mix-blend-overlay pointer-events-none"
       >
-        <source src="/assets/hero.mp4" type="video/mp4" />
+        <source src="/assets/clezo.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </motion.video>
 
       {/* Subtle Readability Vignette Gradient */}
       <div 
-        className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent z-10 pointer-events-none" 
+        className="absolute inset-0 bg-linear-to-t from-slate-950/80 via-slate-950/30 to-transparent z-10 pointer-events-none" 
         aria-hidden="true" 
       />
 
@@ -95,7 +95,7 @@ export default function HeroSection() {
         >
           <Link 
             href="/contact" 
-            className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-black text-xs sm:text-sm uppercase tracking-widest rounded-full hover:scale-105 hover:shadow-[0_0_30px_rgba(0,174,230,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 transition-all duration-300 min-h-[48px]"
+            className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-linear-to-r from-primary to-secondary text-white font-black text-xs sm:text-sm uppercase tracking-widest rounded-full hover:scale-105 hover:shadow-[0_0_30px_rgba(0,174,230,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 transition-all duration-300 min-h-[48px]"
           >
             <span>Claim 20% OFF First Pickup</span>
             <svg 
