@@ -10,7 +10,7 @@ export default function HeroSection() {
   return (
     <section 
       aria-label="Hero"
-      className="relative w-full min-h-screen overflow-hidden flex items-center md:items-end justify-start pt-28 sm:pt-32 md:pt-0 pb-32 sm:pb-40 md:pb-56 bg-on-primary-fixed"
+      className="relative w-full min-h-screen overflow-hidden flex items-center md:items-end justify-start pt-28 sm:pt-32 md:pt-0 pb-32 sm:pb-40 md:pb-56 bg-slate-950"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -21,7 +21,7 @@ export default function HeroSection() {
         transition={{ duration: 1.2, ease: "easeOut" }}
         aria-hidden="true"
       >
-        <span className="text-[10rem] sm:text-[14rem] md:text-[18rem] lg:text-[22rem] font-black text-primary whitespace-nowrap opacity-20 select-none tracking-wider">
+        <span className="text-[10rem] sm:text-[14rem] md:text-[18rem] lg:text-[22rem] font-black text-white/10 whitespace-nowrap select-none tracking-wider">
           CLEZO
         </span>
       </motion.div>
@@ -37,10 +37,10 @@ export default function HeroSection() {
         tabIndex="-1"
         animate={{ 
           scale: isHovered ? 1.04 : 1.08,
-          opacity: isHovered ? 0.65 : 0.45
+          opacity: isHovered ? 0.72 : 0.6
         }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="absolute inset-0 w-full h-full object-cover object-center z-10 mix-blend-overlay pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover object-center z-10 pointer-events-none"
       >
         <source src="/assets/clezo.mp4" type="video/mp4" />
         Your browser does not support the video tag.
@@ -48,7 +48,7 @@ export default function HeroSection() {
 
       {/* Subtle Readability Vignette Gradient */}
       <div 
-        className="absolute inset-0 bg-linear-to-t from-slate-950/80 via-slate-950/30 to-transparent z-10 pointer-events-none" 
+        className="absolute inset-0 bg-linear-to-t from-slate-950/60 via-slate-950/20 to-slate-950/10 z-10 pointer-events-none" 
         aria-hidden="true" 
       />
 
@@ -71,10 +71,10 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-5 sm:mb-6 tracking-tighter leading-[0.95] md:leading-[0.9] mix-blend-difference"
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-5 sm:mb-6 tracking-tighter leading-[0.95] md:leading-[0.9] drop-shadow-sm"
         >
           Gentle Care For <br />
-          <span className="text-primary drop-shadow-[0_0_20px_rgba(0,174,230,0.5)]">Cherished Memories</span>
+          <span className="text-sky-300 drop-shadow-[0_2px_12px_rgba(0,174,230,0.28)]">Cherished Memories</span>
         </motion.h1>
         
         {/* Description */}
