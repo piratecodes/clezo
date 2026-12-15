@@ -1,11 +1,20 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
 export default function HeroSection() {
   const [isHovered, setIsHovered] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video && !video.paused && video.readyState >= 2) {
+      queueMicrotask(() => setIsVideoPlaying(true));
+    }
+  }, []);
 
   return (
     <section 
@@ -14,11 +23,15 @@ export default function HeroSection() {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Background Text / Graphic behind the video */}
+      {/* Background watermark shown only until the video starts playing */}
       <motion.div 
         className="absolute inset-0 flex items-center justify-center z-0 overflow-hidden pointer-events-none"
-        animate={{ scale: isHovered ? 1.08 : 1 }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
+        initial={{ opacity: 1, scale: 1 }}
+        animate={{ 
+          scale: isHovered ? 1.08 : 1,
+          opacity: isVideoPlaying ? 0 : 1
+        }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
         aria-hidden="true"
       >
         <span className="text-[10rem] sm:text-[14rem] md:text-[18rem] lg:text-[22rem] font-black text-white/10 whitespace-nowrap select-none tracking-wider">
@@ -28,6 +41,7 @@ export default function HeroSection() {
 
       {/* Background Video with Transparency and Controlled Hover Scale */}
       <motion.video
+        ref={videoRef}
         autoPlay
         loop
         muted
@@ -35,6 +49,8 @@ export default function HeroSection() {
         preload="auto"
         aria-hidden="true"
         tabIndex="-1"
+        onPlaying={() => setIsVideoPlaying(true)}
+        onError={() => setIsVideoPlaying(false)}
         animate={{ 
           scale: isHovered ? 1.04 : 1.08,
           opacity: isHovered ? 0.72 : 0.6
